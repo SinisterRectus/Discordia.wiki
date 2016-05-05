@@ -1,4 +1,3 @@
-## Client
 Extends Luvit's built-in `Emitter` object. This is the initial object used to interact with Discord.
 
 *Note:* Asynchronous operations (HTTP requests, WebSocket read/writes) must be called from within a coroutine. If you start your client with the `run` method, then you generally do not have to worry about this.
