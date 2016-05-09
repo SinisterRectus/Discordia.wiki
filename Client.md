@@ -89,13 +89,13 @@ Sets the email address of the Discord account in use. Password is required.
 Sets the password of the Discord account in use. Password is required.
 
 #### `setStatusIdle()`
-Sets the client's Discord activity status to idle. This will not work if the status or game name has been changed in the past 5 minutes.
+Sets the client's Discord activity status to idle. This, with game updates, are limited to 5 changes per minute.
 
 #### `setStatusOnline()`
-Sets the client's Discord activity status to online. This will not work if the status or game name has been changed in the past 5 minutes.
+Sets the client's Discord activity status to online. This, with game updates, are limited to 5 changes per minute.
 
 #### `setGameName(gameName)`
-Sets the client's Discord game name to that provided. This will not work if the status or game name has been changed in the past 5 minutes.
+Sets the client's Discord game name to that provided. This, with status updates, are limited to 5 changes per minute.
 
 #### `acceptInviteByCode(code)`
 Allows a user account to join a server using the provided invitation code. Do not use this for bot accounts.
