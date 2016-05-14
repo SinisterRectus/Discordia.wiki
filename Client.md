@@ -83,7 +83,7 @@ Sets the avatar of the Discord account in use. The avatar string must be an imag
 Sets the email address of the Discord account in use. Password is required.
 
 #### `setPassword(newPassword, password)`
-- newAvatar - string
+- newPassword - string
 - password - string
 
 Sets the password of the Discord account in use. Password is required.
