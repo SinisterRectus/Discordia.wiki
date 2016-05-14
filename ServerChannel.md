@@ -18,7 +18,7 @@ Returns a table of `Invite` objects associated with the target channel.
 #### `delete()`
 Permanently deletes the channel.
 
-*Warning:* This is cannot be undone!
+*Warning:* This cannot be undone!
 
 ### Properties
 
