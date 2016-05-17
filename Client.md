@@ -61,8 +61,8 @@ Initializes the main program loop, which listens for and handles incoming WebSoc
 #### `startKeepAliveHandler()`
 This initializes a secondary program loop, which periodically sends an outgoing WebSocket message to keep the websocket connection alive.
 
-#### `stopKeepAliveHandlers()`
-This flags the main keep alive handler to return on its next iteration, and in rare cases, any others that are running.
+#### `stopKeepAliveHandler()`
+This stops the keep alive handler from running by aborting the corresponding luv timer.
 
 #### `setUsername(newUsername, password)`
 - newUsername - string
@@ -206,8 +206,8 @@ Table of cached `PrivateChannel` objects that are known to the client.
 #### `headers`
 Table of headers to use for HTTP requests. Always contains *Content-Type* and *User-Agent*. Contains *Authorization* after login. *Content-Length* is dynamically generated when it is needed.
 
-#### `keepAliveHandlers`
-Table of references used by the client to flag keep alive handlers in the event of a WebSocket disconnect. Usually expected to be occupied by only one handler, or two in the event of a disconnect.
+#### `keepAliveHandler`
+Reference to a luv timer object used to control the interval that sends a keep alive payload via WebSocket.
 
 #### `readyTimeout`
 A libuv timer object that delays the local firing of the `ready` event until one second after all server data has been received. Does not exist after `ready` has fired.
