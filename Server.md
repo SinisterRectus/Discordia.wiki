@@ -179,6 +179,7 @@ Member object representing the server's owner. Edit with `Server:setOwner(user)`
 #### `embedChannelId`
 
 #### `verificationLevel`
+Integer representing the level of verification required for the server. Value ranges from `0` to `3`
 
 #### `large`
 
