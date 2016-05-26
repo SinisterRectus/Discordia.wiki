@@ -21,9 +21,9 @@ Returns a table of the previous 50 messages in the channel. The table is a seque
 Returns a locally cached `Message` object that has the provided ID, or `nil` if none is found. Note that the message may not be known to the client if its creation was not witnessed while the client was logged in.
 
 #### `bulkDelete(messages)`
-- messages - integer
+- messages - table of messages
 
-Deletes the amount of messages specified.
+Deletes all messages provided in a table of messages. The table indexing does not matter.
 
 ### Properties
 
