@@ -30,9 +30,6 @@ Authenticates the user by storing the provided token. Called by `run` from withi
 #### `logout()`
 Deletes the client's locally stored token.
 
-#### `stop()`
-Called the `logout` method, disconnects the WebSocket, and terminates the program.
-
 #### `getToken(email, password)` -> `string`
 - email - string
 - password - string
