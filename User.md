@@ -37,3 +37,13 @@ Returns a string URL showing the user's current avatar.
 #### `getMentionString()`
 
 Returns a string containing the Users mention (@user). Can be used to mention the player in a message sent on the server.
+
+### Properties
+
+#### `id`
+
+Returns the ID of the User specified
+
+#### `username`
+
+Returns the Username of the User specified
