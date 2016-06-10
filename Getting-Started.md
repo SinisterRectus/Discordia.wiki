@@ -1,62 +1,60 @@
-This tutorial will help you to start up your Bot
+**Discordia** is a library written in Lua for the Luvit framework. This tutorial is meant for beginner users, and will help you understand the first steps required to set up and use Discordia. You can find more general information about Discordia in the repository's [readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit at https://luvit.io/.
 
------------------------------------
-### Setting up a Discord Application
-
-#### Step 1: Create an App
-
-Visit this page: https://discordapp.com/developers/applications/me#top, and create a new application
-
-#### Step 2: Get your Oauth2 link
-
-Find the `Client/Application ID` on your application page (Should be the first numbers that come up)
-Go to this link, substituting `<ClientID>` with what your ID:
-https://discordapp.com/oauth2/authorize?client_id=<ClientID>&scope=bot
-
-That is your Oauth2 link.
-
-#### Step 3: Add the bot to your server
-
-Visit the link you just made above and set it up in a server, once that's done, your application is created.
+---
 
 ### Installation
 
-#### Step 1: Download luvit
+Discordia requires the Luvit framework to run. It will not run on a standard installation of Lua or LuaJIT. Luckily, installing both Luvit and Discordia is easy. Follow these steps:
 
-Go to the luvit website (https://luvit.io/) then follow the instructions provided there for how to install for your platform
+#### Step 1: Install Luvit
 
-#### Step 2: Open up Command Prompt
+Using a command prompt or terminal, open a new directory where you'd like to install the Luvit executables. For example:
+  - `cd C:\` or `cd ~/`
+  - `mkdir luvit`
+  - `cd luvit`
 
-Search `cmd` in your Start Menu and open up Command Prompt
+After you have done this, you can install Luvit using the instructions at https://luvit.io/install.html.
 
-#### Step 3: Install the discordia library
+#### Step 2: Install Discordia
 
-In Command Prompt, run `lit install SinisterRectus/discordia` which will install the discordia library to your directories.
+Your current working directory should be the luvit folder that you made earlier. Enter `dir` or `ls` to make sure that you have a `lit`, `luvi`, and `luvit` executable. If you do not, then your installation did not work.
 
-### Making a Lua Script
+If you do have the three, then run `lit install SinisterRectus/discordia`. Note the lowercase D in discordia here. The project is officially named Discordia, but lit package names are traditionally lowercase. This should install the latest version of Discordia and its dependencies into a folder named `deps`. Make sure that folder appeared.
 
-#### Step 1: Get a lua writer
+### Lua Programming
 
-Choose a lua writer of your choice, i.e. Sublime - make sure it is set to 'Lua'.
+If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip this part if you've even read this far. Otherwise, here is a short tutorial on writing and running your first Lua program.
 
-#### Step 2: Write your script
+#### Step 1: Get a decent text editor
 
-Write out your script. For starters, you may want to use the script in the `examples` folder to start off
+Notepad will work, but it is not a tool for productivity. You'll want to use something else. A popular alternative to Notepad is [Notepad++](https://notepad-plus-plus.org/). You might also want to consider [Atom](https://atom.io/) or [Sublime](https://www.sublimetext.com/). There is also [Emacs](https://www.gnu.org/software/emacs/), [Vim](http://www.vim.org/), and a ton of others. Pick your favorite and install it.
 
-#### Step 3: Save your script
+#### Step 2: Open a new file
 
-Save your script to the directory where the discordia library is installed (for ease of access)
-To find out where this directory is, type `dir` in Command Prompt to find out what else is there.
+All lua files have the extension `.lua`. So, in your luvit directory, make a new file with a name like `firstprogram.lua` and open it with the text editor you installed above
 
-### Running your script
+#### Step 3: Hello, world!
 
-#### Step 1: Find your script
+- In your new lua file, enter the following text: `print('Hello, world!")` and save it.
+- If your command prompt or terminal is not still open, open it, and navigate to your luvit directory, where the `luvit` executable and `firstprogram.lua` both exist. For example: `cd C:\luvit` or `cd ~/luvit`.
+- Run `luvit firstprogram.lua` and you should see `Hello, world!` printed to the console.
+- If you get a missing executable error, you might need to run `./luvit firstprogram.lua`
+- If you got a Lua error, go back to check your lua code, and make sure there are no mistakes.
 
-If your script was not saved in the directory where discordia was installed, make sure you have to path ready. Otherwise, skip this step.
+Congratulations, you've successfully installed Luvit and used it to run a Lua program.
 
-#### Step 2: Run your script
+### Additional Links
 
-If you saved the script in the directory where discordia was installed, run `luvit <script name>` in Command Prompt, if not, run `luvit <script path>` in Command Prompt.
+- https://www.lua.org/about.html - More about the Lua language
+- http://lua-users.org/wiki/LuaTutorial - Introductory tutorial
+- http://lua-users.org/wiki/TutorialDirectory - Main directory for the tutorial above
+- https://www.lua.org/pil/contents.html - *Programming In Lua* textbook. The first version is available for free online.
+- https://www.lua.org/manual/5.1/ - Lua reference manual most relevant to Luvit
+- https://luvit.io/ - Luvit's website
+- https://github.com/luvit - Luvit's repositories
+- http://luajit.org/ - LuaJIT's website
 
-This should start up your bot! 
+If you have successfully installed Luvit and Discordia, and are comfortable with using Lua, proceed to the next step of this tutorial: [[Writing your first bot]].
+
+
 
