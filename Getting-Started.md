@@ -19,7 +19,11 @@ After you have done this, you can install Luvit using the instructions at https:
 
 Your current working directory should be the luvit folder that you made earlier. Enter `dir` or `ls` to make sure that you have a `lit`, `luvi`, and `luvit` executable. If you do not, then your installation did not work.
 
-If you do have the three, then run `lit install SinisterRectus/discordia`. Note the lowercase D in discordia here. The project is officially named Discordia, but lit package names are traditionally lowercase. This should install the latest version of Discordia and its dependencies into a folder named `deps`. Make sure that folder appeared.
+If you do have the three, then run `lit install SinisterRectus/discordia` or `./lit install SinisterRectus/discordia`. Note the lowercase D in discordia here. The project is officially named Discordia, but lit package names are traditionally lowercase. This should install the latest version of Discordia and its dependencies into a folder named `deps`. Make sure that folder appeared.
+
+#### Step 3: Add Luvit to your PATH (optional)
+
+*Soon™*
 
 ### Lua Programming
 
@@ -37,8 +41,7 @@ All lua files have the extension `.lua`. So, in your luvit directory, make a new
 
 - In your new lua file, enter the following text: `print('Hello, world!")` and save it.
 - If your command prompt or terminal is not still open, open it, and navigate to your luvit directory, where the `luvit` executable and `firstprogram.lua` both exist. For example: `cd C:\luvit` or `cd ~/luvit`.
-- Run `luvit firstprogram.lua` and you should see `Hello, world!` printed to the console.
-- If you get a missing executable error, you might need to run `./luvit firstprogram.lua`
+- Run `luvit firstprogram.lua` or `./luvit firstprogram.lua` and you should see `Hello, world!` printed to the console.
 - If you got a Lua error, go back to check your lua code, and make sure there are no mistakes.
 
 Congratulations, you've successfully installed Luvit and used it to run a Lua program.
