@@ -39,7 +39,7 @@ All lua files have the extension `.lua`. So, in your luvit directory, make a new
 
 #### Step 3: Hello, world!
 
-- In your new lua file, enter the following text: `print('Hello, world!")` and save it.
+- In your new lua file, enter the following text: `print("Hello, world!")` and save it.
 - If your command prompt or terminal is not still open, open it, and navigate to your luvit directory, where the `luvit` executable and `firstprogram.lua` both exist. For example: `cd C:\luvit` or `cd ~/luvit`.
 - Run `luvit firstprogram.lua` or `./luvit firstprogram.lua` and you should see `Hello, world!` printed to the console.
 - If you got a Lua error, go back to check your lua code, and make sure there are no mistakes.
