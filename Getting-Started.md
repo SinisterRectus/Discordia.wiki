@@ -8,6 +8,8 @@ Discordia requires the Luvit framework to run. It will not run on a standard ins
 
 #### Step 1: Install Luvit
 
+##### Without Homebrew
+
 Using a command prompt or terminal, open a new directory where you'd like to install the Luvit executables. For example:
   - `cd C:\` or `cd ~/`
   - `mkdir luvit`
@@ -15,13 +17,25 @@ Using a command prompt or terminal, open a new directory where you'd like to ins
 
 After you have done this, you can install Luvit using the instructions at https://luvit.io/install.html.
 
+##### With Homebrew
+
+If you have Homebrew installed and working, this process will be a lot simpler.
+
+If you do not have `lua` installed, install it using `brew install lua`.
+Then you need to install `lit`: `brew install lit`
+Then, install `luvit`: `brew install luvit`
+
+There you go! The `lit` and `luvit` commands should work. Go ahead and try them out!
+
 #### Step 2: Install Discordia
 
-Your current working directory should be the luvit folder that you made earlier. Enter `dir` or `ls` to make sure that you have a `lit`, `luvi`, and `luvit` executable. If you do not, then your installation did not work.
+Your current working directory should be the luvit folder that you made earlier. Enter `dir` or `ls` to make sure that you have a `lit`, `luvi`, and `luvit` executable. If you do not, then your installation did not work. But if you installed luvit using homebrew, you do not need these.
 
-If you do have the three, then run `lit install SinisterRectus/discordia` or `./lit install SinisterRectus/discordia`. Note the lowercase D in discordia here. The project is officially named Discordia, but lit package names are traditionally lowercase. This should install the latest version of Discordia and its dependencies into a folder named `deps`. Make sure that folder appeared.
+If you do have the three, then run `lit install SinisterRectus/discordia` or `./lit install SinisterRectus/discordia`. Note the lowercase D in discordia here. The project is officially named Discordia, but lit package names are traditionally lowercase. This should install the latest version of Discordia and its dependencies into a folder named `deps`. Make sure that folder appeared. Again, if you installed `luvit` and `lit` using Homebrew, the folder will not appear.
 
 #### Step 3: Add Luvit to your PATH (optional)
+
+Note: If you installed `lit` and `luvit` with Homebrew, you should be good to go.
 
 *Soon™*
 
@@ -35,7 +49,9 @@ Notepad will work, but it is not a tool for productivity. You'll want to use som
 
 #### Step 2: Open a new file
 
-All lua files have the extension `.lua`. So, in your luvit directory, make a new file with a name like `firstprogram.lua` and open it with the text editor you installed above
+All lua files have the extension `.lua`. So, in your luvit directory, make a new file with a name like `firstprogram.lua` and open it with the text editor you installed above.
+
+If you do not have a luvit directory, and you installed `lit` and `luvit` with homebrew, you can create a directory for your program instead.
 
 #### Step 3: Hello, world!
 
@@ -56,6 +72,7 @@ Congratulations, you've successfully installed Luvit and used it to run a Lua pr
 - https://luvit.io/ - Luvit's website
 - https://github.com/luvit - Luvit's repositories
 - http://luajit.org/ - LuaJIT's website
+- http://brew.sh/ - Homebrew's website
 
 If you have successfully installed Luvit and Discordia, and are comfortable with using Lua, proceed to the next step of this tutorial: [[Writing your first bot]].
 
