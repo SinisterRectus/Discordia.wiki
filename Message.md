@@ -60,11 +60,11 @@ The sender of the message.
 
 #### table `mentions`
 
-#### table `members` of table `mentions`
-The list of [members](https://github.com/SinisterRectus/Discordia/wiki/Member) that were mentioned.
+#### 	table `members`
+	The list of [members](https://github.com/SinisterRectus/Discordia/wiki/Member) that were mentioned.
 
-#### table `channels` of table `mentions`
-The list of [channels](https://github.com/SinisterRectus/Discordia/wiki/Channel) that were mentioned.
+#### 	table `channels`
+	The list of [channels](https://github.com/SinisterRectus/Discordia/wiki/Channel) that were mentioned.
 
-#### table `roles` of table `mentions`
-The list of [roles](https://github.com/SinisterRectus/Discordia/wiki/Role) that were mentioned.
+#### 	table `roles`
+	The list of [roles](https://github.com/SinisterRectus/Discordia/wiki/Role) that were mentioned.
