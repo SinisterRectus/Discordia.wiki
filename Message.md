@@ -41,7 +41,7 @@ The channel the message was sent in.
 #### [Server](https://github.com/SinisterRectus/Discordia/wiki/Server) `server`
 The server the message was sent in. This can also be accessed by `channel.server`.
 
-#### `nonce`
+#### string `nonce`
 
 #### table `embeds`
 The list of embeds that were sent with the message, such as images.
