@@ -13,17 +13,17 @@ Attempts to replace the message with `content`.
 Deletes the `message` if the bot has the appropriate permissions.
 
 #### boolean `mentionsMember(member)`
-- member - [Member](https://github.com/SinisterRectus/Discordia/wiki/Member)
+- member - [[Member]]
 
 	Returns `true` if the message mentions the specified `Member`, otherwise returns `false`.
 
 #### boolean `mentionsRole(role)`
-- role - [Role](https://github.com/SinisterRectus/Discordia/wiki/Role)
+- role - [[Role]]
 
 	Returns `true` if the message mentions the specified `Role`, otherwise returns `false`.
 
 #### boolean `mentionsChannel(channel)`
-- channel - [Channel](https://github.com/SinisterRectus/Discordia/wiki/Channel)
+- channel - [[Channel]]
 
 	Returns `true` if the message mentions the specified `Channel`, otherwise returns `false`.
 
@@ -35,10 +35,10 @@ A message starts out unread, and this method marks it read.
 
 ### Properties
 
-#### [Channel](https://github.com/SinisterRectus/Discordia/wiki/Channel) `channel` - 
+#### [[Channel]] `channel` - 
 The channel the message was sent in.
 
-#### [Server](https://github.com/SinisterRectus/Discordia/wiki/Server) `server`
+#### [[Server]] `server`
 The server the message was sent in. This can also be accessed by `channel.server`.
 
 #### string `nonce`
@@ -55,7 +55,7 @@ When the message was sent.
 #### table `attachments`
 The list of attachments that were sent with the message, such as text documents or similar.
 
-#### [Member](https://github.com/SinisterRectus/Discordia/wiki/Member) `author`
+#### [[Member]] `author`
 The sender of the message.
 
 #### table `mentions`
