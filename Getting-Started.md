@@ -14,7 +14,7 @@ Using a command prompt or terminal, run the following commands to install and up
   - `brew install luajit` *(Install LuaJIT.)*
   - `brew install lit` *(Install lit.)*
   - `brew install luvit` *(Install Luvit.)*
-  - `lit update`
+  - `lit update` *(Update Luvit and lit)*
 
 Lit is Luvit's package manager, which can update Luvit, download APIs, and more. It is mainly useful for installing Discordia and updating Luvit to the latest version.
 
