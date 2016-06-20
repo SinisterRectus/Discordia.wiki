@@ -8,56 +8,40 @@ Discordia requires the Luvit framework to run. It will not run on a standard ins
 
 #### Step 1: Install Luvit
 
-Using a command prompt or terminal, open a new directory where you'd like to install the Luvit executables. For example:
-  - `cd C:\` or `cd ~/`
-  - `mkdir luvit`
-  - `cd luvit`
+Using a command prompt or terminal, run the following commands to install and update Lua, LuaJIT and Luvit:
 
-After you have done this, you can install Luvit using the instructions at https://luvit.io/install.html.
+  - `brew install lua` *(Install Lua.)*
+  - `brew install luajit` *(Install LuaJIT.)*
+  - `brew install lit` *(Install lit.)*
+  - `brew install luvit` *(Install Luvit.)*
+  - `lit update`
+
+Lit is Luvit's package manager, which can update Luvit, download APIs, and more. It is mainly useful for installing Discordia and updating Luvit to the latest version.
 
 #### Step 2: Install Discordia
 
-Your current working directory should be the luvit folder that you made earlier. Enter `dir` or `ls` to make sure that you have a `lit`, `luvi`, and `luvit` executable. If you do not, then your installation did not work.
+In order to install Discordia, you'll need to run this command:
 
-If you do have the three, then run `lit install SinisterRectus/discordia` or `./lit install SinisterRectus/discordia`. Note the lowercase D in discordia here. The project is officially named Discordia, but lit package names are traditionally lowercase. This should install the latest version of Discordia and its dependencies into a folder named `deps`. Make sure that folder appeared.
+  - `lit install SinisterRectus/discordia`
 
-#### Step 3: Add Luvit to your PATH (optional)
+Note the lowercase D in discordia here. The project is officially named Discordia, but lit package names are traditionally lowercase.
 
-*Soon™*
+#### Step 3: Run your Program
 
-### Lua Programming
+Now that you've got Luvit up and running, we'll need to run some code in order to make a bot. No worries, this is as easy as `luvit pie` (if your file is named `pie.lua` that is).
 
-If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip this part if you've even read this far. Otherwise, here is a short tutorial on writing and running your first Lua program.
-
-#### Step 1: Get a decent text editor
-
-Notepad will work, but it is not a tool for productivity. You'll want to use something else. A popular alternative to Notepad is [Notepad++](https://notepad-plus-plus.org/). You might also want to consider [Atom](https://atom.io/) or [Sublime](https://www.sublimetext.com/). There is also [Emacs](https://www.gnu.org/software/emacs/), [Vim](http://www.vim.org/), and a ton of others. Pick your favorite and install it.
-
-#### Step 2: Open a new file
-
-All lua files have the extension `.lua`. So, in your luvit directory, make a new file with a name like `firstprogram.lua` and open it with the text editor you installed above
-
-#### Step 3: Hello, world!
-
-- In your new lua file, enter the following text: `print("Hello, world!")` and save it.
-- If your command prompt or terminal is not still open, open it, and navigate to your luvit directory, where the `luvit` executable and `firstprogram.lua` both exist. For example: `cd C:\luvit` or `cd ~/luvit`.
-- Run `luvit firstprogram.lua` or `./luvit firstprogram.lua` and you should see `Hello, world!` printed to the console.
-- If you got a Lua error, go back to check your lua code, and make sure there are no mistakes.
-
-Congratulations, you've successfully installed Luvit and used it to run a Lua program.
+In order to run your program, you'll need to run `luvit [program]` where [program] is the path to your program.
 
 ### Additional Links
 
 - https://www.lua.org/about.html - More about the Lua language
 - http://lua-users.org/wiki/LuaTutorial - Introductory tutorial
-- http://lua-users.org/wiki/TutorialDirectory - Main directory for the tutorial above
+- http://lua-users.org/wiki/TutorialDirectory - A list of tutorials
 - https://www.lua.org/pil/contents.html - *Programming In Lua* textbook. The first version is available for free online.
 - https://www.lua.org/manual/5.1/ - Lua reference manual most relevant to Luvit
 - https://luvit.io/ - Luvit's website
 - https://github.com/luvit - Luvit's repositories
 - http://luajit.org/ - LuaJIT's website
+- http://brew.sh - Homebrew's website
 
 If you have successfully installed Luvit and Discordia, and are comfortable with using Lua, proceed to the next step of this tutorial: [[Writing your first bot]].
-
-
-
