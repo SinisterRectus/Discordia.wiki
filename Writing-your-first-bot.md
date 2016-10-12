@@ -22,3 +22,24 @@ You have now a bot!
 * Run `luvit yourFile.lua` in your VPS / command line (you **must** have all [dependencies](https://github.com/SinisterRectus/Discordia/blob/master/README.md) **installed**) and the bot will turn online.
 
 Edit the source, add functions, do whatever you want, but remember, do not share your Token ;) 
+
+
+## **Let's move on the important part!**
+
+Let's imagine we want to code a bot that will welcome every new user to our server.
+The first thing we need to have in mind is:
+* The member object has a state.
+* The member object is formed like a table with this data: `mute / server / status / nickname / joinedAt / username`; we will see later how to use this data.
+
+Once we have this correctly placed in our misconfigured brain we can start coding it.
+
+_Warning, I highly recommend you to have Developer Mode activated_
+![](http://i.imgur.com/cUTy09V.png)
+
+
+### **Let's Code!**
+I've written short code that is full of explanations, click [here](https://github.com/PurgePJ/LuaDiscordBots/blob/master/WritingYourFirstBot.lua) to go there.
+
+By following that example you will be able to message new users!
+
+Look at the gif to see how it looks: https://gyazo.com/4377246031a638a7c0c6782d00003d58
