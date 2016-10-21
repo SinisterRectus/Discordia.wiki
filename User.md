@@ -42,8 +42,21 @@ Returns a string containing the Users mention (@user). Can be used to mention th
 
 #### `id`
 
-Returns the ID of the User specified
+Returns the ID of the User specified.
 
 #### `username`
 
-Returns the Username of the User specified
+Returns the Username of the User specified.
+
+#### `bot `
+
+Returns True or False whether the User is a bot or not.
+
+#### `discriminator`
+
+Returns user's discriminator. (#5342)
+
+#### `avatar `
+
+Returns user's avatar.
+
