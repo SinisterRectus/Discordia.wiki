@@ -38,7 +38,7 @@ _Warning, I highly recommend you to have Developer Mode activated_
 
 
 ### **Let's Code!**
-I've written a short code that is full of explanations, click [here](https://github.com/SinisterRectus/Discordia/blob/master/examples/WritingYourFirstBot.lua) to go there.
+I've written a short code that is full of explanations, click [here](https://github.com/SinisterRectus/Discordia/blob/master/examples/reply.lua) to go there.
 
 By following that example you will be able to message new users!
 
