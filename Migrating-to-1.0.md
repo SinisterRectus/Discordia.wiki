@@ -91,3 +91,5 @@ for index, role in pairs(member.roles) do
   --code here
 end
 ```
+However, there's more getter functions, such as:
+``member:getRoles()``
