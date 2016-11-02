@@ -4,6 +4,7 @@ I highly recommend you to read the [ChangeLog](https://github.com/SinisterRectus
 
 **Important changes**
 
+* To initialize the client, you have to use ``local client = discordia.Client() `` instead of `` discordia.Client:new() ``.
 * Server object has been changed to Guild, anything using "Server" must be accessed now with "Guild" instead.
 * There's a custom Cache to store Discord objects.
 
@@ -64,7 +65,7 @@ end)
 * Some functions have also changed, for example kick.
 ```lua
 -- 1.0 code --
-user:kick(message.guild) / guild:kickUser(self) -- I recommend you using the first one if you are unsure about the 2nd method (which is the same)
+user:kick(message.guild) / guild:kickUser(self)
 
 -- pre-1.0 code --
 server:kick(user) / User:kick(server) -- both were accepted
@@ -75,3 +76,18 @@ Some other changes:
 
 * Now you can access some functions with some alias like:
    - user.mentionString instead of user:getMentionString()
+
+* For getting roles, members, etc. you use this format:
+```lua
+-- 1.0 code --
+for role in member.roles do
+  --code here
+end
+```
+versus:
+```lua
+-- pre-1.0 code --
+for index, role in pairs(member.roles) do
+  --code here
+end
+```
