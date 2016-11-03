@@ -1,70 +1,26 @@
-A `message` is a container for text- and/or image-based communication across channels.
-
----
-
-### Methods
-
-#### nil `setContent(content)`
-- content - string
-
-Attempts to replace the message with `content`.
-
-#### nil `delete()`
-Deletes the `message` if the bot has the appropriate permissions.
-
-#### boolean `mentionsMember(member)`
-- member - [[Member]]
-
-	Returns `true` if the message mentions the specified `Member`, otherwise returns `false`.
-
-#### boolean `mentionsRole(role)`
-- role - [[Role]]
-
-	Returns `true` if the message mentions the specified `Role`, otherwise returns `false`.
-
-#### boolean `mentionsChannel(channel)`
-- channel - [[Channel]]
-
-	Returns `true` if the message mentions the specified `Channel`, otherwise returns `false`.
-
-#### nil `acknowledge()`
-
-A message starts out unread, and this method marks it read.
-
----
+# Message
+#### [description]
+### Properties Inherited From Snowflake
+| Name      | Type   | Mutable |
+| --------- | ------ |:-------:|
+| client    | Client |         |
+| createdAt | number |         |
+| id        | string |         |
 
 ### Properties
+| Name              | Type        | Mutable |
+| ----------------- | ----------- |:-------:|
+| author            | User        |         |
+| channel           | TextChannel |         |
+| content           | string      |    X    |
+| editedTimestamp   | string      |         |
+| guild             | Guild       |         |
+| member            | Member      |         |
+| mentionedChannels | function    |         |
+| mentionedRoles    | function    |         |
+| mentionedUsers    | function    |         |
+| pinned            | boolean     |         |
+| timestamp         | string      |         |
+| tts               | boolean     |         |
+| type              | string      |         |
 
-#### [[Channel]] `channel` - 
-The channel the message was sent in.
-
-#### [[Server]] `server`
-The server the message was sent in. This can also be accessed by `channel.server`.
-
-#### string `nonce`
-
-#### table `embeds`
-The list of embeds that were sent with the message, such as images.
-
-#### string `content`
-The raw content of the message.
-
-#### string `timestamp`
-When the message was sent.
-
-#### table `attachments`
-The list of attachments that were sent with the message, such as text documents or similar.
-
-#### [[Member]] `author`
-The sender of the message.
-
-#### table `mentions`
-
-#### table `members` of table `mentions`
-A list containing [[Member]]s that were mentioned.
-
-#### table `channels` of table `mentions`
-A list containing [[Channel]]s that were mentioned.
- 
-#### table `roles` of table `mentions`
-A list containing [[Role]]s that were mentioned.
