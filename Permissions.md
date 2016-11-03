@@ -1,6 +1,6 @@
 #### [description]
 ### Class Properties
-| Name  | Type   | Mutable |
-| ----- | ------ |:-------:|
-| value | number |         |
+| Name  | Type   | Mutable | Description                                |
+| ----- | ------ |:-------:| ------------------------------------------ |
+| value | number |         | Decimal representing the total permissions |
 
