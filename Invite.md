@@ -1,11 +1,16 @@
 #### [description]
+### Properties Inherited From [[Container]]
+| Name   | Type   | Mutable | Description                                        |
+| ------ | ------ |:-------:| -------------------------------------------------- |
+| client | Client |         | Client object to which the Discord object is known |
+| parent | *      |         | Parent Discord object (ex: the Guild of a Member)  |
+
 ### Class Properties
 | Name        | Type    | Mutable | Description                                               |
 | ----------- | ------- |:-------:| --------------------------------------------------------- |
 | channelId   | string  |         | Snowflake ID of the channel for which the invite exists   |
 | channelName | string  |         | Name of the channel for which the invite exists           |
 | channelType | string  |         | Type of the channel for which the invite exists           |
-| client      | Client  |         | Client object to which the Discord object is known        |
 | code        | string  |         | Invite identifying code                                   |
 | createdAt   | string  |         | When the invite was created                               |
 | guildId     | string  |         | Snowflake ID of the guild for which the invite exists     |
@@ -13,7 +18,6 @@
 | inviter     | User    |         | The user that created the invite (nil for widget invites) |
 | maxAge      | number  |         | How many seconds since creation the invite lasts          |
 | maxUses     | number  |         | How many times the invite can be used                     |
-| parent      | *       |         | Parent Discord object (ex: the Guild of a Member)         |
 | revoked     | boolean |         | Whether the invite is revoken and invalid                 |
 | temporary   | boolean |         | Whether the invite grants temporary guild membership      |
 | uses        | number  |         | How many times this invite has been used                  |

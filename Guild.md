@@ -1,4 +1,16 @@
 #### [description]
+### Properties Inherited From [[Container]]
+| Name   | Type   | Mutable | Description                                        |
+| ------ | ------ |:-------:| -------------------------------------------------- |
+| client | Client |         | Client object to which the Discord object is known |
+| parent | *      |         | Parent Discord object (ex: the Guild of a Member)  |
+
+### Properties Inherited From [[Snowflake]]
+| Name      | Type   | Mutable | Description                                                     |
+| --------- | ------ |:-------:| --------------------------------------------------------------- |
+| createdAt | number |         | Unix time in seconds at which the object was created by Discord |
+| id        | string |         | Snowflake ID for the object                                     |
+
 ### Class Properties
 | Name                 | Type              | Mutable | Description                                                                    |
 | -------------------- | ----------------- |:-------:| ------------------------------------------------------------------------------ |
@@ -7,12 +19,9 @@
 | bannedUsers          | function          |         | Iterator for the banned users in the guild                                     |
 | channelCount         | number            |         | How many GuildChannels are cached for the guild                                |
 | channels             | function          |         | Iterator for the GuildChannels cached for the guild                            |
-| client               | Client            |         | Client object to which the Discord object is known                             |
-| createdAt            | number            |         | Unix time in seconds at which the object was created by Discord                |
 | defaultChannel       | GuildTextChannel  |         | The guild's default text channel                                               |
 | defaultRole          | Role              |         | The guild's '@everyone' role                                                   |
 | icon                 | string            |    X    | Hash representing the guild's icon                                             |
-| id                   | string            |         | Snowflake ID for the object                                                    |
 | invites              | function          |         | Iterator for the guild's invites (not cached)                                  |
 | joinedAt             | string            |         | Date and time at which the client joined the guild                             |
 | large                | boolean           |         | Whether the guild has a lot of members                                         |
@@ -25,7 +34,6 @@
 | name                 | string            |    X    | Name of the guild                                                              |
 | notificationsSetting | number            |         | Default message notifications setting for members                              |
 | owner                | Member            |    X    | The member that owns the server                                                |
-| parent               | *                 |         | Parent Discord object (ex: the Guild of a Member)                              |
 | region               | string            |    X    | String representing the guild's voice region                                   |
 | roleCount            | number            |         | How many Roles are cached for the guild                                        |
 | roles                | function          |         | Iterator for the Roles cached for the guild                                    |
