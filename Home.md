@@ -8,6 +8,32 @@ Discordia is a Discord API library written in Lua for the Luvit framework. Here,
 - Asynchronous programming
 - Using timers to delay actions
 
-### Documentation
+### Documentation (WIP)
 
-- WIP: See pages to the right
+- [[API]]
+- [[Cache]]
+- [[Channel]]
+- [[Client]]
+- [[Color]]
+- [[Container]]
+- [[Deque]]
+- [[Emitter]]
+- [[Guild]]
+- [[GuildChannel]]
+- [[GuildTextChannel]]
+- [[GuildVoiceChannel]]
+- [[Invite]]
+- [[Member]]
+- [[Message]]
+- [[OrderedCache]]
+- [[PermissionOverwrite]]
+- [[Permissions]]
+- [[PrivateChannel]]
+- [[RateLimiter]]
+- [[Role]]
+- [[Snowflake]]
+- [[Socket]]
+- [[Stopwatch]]
+- [[TextChannel]]
+- [[User]]
+- [[VoiceState]]
