@@ -1,4 +1,3 @@
-# GuildChannel
 #### [description]
 ### Properties Inherited From Channel
 | Name      | Type    | Mutable |

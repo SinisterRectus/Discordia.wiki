@@ -1,4 +1,3 @@
-# Channel
 #### [description]
 ### Properties Inherited From Snowflake
 | Name      | Type   | Mutable |

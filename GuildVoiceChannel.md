@@ -1,4 +1,3 @@
-# GuildVoiceChannel
 #### [description]
 ### Properties Inherited From GuildChannel
 | Name                     | Type     | Mutable |

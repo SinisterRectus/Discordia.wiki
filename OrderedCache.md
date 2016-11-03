@@ -1,4 +1,3 @@
-# OrderedCache
 #### [description]
 ### Properties Inherited From Cache
 | Name  | Type   | Mutable |

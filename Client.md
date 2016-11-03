@@ -1,4 +1,3 @@
-# Client
 #### [description]
 ### Properties
 | Name                   | Type     | Mutable |

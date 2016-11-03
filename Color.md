@@ -1,4 +1,3 @@
-# Color
 #### [description]
 ### Properties
 | Name  | Type   | Mutable |

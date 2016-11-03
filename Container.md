@@ -1,4 +1,3 @@
-# Container
 #### [description]
 ### Properties
 | Name   | Type   | Mutable |

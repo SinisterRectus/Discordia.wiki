@@ -1,4 +1,3 @@
-# Stopwatch
 #### [description]
 ### Properties
 | Name         | Type   | Mutable |

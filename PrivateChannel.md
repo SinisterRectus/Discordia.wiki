@@ -1,4 +1,3 @@
-# PrivateChannel
 #### [description]
 ### Properties Inherited From TextChannel
 | Name           | Type     | Mutable |
