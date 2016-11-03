@@ -2,7 +2,7 @@
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |
 | --------- | ------- |:-------:| -------------------------------- |
-| isPrivate | boolean |         | Whether the channel is prviate   |
+| isPrivate | boolean |         | Whether the channel is private   |
 | type      | string  |         | The channel type (text or voice) |
 
 ### Properties Inherited From [[Container]]

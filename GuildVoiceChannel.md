@@ -2,7 +2,7 @@
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |
 | --------- | ------- |:-------:| -------------------------------- |
-| isPrivate | boolean |         | Whether the channel is prviate   |
+| isPrivate | boolean |         | Whether the channel is private   |
 | type      | string  |         | The channel type (text or voice) |
 
 ### Properties Inherited From [[Container]]
@@ -16,7 +16,7 @@
 | ------------------------ | -------- |:-------:| ----------------------------------------------------------- |
 | guild                    | Guild    |         | The guild in which the channel exists                       |
 | invites                  | function |         | Iterator for the channel's invites (not cached)             |
-| name                     | string   |    X    | The name of the guild chanel                                |
+| name                     | string   |    X    | The name of the guild channel                               |
 | permissionOverwriteCount | number   |         | How many permission overwrites are cached for this channel  |
 | permissionOverwrites     | function |         | Iterator for cached permission overwrites                   |
 | position                 | number   |    X    | The position of the channel in the guild's list of channels |
