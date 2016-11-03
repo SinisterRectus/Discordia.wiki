@@ -1,10 +1,10 @@
 #### [description]
-### Properties Inherited From Container
+### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable |
 | ------ | ------ |:-------:|
 | client | Client |         |
 
-### Properties
+### Class Properties
 | Name      | Type    | Mutable |
 | --------- | ------- |:-------:|
 | channelId | string  |         |

@@ -1,10 +1,10 @@
 #### [description]
-### Properties Inherited From Cache
+### Properties Inherited From [[Cache]]
 | Name  | Type   | Mutable |
 | ----- | ------ |:-------:|
 | count | number |         |
 
-### Properties
+### Class Properties
 | Name  | Type   | Mutable |
 | ----- | ------ |:-------:|
 | limit | number |         |

@@ -1,14 +1,22 @@
 #### [description]
-### Properties Inherited From Channel
+### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable |
 | --------- | ------- |:-------:|
-| client    | Client  |         |
-| createdAt | number  |         |
-| id        | string  |         |
 | isPrivate | boolean |         |
 | type      | string  |         |
 
-### Properties
+### Properties Inherited From [[Container]]
+| Name   | Type   | Mutable |
+| ------ | ------ |:-------:|
+| client | Client |         |
+
+### Properties Inherited From [[Snowflake]]
+| Name      | Type   | Mutable |
+| --------- | ------ |:-------:|
+| createdAt | number |         |
+| id        | string |         |
+
+### Class Properties
 | Name                     | Type     | Mutable |
 | ------------------------ | -------- |:-------:|
 | guild                    | Guild    |         |

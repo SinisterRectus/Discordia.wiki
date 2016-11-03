@@ -1,12 +1,16 @@
 #### [description]
-### Properties Inherited From Snowflake
+### Properties Inherited From [[Container]]
+| Name   | Type   | Mutable |
+| ------ | ------ |:-------:|
+| client | Client |         |
+
+### Properties Inherited From [[Snowflake]]
 | Name      | Type   | Mutable |
 | --------- | ------ |:-------:|
-| client    | Client |         |
 | createdAt | number |         |
 | id        | string |         |
 
-### Properties
+### Class Properties
 | Name      | Type    | Mutable |
 | --------- | ------- |:-------:|
 | isPrivate | boolean |         |

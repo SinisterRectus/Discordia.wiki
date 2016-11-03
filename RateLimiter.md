@@ -1,5 +1,5 @@
 #### [description]
-### Properties Inherited From Deque
+### Properties Inherited From [[Deque]]
 | Name  | Type   | Mutable |
 | ----- | ------ |:-------:|
 | count | number |         |

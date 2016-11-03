@@ -1,5 +1,5 @@
 #### [description]
-### Properties
+### Class Properties
 | Name  | Type   | Mutable |
 | ----- | ------ |:-------:|
 | count | number |         |
