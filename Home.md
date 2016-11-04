@@ -1,24 +1,24 @@
-## Welcome to the Discordia Wiki
+# Welcome to the Discordia Wiki
 
 Discordia is a Discord API library written in Lua for the Luvit runtime. Here, you can find instructions and tutorials on how to use Discordia to build Discord bots. This Wiki, like the library itself, is a work in progress. Feel free to make constructive contributions.
 
-### Tutorials
+## Tutorials
 - [[Getting started]]
 - [[Writing your first bot]]
 - Using timers to delay your code
 - Accessing cached Discord objects
 
-### Documentation
+## Documentation
 
-#### General
+### General
 
 Discordia is *object-oriented*, *event-driven*, and *asynchronous*.
 
-##### Object-Oriented
+#### Object-Oriented
 
 Discordia uses a custom class system where instances inherit from classes via metatables in the typical Lua fashion. Multiple inheritance and documentation are also supported.
 
-###### Properties
+##### Properties
 
 Public properties (or attributes) are formatted in `camelCase` and can be accessed directly or via an accessor method. For example, here are two equivalent ways to accessing a guild's default channel:
 ```lua
@@ -32,7 +32,7 @@ guild:setName("foo")
 ```
 Internally used properties are prefixed with an underscore (ex: `_channel`). Users should not modify these values, and ideally, should never need to access them. They are also formatted with `snake_case` for compatibility with Discord naming.
 
-###### Methods
+##### Methods
 
 Public methods (or member functions) are formatted in `camelCase`. Internally used methods are the same, but are prefixed with an underscore. Users should not use these methods.
 
@@ -48,7 +48,7 @@ object.method(object, arg)
 Class.method(object, arg)
 ```
 
-##### Event-Driven
+#### Event-Driven
 
 Discordia uses an event emitter to emit events. Listener callbacks can be registered to these events, and the callback(s) will be called every time the event is emitted. For example:
 ```lua
@@ -60,7 +60,7 @@ In this example, the event name is `messageCreate`, and is fired every time a Di
 
 For a list of events and more detail on each one, please see the [[Events]] page.
 
-##### Asynchronous
+#### Asynchronous
 
 Discordia uses coroutines for asynchronous behavior. Essentially, a blocking function will only block other functions that are called from within the same coroutine. For example:
 
@@ -93,7 +93,7 @@ Also, a word of advice: never resume a coroutine that you didn't yield yourself!
 For more information on coroutines, consult Lua documentation.
 
 
-#### Classes
+### Classes
 
 - [[API]]
 - [[Cache]]
