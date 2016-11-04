@@ -34,7 +34,7 @@ Internally used properties are prefixed with an underscore (ex: `_channel`). Use
 
 Public methods (or member functions) are formatted in `camelCase`. Internally used methods are the same, but are prefixed with an underscore. Users should not use these methods.
 
-As mentioned above, there are `get` and `set` methods that are directly associated with each individual property. There are also many additional methods. Consult the [class documentation](#Classes) below for more details.
+As mentioned above, there are `get` and `set` methods that are directly associated with each individual property. There are also many additional methods. Consult the [class documentation](#classes) below for more details.
 
 Remember that Lua methods are often invoked using the `:` character, which is syntactical sugar for passing a self reference:
 ```lua
@@ -50,7 +50,7 @@ Class.method(object, arg)
 
 Discordia uses an event emitter to emit events. Listener callbacks can be registered to these events, and the callback(s) will be called every time the event is emitted. For example:
 ```lua
-client:on("essageCreate", function(message)
+client:on("messageCreate", function(message)
 	print(message.author.username, message.content)
 end)
 ```
