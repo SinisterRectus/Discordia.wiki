@@ -8,10 +8,8 @@
 | value | number |         | Decimal value representing the total color |
 
 ### Class Methods
-#### copy()
-Returns a new Color instance that is a copy of the original.
-
-#### toHex()
-Returns a hex string for the color's value.
-
+| Prototype | Description                                                  |
+| ------- | ------------------------------------------------------------ |
+| copy()  | Returns a new Color instance that is a copy of the original. |
+| toHex() | Returns a hex string for the color's value.                  |
 

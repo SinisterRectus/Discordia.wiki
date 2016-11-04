@@ -10,7 +10,7 @@
 | seconds      | number |         | Elapsed time in seconds      |
 
 ### Class Methods
-#### restart()
-Sets the stopwatch's time to zero.
-
+| Prototype | Description                        |
+| --------- | ---------------------------------- |
+| restart() | Sets the stopwatch's time to zero. |
 
