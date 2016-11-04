@@ -10,7 +10,7 @@ Before you code your bot, you will need to make a Discord Application:
 
 You will be prompted to this page:
 
-* Press _Create a Bot User_ and there will appear some more options like "Public Bot" which means, if it's ticked everyone will be able to add it to his server; what is important for us is pressing "click to reveal" right of Token. There will appear a long _thing_. Keep it **safe** and **do not share** it with nobody!
+* Press _Create a Bot User_ and there will appear some more options like "Public Bot" which means, if it's ticked everyone will be able to add it to his guild; what is important for us is pressing "click to reveal" right of Token. There will appear a long _thing_. Keep it **safe** and **do not share** it with nobody!
 ![](http://i.imgur.com/qeQGqVC.png)
 
 * Token:
@@ -25,10 +25,10 @@ Edit the source, add functions, do whatever you want, but remember, do not share
 
 ## **Let's move on the important part!**
 
-Let's imagine we want to code a bot that will welcome every new user to our server.
+Let's imagine we want to code a bot that will welcome every new user to our guild.
 The first thing we need to have in mind is:
 * The member object has a state.
-* The member object is formed like a table with this data: `mute / server / status / nickname / joinedAt / username / ...`; we will see later how to use this data.
+* The member object is formed like a table with this data: `guild / nickname / joinedAt / username / ...`; we will see later how to use this data.
 
 _Warning, I highly recommend you to have Developer Mode activated_
 ![](http://i.imgur.com/cUTy09V.png)
