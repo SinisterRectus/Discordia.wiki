@@ -1,5 +1,3 @@
-## Lua Programming
-
 If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip to [Discordia Programming](#Discordia-Programming) below.
 
 ### Step 1: Get a decent text editor
@@ -30,4 +28,6 @@ Here are some resources you can use to learn more about Lua, Luvit, and LuaJIT:
 - https://github.com/luvit - Luvit's repositories
 - http://luajit.org/ - LuaJIT's website
 
-## Discordia Programming
+----
+
+Prev: [[Installing Discordia]] | Next: [[Writing your first bot]]

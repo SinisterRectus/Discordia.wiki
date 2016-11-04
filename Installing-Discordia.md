@@ -19,4 +19,4 @@ If you do have the three, then run `lit install SinisterRectus/discordia` or `./
 
 ----
 
-Prev: [[Setting up a Discord application]] | Next : [[Writing your first bot]]
+Prev: [[Setting up a Discord application]] | Next : [[Lua programming]]

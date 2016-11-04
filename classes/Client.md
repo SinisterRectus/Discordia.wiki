@@ -30,3 +30,29 @@
 | users                  | function |         | Iterator for the Users cached for the client                    |
 | verified               | boolean  |         | Whether the client account is verified by Discord               |
 
+### Methods Inherited From [[Emitter]]
+#### emit(name[, ...])
+Emits a named event with an optional variable amount of arguments.
+
+#### listenerCount(name)
+Returns the number of listeners that are registered to a named event.
+
+#### listeners(name)
+Returns a table of listeners registered to a named event.
+
+#### on(name, listener)
+Registers a listener function that is called every time a named event is emitted.
+
+#### once(name, listener)
+Registers a listener function that is called once and unregistered when a named event is emitted.
+
+#### propagate(name, target)
+Causes all named event emissions to propagates to another target emitter.
+
+#### removeAllListeners(name)
+Unregisters all listeners from a named event.
+
+#### removeListener(name, listener)
+Unregisters a listener from a named event.
+
+

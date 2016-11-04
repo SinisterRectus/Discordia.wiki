@@ -9,3 +9,8 @@
 | nanoseconds  | number |         | Elapsed time in nanoseconds  |
 | seconds      | number |         | Elapsed time in seconds      |
 
+### Class Methods
+#### restart()
+Sets the stopwatch's time to zero.
+
+

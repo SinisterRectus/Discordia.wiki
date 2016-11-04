@@ -5,8 +5,10 @@ If you need help with something, don't hesitate to ask in our [Discord channel](
 ## Tutorials
 - [[Setting up a Discord application]]
 - [[Installing Discordia]]
-- [[Writing your first bot]]
+- [[Lua Programming]]
+- Writing your first bot
 - Accessing cached Discord objects
+- Permissions
 - Using timers to delay your code
 
 ## Documentation
@@ -95,7 +97,7 @@ For more information on coroutines, consult Lua documentation.
 
 ### Classes
 
-The following is a list of documented Discordia classes. This documentation can also be viewed by calling the `help` method on any Discordia object or class. It will print the information to your console.
+The following is a list of Discordia classes and their properties and methods. This information can also be viewed by calling the `help` method on any Discordia object or class. Since these files are auto-generated, editing them here will not propagate fixes to their source unless I notice the change. Please raise an issue if critical mistakes found.
 
 - [[API]]
 - [[Cache]]
