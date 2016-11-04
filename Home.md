@@ -6,8 +6,8 @@ If you need help with something, don't hesitate to ask in our [Discord channel](
 - [[Setting up a Discord application]]
 - [[Installing Discordia]]
 - [[Writing your first bot]]
-- Using timers to delay your code
 - Accessing cached Discord objects
+- Using timers to delay your code
 
 ## Documentation
 
@@ -81,20 +81,21 @@ coroutine.wrap(function()
 		channel:sendMessage('Hello!')
 	end
 end)()
+
 coroutine.wrap(function()
 	channel.guild:createTextChannel('new-channel')
 end)()
 ```
-It is worth noting that each event callback is already wrapped with a coroutine. Generally, users will not need to construct their own coroutines unless they want more asynchronicity or if they are calling API methods from outside of an event callback.
+It is worth noting that **each event callback is already wrapped with a coroutine**. Generally, users will not need to construct their own coroutines unless they want more asynchronicity or if they are calling API methods from outside of an event callback.
 
-Note: If you get an error "attempt to yield across C-call boundry", then it is probably because you are trying to call an API method from outside of a coroutine.
-
-Also, a word of advice: never resume a coroutine that you didn't yield yourself!
+If you get an error "attempt to yield across C-call boundry", then it is probably because you are trying to call an API method from outside of a coroutine. Also, a word of advice: never resume a coroutine that you didn't yield yourself!
 
 For more information on coroutines, consult Lua documentation.
 
 
 ### Classes
+
+The following is a list of documented Discordia classes. This documentation can also be viewed by calling the `help` method on any Discordia object or class. It will print the information to your console.
 
 - [[API]]
 - [[Cache]]

@@ -1,6 +1,6 @@
 ## Lua Programming
 
-If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip this part if you've even read this far. Otherwise, here is a short tutorial on writing and running your first Lua program.
+If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip to [Discordia Programming](#Discordia-Programming) below.
 
 ### Step 1: Get a decent text editor
 
@@ -8,18 +8,18 @@ Notepad will work, but it is not a tool for productivity. You'll want to use som
 
 ### Step 2: Open a new file
 
-All Lua files have the extension `.lua`. So, in your luvit directory, make a new file with a name like `firstprogram.lua` and open it with the text editor you installed above
+All Lua files have the extension `.lua`. In directory where you installed Luvit earlier, make a new file with a name like `firstprogram.lua` and open it with the text editor you installed above.
 
 ### Step 3: Hello, world!
 
 - In your new Lua file, enter the following text: `print("Hello, world!")` and save it.
-- If your command prompt or terminal is not still open, open it, and navigate to your luvit directory, where the `luvit` executable and `firstprogram.lua` both exist. For example: `cd C:\luvit` or `cd ~/luvit`.
+- If your command prompt or terminal is not still open, open one, and navigate to your luvit directory, where the `luvit` executable and `firstprogram.lua` both exist. For example: `cd C:\luvit` or `cd ~/luvit`.
 - Run `luvit firstprogram.lua` or `./luvit firstprogram.lua` and you should see `Hello, world!` printed to the console.
 - If you got a Lua error, go back to check your lua code, and make sure there are no mistakes.
 
-Congratulations, you've successfully installed Luvit and used it to run a Lua program.
+### Additional Links
 
-## Additional Links
+Here are some resources you can use to learn more about Lua, Luvit, and LuaJIT:
 
 - https://www.lua.org/about.html - More about the Lua language
 - http://lua-users.org/wiki/LuaTutorial - Introductory tutorial
@@ -29,3 +29,5 @@ Congratulations, you've successfully installed Luvit and used it to run a Lua pr
 - https://luvit.io/ - Luvit's website
 - https://github.com/luvit - Luvit's repositories
 - http://luajit.org/ - LuaJIT's website
+
+## Discordia Programming
