@@ -1,26 +1,3 @@
-**Discordia** is a library written in Lua for the Luvit runtime. This tutorial is meant for beginner users, and will help you understand the first steps required to set up and use Discordia. You can find more general information about Discordia in the repository's [readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit at https://luvit.io/.
-
-## Installation
-
-Discordia requires the Luvit framework to run. It will not run on a standard installation of Lua or LuaJIT. Luckily, installing both Luvit and Discordia is easy. Follow these steps:
-
-### Step 1: Install Luvit
-
-Using a command prompt or terminal, open a new directory where you'd like to install the Luvit executables. For example:
-  - `cd C:\` or `cd ~/`
-  - `mkdir luvit`
-  - `cd luvit`
-
-After you have done this, you can install Luvit using the instructions at https://luvit.io/install.html.
-
-### Step 2: Install Discordia
-
-Your current working directory should be the luvit folder that you made earlier. Enter `dir` or `ls` to make sure that you have a `lit`, `luvi`, and `luvit` executable. If you do not, then your installation did not work.
-
-If you do have the three, then run `lit install SinisterRectus/discordia` or `./lit install SinisterRectus/discordia`. Note the lowercase D in discordia here. The project is officially named Discordia, but lit package names are traditionally lowercase. This should install the latest version of Discordia and its dependencies into a folder named `deps`. Make sure that folder appeared.
-
-**Note**: If you are updating Discordia, delete your old Discordia folder and then re-install the library via lit.
-
 ## Lua Programming
 
 If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip this part if you've even read this far. Otherwise, here is a short tutorial on writing and running your first Lua program.
@@ -52,5 +29,3 @@ Congratulations, you've successfully installed Luvit and used it to run a Lua pr
 - https://luvit.io/ - Luvit's website
 - https://github.com/luvit - Luvit's repositories
 - http://luajit.org/ - LuaJIT's website
-
-If you have successfully installed Luvit and Discordia, and are comfortable with using Lua, proceed to the next step of this tutorial: [[Writing your first bot]].

@@ -1,7 +1,10 @@
-Discordia is a Discord API library written in Lua for the Luvit runtime. Here, you can find instructions and tutorials on how to use Discordia to build Discord bots. This Wiki, like the library itself, is a work in progress. Feel free to make constructive contributions.
+**Discordia** is a Discord API library written in Lua for the Luvit runtime. Here, you can find tutorials and API references for the library. You can find more general information about Discordia in the repository's [readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit at https://luvit.io/.
+
+If you need help with something, don't hesitate to ask in our [Discord channel](https://discord.gg/0SBTUU1wZTWVpm07), but please read the documentation first!
 
 ## Tutorials
-- [[Getting started]]
+- [[Setting up a Discord application]]
+- [[Installing Discordia]]
 - [[Writing your first bot]]
 - Using timers to delay your code
 - Accessing cached Discord objects
