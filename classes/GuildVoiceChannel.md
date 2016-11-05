@@ -1,4 +1,4 @@
-#### [description]
+#### Represents a Discord guild voice channel.
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |
 | --------- | ------- |:-------:| -------------------------------- |
@@ -12,14 +12,14 @@
 | parent | *      |         | Parent Discord object                              |
 
 ### Properties Inherited From [[GuildChannel]]
-| Name                     | Type     | Mutable | Description                                                 |
-| ------------------------ | -------- |:-------:| ----------------------------------------------------------- |
-| guild                    | Guild    |         | The guild in which the channel exists                       |
-| invites                  | function |         | Returns an iterator for the channel's invites (not cached)  |
-| name                     | string   |    X    | The name of the guild channel                               |
-| permissionOverwriteCount | number   |         | How many permission overwrites are cached for this channel  |
-| permissionOverwrites     | function |         | Iterator for cached permission overwrites                   |
-| position                 | number   |    X    | The position of the channel in the guild's list of channels |
+| Name     | Type     | Mutable | Description                                                 |
+| -------- | -------- |:-------:| ----------------------------------------------------------- |
+| guild    | Guild    |         | The guild in which the channel exists                       |
+| invites  | function |         | Returns an iterator for the channel's invites (not cached)  |
+| name     | string   |    X    | The name of the guild channel                               |
+| nilCount | number   |         | How many PermissionOverwrites are cached for the channel.   |
+| nils     | function |         | Iterator for the channel's cached PermissionOverwrites.     |
+| position | number   |    X    | The position of the channel in the guild's list of channels |
 
 ### Properties Inherited From [[Snowflake]]
 | Name      | Type   | Mutable | Description                                                     |
@@ -39,12 +39,11 @@
 | delete() | Deletes the channel. This cannot be undone for guild channels! |
 
 ### Methods Inherited From [[GuildChannel]]
-| Prototype                                        | Description                                                                       |
-| ------------------------------------------------ | --------------------------------------------------------------------------------- |
-| createInvite(maxAge, maxUses, temporary, unique) | Creates and returns an invite to the channel for users to join.                   |
-| findPermissionOverwrite(predicate)               | Returns the first cached PermissionOverwrite that satisfies a predicate.          |
-| findPermissionOverwrites(predicate)              | Returns an iterator for all cached PermissionOverwrites that satisfy a predicate. |
-| getPermissionOverwrite([key,] value)             | Returns the first cached PermissionOverwrite that matches the (key, value) pair.  |
-| getPermissionOverwriteFor(object)                | Returns a PermissionOverwrite for the provided Role or Member object.             |
-| getPermissionOverwrites(key, value)              | Returns all cached PermissionOverwrite that match the (key, value) pair.          |
+| Prototype                                        | Description                                                                                        |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| createInvite(maxAge, maxUses, temporary, unique) | Creates and returns an invite to the channel for users to join.                                    |
+| findPermissionOverwrite(predicate)               | Returns the channel's first cached PermissionOverwrite that satisfies a predicate.                 |
+| findPermissionOverwrites(predicate)              | Returns an iterator for the channel's cached PermissionOverwrites that satisfy a predicate.        |
+| getPermissionOverwrite([key,] value)             | Returns the channel's first cached PermissionOverwrite that matches the (key, value) pair.         |
+| getPermissionOverwrites([key, value])            | Returns an iterator for the channel's cached PermissionOverwrites that match the (key, value) pair |
 

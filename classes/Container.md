@@ -1,4 +1,4 @@
-#### [description]
+#### Abstract base class used to contain the raw data of Discord objects.
 ### Class Properties
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |

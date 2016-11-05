@@ -1,4 +1,4 @@
-#### [description]
+#### Implementation of a double-ended queue.
 ### Class Properties
 | Name  | Type   | Mutable | Description                       |
 | ----- | ------ |:-------:| --------------------------------- |

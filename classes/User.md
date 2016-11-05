@@ -1,4 +1,4 @@
-#### [description]
+#### Represents a Discord user.
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |
@@ -23,11 +23,11 @@
 | username      | string  |         | The user's name (alias of name)                          |
 
 ### Class Methods
-| Prototype                                    | Description                                              |
-| -------------------------------------------- | -------------------------------------------------------- |
-| ban(guild)                                   | Bans the user from the provided guild.                   |
-| getMembership(guild)                         | Returns the user's Member object for the provided guild. |
-| kick(guild)                                  | Kicks the user from the provided guild.                  |
-| sendMessage(content[, mentions, tts, nonce]) | Sends a private message to the user.                     |
-| unban(guild)                                 | Unbans the user from the provided guild.                 |
+| Prototype                                    | Description                                                                     |
+| -------------------------------------------- | ------------------------------------------------------------------------------- |
+| ban(guild[, days])                           | Bans the user from a guild and optionally deletes their messages from 1-7 days. |
+| getMembership(guild)                         | Returns the user's Member object for the provided guild.                        |
+| kick(guild)                                  | Kicks the user from the provided guild.                                         |
+| sendMessage(content[, mentions, tts, nonce]) | Sends a private message to the user.                                            |
+| unban(guild)                                 | Unbans the user from the provided guild.                                        |
 

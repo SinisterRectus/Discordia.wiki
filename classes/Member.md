@@ -1,4 +1,4 @@
-#### [description]
+#### Represents a Discord guild member.
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |
@@ -26,24 +26,24 @@
 | mute          | boolean  |    X    | Whether the member is muted                                                    |
 | name          | string   |         | The member's nickname if one is set. Otherwise, its username.                  |
 | nickname      | string   |    X    | The member's nickname for the guild in which it exists (can be nil if not set) |
-| roleCount     | number   |         | How many roles the member has (excluding @everyone)                            |
-| roles         | function |         | Returns an iterator for the member's roles (excluding @everyone)               |
+| nilCount      | number   |         | How many Roles are cached for the member.                                      |
+| nils          | function |         | Iterator for the member's cached Roles.                                        |
 | status        | string   |         | Whether the member is online, offline, or idle                                 |
 | user          | User     |         | The base user associated with this member                                      |
 | username      | string   |         | Shortcut for member.user.username                                              |
 
 ### Class Methods
-| Prototype                                    | Description                                                                       |
-| -------------------------------------------- | --------------------------------------------------------------------------------- |
-| addRoles(roles[, ...])                       | Adds a role or roles to the member.                                               |
-| ban([guild])                                 | Shortcut for `member.user:ban`. The member's guild is used if none is provided.   |
-| findRole(predicate)                          | Returns the member's first role that satisfies a predicate.                       |
-| findRoles(predicate)                         | Returns all of the member's roles that satisfy a predicate.                       |
-| getMembership([guild])                       | Shortcut for `member.user:getMembership`                                          |
-| getRole([key,] value)                        | Returns the member's first role that matches the (key, value) pair.               |
-| getRoles(key, value)                         | Returns an iterator for the member's roles that match the (key, value) pair       |
-| kick([guild])                                | Shortcut for `member.user:kick`. The member's guild is used if none is provided.  |
-| removeRoles(roles[, ...])                    | Removes a role or roles from the member.                                          |
-| sendMessage(content[, mentions, tts, nonce]) | Shortcut for `member.user:sendMessage`                                            |
-| unban([guild])                               | Shortcut for `member.user:unban`. The member's guild is used if none is provided. |
+| Prototype                                    | Description                                                                        |
+| -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| addRoles(roles[, ...])                       | Adds a role or roles to the member.                                                |
+| ban([guild])                                 | Shortcut for `member.user:ban`. The member's guild is used if none is provided.    |
+| findRole(predicate)                          | Returns the member's first cached Role that satisfies a predicate.                 |
+| findRoles(predicate)                         | Returns an iterator for the member's cached Roles that satisfy a predicate.        |
+| getMembership([guild])                       | Shortcut for `member.user:getMembership`                                           |
+| getRole([key,] value)                        | Returns the member's first cached Role that matches the (key, value) pair.         |
+| getRoles([key, value])                       | Returns an iterator for the member's cached Roles that match the (key, value) pair |
+| kick([guild])                                | Shortcut for `member.user:kick`. The member's guild is used if none is provided.   |
+| removeRoles(roles[, ...])                    | Removes a role or roles from the member.                                           |
+| sendMessage(content[, mentions, tts, nonce]) | Shortcut for `member.user:sendMessage`                                             |
+| unban([guild])                               | Shortcut for `member.user:unban`. The member's guild is used if none is provided.  |
 

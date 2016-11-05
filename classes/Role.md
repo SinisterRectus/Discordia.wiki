@@ -1,4 +1,4 @@
-#### [description]
+#### Represents a Discord guild role.
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |

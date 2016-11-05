@@ -1,4 +1,4 @@
-#### [description]
+#### Utility that measures elapsed time with nanosecond precision.
 ### Class Properties
 | Name         | Type   | Mutable | Description                  |
 | ------------ | ------ |:-------:| ---------------------------- |

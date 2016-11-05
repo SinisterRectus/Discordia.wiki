@@ -1,4 +1,4 @@
-#### [description]
+#### Represents a Discord invitation for joining guilds.
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |

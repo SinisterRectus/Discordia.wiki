@@ -1,4 +1,4 @@
-#### [description]
+#### Extention of Cache that maintains object order using a linked list. If the ordered cache is full, adding a new object will discard the oldest object.
 ### Properties Inherited From [[Cache]]
 | Name  | Type   | Mutable | Description                 |
 | ----- | ------ |:-------:| --------------------------- |

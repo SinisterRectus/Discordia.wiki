@@ -1,4 +1,4 @@
-#### [description]
+#### Abstract base class for Discord objects that have unique Snowflake IDs.
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |

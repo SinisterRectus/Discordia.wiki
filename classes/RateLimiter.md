@@ -1,4 +1,4 @@
-#### [description]
+#### Extention of Deque that is used by the API class to throttle HTTP requests.
 ### Properties Inherited From [[Deque]]
 | Name  | Type   | Mutable | Description                       |
 | ----- | ------ |:-------:| --------------------------------- |
