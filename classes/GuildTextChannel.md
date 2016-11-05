@@ -12,12 +12,14 @@
 | parent | *      |         | Parent Discord object                              |
 
 ### Properties Inherited From [[GuildChannel]]
-| Name     | Type     | Mutable | Description                                                 |
-| -------- | -------- |:-------:| ----------------------------------------------------------- |
-| guild    | Guild    |         | The guild in which the channel exists                       |
-| invites  | function |         | Returns an iterator for the channel's invites (not cached)  |
-| name     | string   |    X    | The name of the guild channel                               |
-| position | number   |    X    | The position of the channel in the guild's list of channels |
+| Name                     | Type     | Mutable | Description                                                 |
+| ------------------------ | -------- |:-------:| ----------------------------------------------------------- |
+| PermissionOverwriteCount | number   |         | How many PermissionOverwrites are cached for the channel.   |
+| PermissionOverwrites     | function |         | Iterator for the channel's cached PermissionOverwrites.     |
+| guild                    | Guild    |         | The guild in which the channel exists                       |
+| invites                  | function |         | Returns an iterator for the channel's invites (not cached)  |
+| name                     | string   |    X    | The name of the guild channel                               |
+| position                 | number   |    X    | The position of the channel in the guild's list of channels |
 
 ### Properties Inherited From [[Snowflake]]
 | Name      | Type   | Mutable | Description                                                     |
@@ -26,11 +28,11 @@
 | id        | string |         | Snowflake ID for the object                                     |
 
 ### Properties Inherited From [[TextChannel]]
-| Name           | Type     | Mutable | Description                                               |
-| -------------- | -------- |:-------:| --------------------------------------------------------- |
-| nilCount       | number   |         | How many PermissionOverwrites are cached for the channel. |
-| nils           | function |         | Iterator for the channel's cached PermissionOverwrites.   |
-| pinnedMessages | function |         | Iterator for all of the pinned messages in the channel    |
+| Name           | Type     | Mutable | Description                                            |
+| -------------- | -------- |:-------:| ------------------------------------------------------ |
+| MessageCount   | number   |         | How many Messages are cached for the channel.          |
+| Messages       | function |         | Iterator for the channel's cached Messages.            |
+| pinnedMessages | function |         | Iterator for all of the pinned messages in the channel |
 
 ### Class Properties
 | Name          | Type   | Mutable | Description                                                         |
@@ -56,14 +58,17 @@
 | Prototype                                    | Description                                                                                    |
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | broadcastTyping()                            | Causes the 'User is typing...' indicator to show in the channel.                               |
-| bulkDelete(messages)                         | Permanently deletes a table, cache, or deque of messages from the channel.                     |
+| bulkDelete([limit])                          | Permanently deletes 1 to 100 (default: 50) of the most recent messages from the channel.       |
+| bulkDeleteAfter(message[, limit])            | Bulk delete after a specific message.                                                          |
+| bulkDeleteAround(message[, limit])           | Bulk delete around a specific message.                                                         |
+| bulkDeleteBefore(message[, limit])           | Bulk delete before a specific message.                                                         |
 | findMessage(predicate)                       | Returns the channel's first cached Message that satisfies a predicate.                         |
 | findMessages(predicate)                      | Returns an iterator for the channel's cached Messages that satisfy a predicate.                |
 | getMessage([key,] value)                     | Returns the channel's first cached Message that matches the (key, value) pair.                 |
-| getMessageHistory([limit])                   | Returns an iterator for the most recent messages in the channel.                               |
-| getMessageHistoryAfter(message[, limit])     | Returns an iterator for the messages after a specific message.                                 |
-| getMessageHistoryAround(message[, limit])    | Returns an iterator for the messages around a specific message.                                |
-| getMessageHistoryBefore(message[, limit])    | Returns an iterator for the messages before a specific message.                                |
+| getMessageHistory([limit])                   | Returns an iterator 1 to 100 (default: 50) of the most recent messages in the channel.         |
+| getMessageHistoryAfter(message[, limit])     | Get message history after a specific message.                                                  |
+| getMessageHistoryAround(message[, limit])    | Get message history around a specific message.                                                 |
+| getMessageHistoryBefore(message[, limit])    | Get message history before a specific message.                                                 |
 | getMessages([key, value])                    | Returns an iterator for the channel's cached Messages that match the (key, value) pair         |
 | loadMessages([limit])                        | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
 | sendMessage(content[, mentions, tts, nonce]) | Sends a message to the channel.                                                                |

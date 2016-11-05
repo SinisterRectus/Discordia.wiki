@@ -14,6 +14,20 @@
 ### Class Properties
 | Name                 | Type              | Mutable | Description                                                                    |
 | -------------------- | ----------------- |:-------:| ------------------------------------------------------------------------------ |
+| ChannelCount         | number            |         | How many Channels are cached for the guild.                                    |
+| Channels             | function          |         | Iterator for the guild's cached Channels.                                      |
+| MemberCount          | number            |         | How many Members are cached for the guild.                                     |
+| Members              | function          |         | Iterator for the guild's cached Members.                                       |
+| MessageCount         | number            |         | How many Messages are cached for the guild.                                    |
+| Messages             | function          |         | Iterator for the guild's cached Messages.                                      |
+| RoleCount            | number            |         | How many Roles are cached for the guild.                                       |
+| Roles                | function          |         | Iterator for the guild's cached Roles.                                         |
+| TextChannelCount     | number            |         | How many TextChannels are cached for the guild.                                |
+| TextChannels         | function          |         | Iterator for the guild's cached TextChannels.                                  |
+| VoiceChannelCount    | number            |         | How many VoiceChannels are cached for the guild.                               |
+| VoiceChannels        | function          |         | Iterator for the guild's cached VoiceChannels.                                 |
+| VoiceStateCount      | number            |         | How many VoiceStates are cached for the guild.                                 |
+| VoiceStates          | function          |         | Iterator for the guild's cached VoiceStates.                                   |
 | afkChannel           | GuildVoiceChannel |    X    | Voice channel to where members are moved when they are AFK                     |
 | afkTimeout           | number            |    X    | AFK timeout in seconds                                                         |
 | bannedUsers          | function          |         | Iterator for the banned users in the guild                                     |
@@ -26,8 +40,6 @@
 | me                   | Member            |         | The client's member object for this guild                                      |
 | mfaLevel             | number            |         | Guild required MFA level                                                       |
 | name                 | string            |    X    | Name of the guild                                                              |
-| nilCount             | number            |         | How many Messages are cached for the guild.                                    |
-| nils                 | function          |         | Iterator for the guild's cached Messages.                                      |
 | notificationsSetting | number            |         | Default message notifications setting for members                              |
 | owner                | Member            |    X    | The member that owns the server                                                |
 | region               | string            |    X    | String representing the guild's voice region                                   |
