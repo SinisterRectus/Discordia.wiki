@@ -2,26 +2,28 @@
 
 If you need help with something, don't hesitate to ask in our [Discord channel](https://discord.gg/0SBTUU1wZTWVpm07), but please read the documentation first!
 
+## Discord Documentation
+
+Discord has its own official API [documentation](https://discordapp.com/developers/docs/intro). Reading this is recommended, as it may supplement the Discordia documentation found here.
+
 ## Tutorials
 - [[Setting up a Discord application]]
 - [[Installing Discordia]]
 - [[Lua Programming]]
 - Writing your first bot
-- Using timers to delay your code
 
-## Documentation
-
-### Topics
+## Topics
 
 - [[Introduction]]
 - Events
+- Permissions
 - REST API calls
 - Object caching
-- Permissions
+- Asynchronous code
 
-### Class Reference
+## Class Reference
 
-This is an index of Discordia classes and their properties and methods. This information can also be viewed by calling the `help` method on any Discordia object or class. Since these files are auto-generated, editing them here will not propagate fixes to their source unless I notice the change. Please raise an issue if critical mistakes found.
+This is an index of Discordia classes and their properties and methods. This information can also be viewed by calling the `help` method on any Discordia object or class.
 
 - [[API]]
 - [[Base]]

@@ -21,3 +21,16 @@
 | name               | string                   |         | Equivalent to the role or member to which the overwrite applies |
 | object             | Role or Member           |         | The guild role or member object to which the overwrite applies  |
 
+### Class Methods
+| Prototype                        | Description                                                                      |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| allowAllPermissions()            | Sets all permissions to allowed.                                                 |
+| allowPermission(flag[, ...])     | Sets a permission or permissions to allowed.                                     |
+| clearAllPermissions()            | Clears the setting of all permissions.                                           |
+| clearPermission(flag[, ...])     | Clears the setting of a permission.                                              |
+| delete()                         | Permanently deletes the permission overwrite.                                    |
+| denyAllPermissions()             | Sets all permissions to denied.                                                  |
+| denyPermission(flag[, ...])      | Sets a permission or permissions to denied.                                      |
+| permissionIsAllowed(flag[, ...]) | Returns a boolean indicating whether a permission or permissions is/are allowed. |
+| permissionIsDenied(flag[, ...])  | Returns a boolean indicating whether a permission or permissions is/are denied.  |
+

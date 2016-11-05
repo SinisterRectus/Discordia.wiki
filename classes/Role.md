@@ -24,3 +24,13 @@
 | permissions   | Permissions |    X    | Object representing the role's permissions                         |
 | position      | number      |    X    | The position setting of the guild's list of roles                  |
 
+### Class Methods
+| Prototype                        | Description                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| delete()                         | Permanently deletes the role.                                                                 |
+| disableAllPermissions()          | Disables all permissions for the role.                                                        |
+| disablePermission(flag[, ...])   | Disables a permission or permissions for the role.                                            |
+| enableAllPermissions()           | Enables all permissions for the role.                                                         |
+| enablePermission(flag[, ...])    | Enables a permission or permissions for the role.                                             |
+| permissionIsEnabled(flag[, ...]) | Returns a boolean indicating whether a permission or permissions is/are enabled for the role. |
+

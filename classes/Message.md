@@ -27,3 +27,12 @@
 | timestamp         | string      |         | Date and time that the message was created                                   |
 | tts               | boolean     |         | Whether the message is a TTS one                                             |
 
+### Class Methods
+| Prototype                              | Description                                                                            |
+| -------------------------------------- | -------------------------------------------------------------------------------------- |
+| delete()                               | Permanently deletes the message from the channel.                                      |
+| mentionsObject(obj)                    | Returns a boolean indicating whether the provided object was mentioned in the message. |
+| pin()                                  | Adds the message to the channel's pinned messages.                                     |
+| reply(content[, mentions, tts, nonce]) | Shortcut for `message.channel:sendMessage`.                                            |
+| unpin()                                | Removes the message from the channel's pinned messages.                                |
+

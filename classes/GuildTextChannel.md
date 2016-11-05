@@ -59,10 +59,10 @@
 | Prototype                                    | Description                                                                                    |
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | broadcastTyping()                            | Causes the 'User is typing...' indicator to show in the channel.                               |
-| bulkDelete(messages)                         | Permanently deletes a table or cache of messages from the channel.                             |
+| bulkDelete(messages)                         | Permanently deletes a table, cache, or deque of messages from the channel.                     |
 | findMessage(predicate)                       | Returns the first cached message that satisfies a predicate.                                   |
 | findMessages(predicate)                      | Returns all cached messages that satisfy a predicate.                                          |
-| getMessage(key[, value])                     | Returns the first cached message that matches the (key, value) pair.                           |
+| getMessage([key,] value])                    | Returns the first cached message that matches the (key, value) pair.                           |
 | getMessageHistory([limit])                   | Returns an iterator for the most recent messages in the channel.                               |
 | getMessageHistoryAfter(message[, limit])     | Returns an iterator for the messages after a specific message.                                 |
 | getMessageHistoryAround(message[, limit])    | Returns an iterator for the messages around a specific message.                                |

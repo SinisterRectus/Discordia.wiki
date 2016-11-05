@@ -32,3 +32,20 @@
 | user          | User     |         | The base user associated with this member                                      |
 | username      | string   |         | Shortcut for member.user.username                                              |
 
+### Class Methods
+| Prototype                                    | Description                                                                       |
+| -------------------------------------------- | --------------------------------------------------------------------------------- |
+| addRole(role)                                | Adds a role to the member.                                                        |
+| addRoles(roles)                              | Adds a table, cache, or deque of roles to the member.                             |
+| ban([Guild])                                 | Shortcut for `member.user:ban`. The member's guild is used if none is provided.   |
+| findRole(predicate)                          | Returns the member's first role that satisfies a predicate.                       |
+| findRoles(predicate)                         | Returns all of the member's roles that satisfy a predicate.                       |
+| getMembership([Guild])                       | Shortcut for `member.user:getMembership`                                          |
+| getRole([key,] value)                        | Returns the member's first role that matches the (key, value) pair.               |
+| getRoles(key, value)                         | Returns an iterator for the member's roles that match the (key, value) pair       |
+| kick([Guild])                                | Shortcut for `member.user:kick`. The member's guild is used if none is provided.  |
+| removeRole(role)                             | Removes a role from the member.                                                   |
+| removeRoles(roles)                           | Removes a table, cache, or deque of roles from the member.                        |
+| sendMessage(content[, mentions, tts, nonce]) | Shortcut for `member.user:sendMessage`                                            |
+| unban([Guild])                               | Shortcut for `member.user:unban`. The member's guild is used if none is provided. |
+

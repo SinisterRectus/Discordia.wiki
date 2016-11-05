@@ -22,3 +22,12 @@
 | name          | string  |         | The user's name (alias of username)                      |
 | username      | string  |         | The user's name (alias of name)                          |
 
+### Class Methods
+| Prototype                                    | Description                                              |
+| -------------------------------------------- | -------------------------------------------------------- |
+| ban(guild)                                   | Bans the user from the provided guild.                   |
+| getMembership(guild)                         | Returns the user's Member object for the provided guild. |
+| kick(guild)                                  | Kicks the user from the provided guild.                  |
+| sendMessage(content[, mentions, tts, nonce]) | Sends a private message to the user.                     |
+| unban(guild)                                 | Unbans the user from the provided guild.                 |
+
