@@ -3,5 +3,5 @@
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |
 | client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object (ex: the Guild of a Member)  |
+| parent | *      |         | Parent Discord object                              |
 

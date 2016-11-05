@@ -3,7 +3,7 @@
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |
 | client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object (ex: the Guild of a Member)  |
+| parent | *      |         | Parent Discord object                              |
 
 ### Class Properties
 | Name        | Type    | Mutable | Description                                               |
@@ -21,4 +21,10 @@
 | revoked     | boolean |         | Whether the invite is revoked and invalid                 |
 | temporary   | boolean |         | Whether the invite grants temporary guild membership      |
 | uses        | number  |         | How many times this invite has been used                  |
+
+### Class Methods
+| Prototype | Description                                                              |
+| -------- | ------------------------------------------------------------------------ |
+| accept() | Joins the guild and channel for which the invite exists (non-bots only). |
+| delete() | Revokes and deletes the invite.                                          |
 

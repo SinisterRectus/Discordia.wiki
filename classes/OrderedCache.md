@@ -17,7 +17,7 @@
 | add(obj)             | Adds an object to the cache. Must match the defined type.                          |
 | find(predicate)      | Returns the first object found that satisfies a predicate.                         |
 | findAll(predicate)   | Returns an iterator for all objects that satisfy a predicate.                      |
-| get([key,] value)    | Returns the first object matching the provided (key, value) pair.                  |
+| get([key,] value)    | Returns the first object that matches provided (key, value) pair.                  |
 | getAll([key, value]) | Returns an iterator for all objects that match the (key, value) pair.              |
 | has(obj)             | Returns a boolean indicating whether the cache contains the specified object.      |
 | iter([reverse])      | Equivalent to `iterFirstToLast` (or `iterLastToFirst` if reverse is `true`).       |
