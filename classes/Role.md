@@ -25,12 +25,12 @@
 | position      | number      |    X    | The position setting of the guild's list of roles                  |
 
 ### Class Methods
-| Prototype                        | Description                                                                                   |
-| -------------------------------- | --------------------------------------------------------------------------------------------- |
-| delete()                         | Permanently deletes the role.                                                                 |
-| disableAllPermissions()          | Disables all permissions for the role.                                                        |
-| disablePermission(flag[, ...])   | Disables a permission or permissions for the role.                                            |
-| enableAllPermissions()           | Enables all permissions for the role.                                                         |
-| enablePermission(flag[, ...])    | Enables a permission or permissions for the role.                                             |
-| permissionIsEnabled(flag[, ...]) | Returns a boolean indicating whether a permission or permissions is/are enabled for the role. |
+| Prototype                          | Description                                             |
+| ---------------------------------- | ------------------------------------------------------- |
+| delete()                           | Permanently deletes the role.                           |
+| disableAllPermissions()            | Disables all permissions for the role.                  |
+| disablePermissions(flag[, ...])    | Disables permissions for the role by flag.              |
+| enableAllPermissions()             | Enables all permissions for the role.                   |
+| enablePermissions(flag[, ...])     | Enables permissions for the role by flag.               |
+| permissionsAreEnabled(flag[, ...]) | Indicates whether permissions are enabled for the role. |
 
