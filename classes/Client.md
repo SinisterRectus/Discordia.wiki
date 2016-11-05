@@ -26,6 +26,8 @@
 | textChannelCount       | number   |         | How many TextChannels are cached for the client.                |
 | textChannels           | function |         | Iterator for the client's cached TextChannels.                  |
 | user                   | User     |         | The User object for the client                                  |
+| userCount              | number   |         | How many Users are cached for the client.                       |
+| users                  | function |         | Iterator for the client's cached Users.                         |
 | verified               | boolean  |         | Whether the client account is verified by Discord               |
 | voiceStateCount        | number   |         | How many VoiceStates are cached for the client.                 |
 | voiceStates            | function |         | Iterator for the client's cached VoiceStates.                   |
@@ -45,6 +47,8 @@
 ### Class Methods
 | Prototype                           | Description                                                                                     |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
+| acceptInviteByCode(code)            | Accepts a guild invitation with the raw invite code.                                            |
+| createGuild(name, region)           | Creates a guild with the provided name and voice region.                                        |
 | findChannel(predicate)              | Returns the client's first cached Channel that satisfies a predicate.                           |
 | findChannels(predicate)             | Returns an iterator for the client's cached Channels that satisfy a predicate.                  |
 | findGuild(predicate)                | Returns the client's first cached Guild that satisfies a predicate.                             |
@@ -65,6 +69,8 @@
 | findRoles(predicate)                | Returns an iterator for the client's cached Roles that satisfy a predicate.                     |
 | findTextChannel(predicate)          | Returns the client's first cached TextChannel that satisfies a predicate.                       |
 | findTextChannels(predicate)         | Returns an iterator for the client's cached TextChannels that satisfy a predicate.              |
+| findUser(predicate)                 | Returns the client's first cached User that satisfies a predicate.                              |
+| findUsers(predicate)                | Returns an iterator for the client's cached Users that satisfy a predicate.                     |
 | findVoiceState(predicate)           | Returns the client's first cached VoiceState that satisfies a predicate.                        |
 | findVoiceStates(predicate)          | Returns an iterator for the client's cached VoiceStates that satisfy a predicate.               |
 | getChannel([key,] value)            | Returns the client's first cached Channel that matches the (key, value) pair.                   |
@@ -77,6 +83,7 @@
 | getGuildVoiceChannel([key,] value)  | Returns the client's first cached GuildVoiceChannel that matches the (key, value) pair.         |
 | getGuildVoiceChannels([key, value]) | Returns an iterator for the client's cached GuildVoiceChannels that match the (key, value) pair |
 | getGuilds([key, value])             | Returns an iterator for the client's cached Guilds that match the (key, value) pair             |
+| getInviteByCode(code)               | Returns an Invite object corresponding to a raw invite code, if it exists.                      |
 | getMember([key,] value)             | Returns the client's first cached Member that matches the (key, value) pair.                    |
 | getMembers([key, value])            | Returns an iterator for the client's cached Members that match the (key, value) pair            |
 | getMessage([key,] value)            | Returns the client's first cached Message that matches the (key, value) pair.                   |
@@ -87,6 +94,17 @@
 | getRoles([key, value])              | Returns an iterator for the client's cached Roles that match the (key, value) pair              |
 | getTextChannel([key,] value)        | Returns the client's first cached TextChannel that matches the (key, value) pair.               |
 | getTextChannels([key, value])       | Returns an iterator for the client's cached TextChannels that match the (key, value) pair       |
+| getUser([key,] value)               | Returns the client's first cached User that matches the (key, value) pair.                      |
+| getUsers([key, value])              | Returns an iterator for the client's cached Users that match the (key, value) pair              |
 | getVoiceState([key,] value)         | Returns the client's first cached VoiceState that matches the (key, value) pair.                |
 | getVoiceStates([key, value])        | Returns an iterator for the client's cached VoiceStates that match the (key, value) pair        |
+| listVoiceRegions()                  | Returns a table of voice regions.                                                               |
+| run(token)                          | Connects to a Discord gateway using a valid Discord token and starts the main program loop(s).  |
+| setAvatar(avatar)                   | Sets the user's avatar. Must be a base64-encoded JPEG.                                          |
+| setGameName(gameName)               | Sets the user's 'now playing' game title. Warning: This can silently fail!                      |
+| setNickname(guild, nickname)        | Sets the user's nickname for the indicated guild.                                               |
+| setStatusIdle()                     | Sets the user status to idle. Warning: This can silently fail!                                  |
+| setStatusOnline()                   | Sets the user status to idle. Warning: This can silently fail!                                  |
+| setUsername(username)               | Sets the user's username.                                                                       |
+| stop(shouldExit)                    | Disconnects from the Discord gateway and optionally exits the process.                          |
 

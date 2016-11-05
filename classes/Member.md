@@ -45,5 +45,6 @@
 | kick([guild])                                | Shortcut for `member.user:kick`. The member's guild is used if none is provided.   |
 | removeRoles(roles[, ...])                    | Removes a role or roles from the member.                                           |
 | sendMessage(content[, mentions, tts, nonce]) | Shortcut for `member.user:sendMessage`                                             |
+| setVoiceChannel(channel)                     | Moves a member to a voice channel if they are already in one.                      |
 | unban([guild])                               | Shortcut for `member.user:unban`. The member's guild is used if none is provided.  |
 
