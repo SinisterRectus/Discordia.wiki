@@ -2,33 +2,33 @@
 ### Class Properties
 | Name                   | Type     | Mutable | Description                                                     |
 | ---------------------- | -------- |:-------:| --------------------------------------------------------------- |
-| ChannelCount           | number   |         | How many Channels are cached for the client.                    |
-| Channels               | function |         | Iterator for the client's cached Channels.                      |
-| GuildChannelCount      | number   |         | How many GuildChannels are cached for the client.               |
-| GuildChannels          | function |         | Iterator for the client's cached GuildChannels.                 |
-| GuildCount             | number   |         | How many Guilds are cached for the client.                      |
-| GuildTextChannelCount  | number   |         | How many GuildTextChannels are cached for the client.           |
-| GuildTextChannels      | function |         | Iterator for the client's cached GuildTextChannels.             |
-| GuildVoiceChannelCount | number   |         | How many GuildVoiceChannels are cached for the client.          |
-| GuildVoiceChannels     | function |         | Iterator for the client's cached GuildVoiceChannels.            |
-| Guilds                 | function |         | Iterator for the client's cached Guilds.                        |
-| MemberCount            | number   |         | How many Members are cached for the client.                     |
-| Members                | function |         | Iterator for the client's cached Members.                       |
-| MessageCount           | number   |         | How many Messages are cached for the client.                    |
-| Messages               | function |         | Iterator for the client's cached Messages.                      |
-| PrivateChannelCount    | number   |         | How many PrivateChannels are cached for the client.             |
-| PrivateChannels        | function |         | Iterator for the client's cached PrivateChannels.               |
-| RoleCount              | number   |         | How many Roles are cached for the client.                       |
-| Roles                  | function |         | Iterator for the client's cached Roles.                         |
-| TextChannelCount       | number   |         | How many TextChannels are cached for the client.                |
-| TextChannels           | function |         | Iterator for the client's cached TextChannels.                  |
-| VoiceStateCount        | number   |         | How many VoiceStates are cached for the client.                 |
-| VoiceStates            | function |         | Iterator for the client's cached VoiceStates.                   |
+| channelCount           | number   |         | How many Channels are cached for the client.                    |
+| channels               | function |         | Iterator for the client's cached Channels.                      |
 | email                  | string   |         | The client's email address (non-bot only)                       |
+| guildChannelCount      | number   |         | How many GuildChannels are cached for the client.               |
+| guildChannels          | function |         | Iterator for the client's cached GuildChannels.                 |
+| guildCount             | number   |         | How many Guilds are cached for the client.                      |
+| guildTextChannelCount  | number   |         | How many GuildTextChannels are cached for the client.           |
+| guildTextChannels      | function |         | Iterator for the client's cached GuildTextChannels.             |
+| guildVoiceChannelCount | number   |         | How many GuildVoiceChannels are cached for the client.          |
+| guildVoiceChannels     | function |         | Iterator for the client's cached GuildVoiceChannels.            |
+| guilds                 | function |         | Iterator for the client's cached Guilds.                        |
+| memberCount            | number   |         | How many Members are cached for the client.                     |
+| members                | function |         | Iterator for the client's cached Members.                       |
+| messageCount           | number   |         | How many Messages are cached for the client.                    |
+| messages               | function |         | Iterator for the client's cached Messages.                      |
 | mfaEnabled             | boolean  |         | Whether the client has MFA enabled                              |
 | mobile                 | boolean  |         | Whether the client has used a Discord mobile app (non-bot only) |
+| privateChannelCount    | number   |         | How many PrivateChannels are cached for the client.             |
+| privateChannels        | function |         | Iterator for the client's cached PrivateChannels.               |
+| roleCount              | number   |         | How many Roles are cached for the client.                       |
+| roles                  | function |         | Iterator for the client's cached Roles.                         |
+| textChannelCount       | number   |         | How many TextChannels are cached for the client.                |
+| textChannels           | function |         | Iterator for the client's cached TextChannels.                  |
 | user                   | User     |         | The User object for the client                                  |
 | verified               | boolean  |         | Whether the client account is verified by Discord               |
+| voiceStateCount        | number   |         | How many VoiceStates are cached for the client.                 |
+| voiceStates            | function |         | Iterator for the client's cached VoiceStates.                   |
 
 ### Methods Inherited From [[Emitter]]
 | Prototype                      | Description                                                                                       |

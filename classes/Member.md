@@ -14,8 +14,6 @@
 ### Class Properties
 | Name          | Type     | Mutable | Description                                                                    |
 | ------------- | -------- |:-------:| ------------------------------------------------------------------------------ |
-| RoleCount     | number   |         | How many Roles are cached for the member.                                      |
-| Roles         | function |         | Iterator for the member's cached Roles.                                        |
 | avatar        | string   |         | Shortcut for member.user.avatar                                                |
 | avatarUrl     | string   |         | Shortcut for member.user.avatarUrl                                             |
 | bot           | string   |         | Shortcut for member.user.bot                                                   |
@@ -28,6 +26,8 @@
 | mute          | boolean  |    X    | Whether the member is muted                                                    |
 | name          | string   |         | The member's nickname if one is set. Otherwise, its username.                  |
 | nickname      | string   |    X    | The member's nickname for the guild in which it exists (can be nil if not set) |
+| roleCount     | number   |         | How many Roles are cached for the member.                                      |
+| roles         | function |         | Iterator for the member's cached Roles.                                        |
 | status        | string   |         | Whether the member is online, offline, or idle                                 |
 | user          | User     |         | The base user associated with this member                                      |
 | username      | string   |         | Shortcut for member.user.username                                              |

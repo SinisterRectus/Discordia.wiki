@@ -20,8 +20,8 @@
 ### Class Properties
 | Name           | Type     | Mutable | Description                                            |
 | -------------- | -------- |:-------:| ------------------------------------------------------ |
-| MessageCount   | number   |         | How many Messages are cached for the channel.          |
-| Messages       | function |         | Iterator for the channel's cached Messages.            |
+| messageCount   | number   |         | How many Messages are cached for the channel.          |
+| messages       | function |         | Iterator for the channel's cached Messages.            |
 | pinnedMessages | function |         | Iterator for all of the pinned messages in the channel |
 
 ### Methods Inherited From [[Channel]]

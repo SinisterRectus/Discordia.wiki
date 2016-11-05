@@ -14,11 +14,11 @@
 ### Properties Inherited From [[GuildChannel]]
 | Name                     | Type     | Mutable | Description                                                 |
 | ------------------------ | -------- |:-------:| ----------------------------------------------------------- |
-| PermissionOverwriteCount | number   |         | How many PermissionOverwrites are cached for the channel.   |
-| PermissionOverwrites     | function |         | Iterator for the channel's cached PermissionOverwrites.     |
 | guild                    | Guild    |         | The guild in which the channel exists                       |
 | invites                  | function |         | Returns an iterator for the channel's invites (not cached)  |
 | name                     | string   |    X    | The name of the guild channel                               |
+| permissionOverwriteCount | number   |         | How many PermissionOverwrites are cached for the channel.   |
+| permissionOverwrites     | function |         | Iterator for the channel's cached PermissionOverwrites.     |
 | position                 | number   |    X    | The position of the channel in the guild's list of channels |
 
 ### Properties Inherited From [[Snowflake]]
