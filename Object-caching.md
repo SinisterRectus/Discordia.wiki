@@ -6,25 +6,26 @@ When a WebSocket `OP 0` payload is received, its JSON string is parsed into a Lu
 
 Relevant objects will be passed to event callbacks, but sometimes the object you want is not immediately available. Like other Discord libraries, Discordia provides convenient ways to access objects in a hierarchical fashion: Every object has a parent object (ex: `message.channel`), and every parent object has a cache of child objects (ex: `channel.messages`).
 
-The following is a list of tangible Discord containers and their parents as defined by Discordia:
+The following is a list of tangible Discord containers, their parents, and their primary keys as defined by Discordia:
 
-| Container               | Parent            |
-|-------------------------|-------------------|
-| [[GuildTextChannel]]    | [[Guild]]         |
-| [[GuildVoiceChannel]]   | [[Guild]]         |
-| [[PrivateChannel]]      | [[Client]]        |
-| [[Guild]]               | [[Client]]        |
-| [[Invite]]*             | [[Client]]        |
-| [[Member]]              | [[Guild]]         |
-| [[Message]]             | [[TextChannel]]*  |
-| [[PermissionOverwrite]] | [[GuildChannel]]* |
-| [[Role]]                | [[Guild]]         |
-| [[User]]                | [[Client]]        |
-| [[VoiceState]]          | [[Guild]]         |
+| Container               | Parent            | Primary Key |
+|-------------------------|-------------------|-------------|
+| [[GuildTextChannel]]    | [[Guild]]         | id          |
+| [[GuildVoiceChannel]]   | [[Guild]]         | id          |
+| [[PrivateChannel]]      | [[Client]]        | id          |
+| [[Guild]]               | [[Client]]        | id          |
+| [[Invite]]*             | [[Client]]        | code        |
+| [[Member]]              | [[Guild]]         | id          |
+| [[Message]]             | [[TextChannel]]*  | id          |
+| [[PermissionOverwrite]] | [[GuildChannel]]* | id          |
+| [[Role]]                | [[Guild]]         | id          |
+| [[User]]                | [[Client]]        | id          |
+| [[VoiceState]]          | [[Guild]]         | sessionId   |
 
 * Invites are not cached
 * TextChannel is an abstract class that can be either a PrivateChannel or GuildTextChannel
 * GuildChannel is an abstract class that can be either a GuildTextChannel or GuildVoiceChannel
+* The primary key is a property that is guaranteed to be unique for objects of the same type, and a key that can be used to lookup the object with O(1) time.
 
 Notice that the parent of some objects is a client. Every Discord container object has a client property as a shortcut. For example, `role.client` or can be used instead of `role.guild.parent`. There may also be other shortcuts. For example, `message.guild` is the same as `message.channel.guild`, but be careful, as the shortcut may not always be valid. For example, `message.guild` and `message.member` do not exist if the message is in a PrivateChannel.
 
@@ -47,29 +48,7 @@ To summarize, the container hierarchy looks like this:
 
 ## Accessing Cached Containers
 
-Going up the container hierarchy is as easy as accessing an object property (`role.client`). Going down is a little more involved. What if you have a client object and you want to access a specific role object? As mentioned above, Discordia employs data caching and ways to access the data.
-
-Caching behavior is defined as such:
-
-| Container               | Primary Key | Is it cached? |
-|-------------------------|-------------|---------------|
-| [[GuildTextChannel]]    | id          | Always        |
-| [[GuildVoiceChannel]]   | id          | Always        |
-| [[PrivateChannel]]      | id          | Sometimes     |
-| [[Guild]]               | id          | Always        |
-| [[Invite]]              | code        | Never         |
-| [[Member]]              | id          | Sometimes     |
-| [[Message]]             | id          | Sometimes     |
-| [[PermissionOverwrite]] | id          | Sometimes     |
-| [[Role]]                | id          | Always        |
-| [[User]]                | id          | Sometimes     |
-| [[VoiceState]]          | sessionId   | Always        |
-
-The primary key is a property of the object that is guaranteed to be unique for objects of the same type, and a key that can be used to lookup the object with O(1) time.
-
-Whether the object is cached will be explained at the end.
-
-Back to our original example: There are several ways that you can access a role from a client. They involve searching by a key/value pair or by a predicate.
+Going up the container hierarchy is as easy as accessing an object property (`role.client`). Going down is a little more involved. What if you have a client object and you want to access a specific role object? As mentioned above, Discordia employs data caching and ways to access the data. There are several ways that you can access a role from a client. They involve searching by a key/value pair or by a predicate.
 
 ### Key / Value Pairs
 
@@ -159,30 +138,31 @@ For a list of objects that can be accessed with these cache "get" and "find" met
 
 ## Object Existence
 
-If you look back at the table above about whether objects are cached, you will see that objects are **always**, **sometimes**, or **never** cached.
+Discordia does its best to guarantee that an object is cached, but there may be situations when one is not cached.
 
-### Always
+### Guild Unavailibility
 
-Guilds, GuildChannels, Roles, Users, and VoiceStates *should* always be cached, though there may be situations where they are not cached, such as guild unavailabilities or random bugs. As a rule of thumb, if an object was not provided as an event callback argument, it's a good idea to check that the object is a valid Lua object before using it:
+When there is a Discord server outage, some guilds (and their child objects) may become unavailable. When this happens, Discordia guild objects may not be cached at all, may be mostly empty, or may be an old copy. In the latter two cases, `guild.unavailible` would be `true`.
 
-```lua
-local guild = client:getGuild('87654321')
-if guild then
-	guild:createTextChannel('new-channel')
-end
-```
+### Offline Member
 
-### Sometimes
+If you do not enable the `fetchMembers` option on client initialization, offline guild members and their corresponding user objects may not be cached. Discordia compensates for this by caching user and member data as it is received. You can check the ratio of cached to uncached members by comparing `guild.memberCount` and `guild.totalMemberCount`.
 
-PrivateChannels may not be cached, but they can still be accessed via Discord. If you need to send a DM to someone and you aren't sure that the channel exists, just use `User:sendMessage` instead. This function has a fallback that will open or create the channel if it doesn't exist.
+For developers, Discordia has `Client:getUserById` and `Guild:getMemberById`, which will use an HTTP fallback if the cached object is not found. These are also used internally in cases where objects may not carry user or member data in their payloads: `User:getMembership`, `message.member`, `permissionOverwrite.object`, or `voiceState.user`.
 
-Members and their corresponding User objects may not be cached, especially if you did not enable the `fetchMembers` option on client initialization. `Guild:queryMember` and `Client:queryUser` can be used, as they have fallbacks that request user or member data from Discord if the cached objects are not initially found. These functions are also used internally where the member or user is not provided with the object payload. For example: `message.member`, `permissionOverwrite.object`, and `voiceState.user`.
+### Private Channels
 
-Caching every message is possible, but not recommended. By default, Discordia will only cache the most recent 100 messages per channel. You can change this `messageLimit` on client initialization. If you need to access an uncached message, use `TextChannel:queryMessage` to get it directly from Discord vy ID or use `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel cache, or one of the various `TextChannel:getMessageHistory` iterators.
+PrivateChannels may not be cached, but they can still be accessed or created. If you need to send a DM to someone and you aren't sure that the channel exists, use `User:sendMessage` instead. This function has a fallback that will open or create the channel if it doesn't exist. If you do have the channel object, sending the message to the channel is more performant.
+
+### Messages
+
+Caching every message is possible, but not recommended. By default, Discordia will only cache the most recent 100 messages per channel. You can change this `messageLimit` on client initialization. If you need to guaranteed access to a message, use `TextChannel:getMessageById`. This has a fallback that requests the message via HTTP if it is not cached (bot accounts only). You can also use `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel cache, or one of the various `TextChannel:getMessageHistory` iterators.
+
+### Permission Overwrites
 
 PermissionOverwrites are only cached if they were edited. Caching an empty overwrite for every guild role and member would be ridiculous. If you want to get a PermissionOverwrite for a specific role or member, use `GuildChannel:getPermissionOverwriteFor`. This has a fallback that will create a new object if one does not exist.
 
-### Never
+### Invites
 
 Invites are never cached, and are often fleeting. You can access invites with:
 ```lua
@@ -194,7 +174,7 @@ or
 ```lua
 local invite = client:getInviteByCode(code)
 ```
-But remember that these query Discord via HTTP and that the invites may eventually expire.
+Just remember that these query Discord via HTTP and that the invites may eventually expire.
 
 ----
 

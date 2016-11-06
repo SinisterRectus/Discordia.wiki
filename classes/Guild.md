@@ -67,11 +67,11 @@
 | createTextChannel(name)  | Creates a new text channel in the guild.                                                     |
 | createVoiceChannel(name) | Creates a new voice channel in the guild.                                                    |
 | delete()                 | Deletes the guild.                                                                           |
+| getMemberById(id)        | Returns a member from the guild cache or from Discord if it is not cached.                   |
 | getPruneCount([days])    | Returns how many members would be removed if 1-30 day prune were performed (default: 1 day). |
 | kickUser(user)           | Kicks a user from the guild                                                                  |
 | leave()                  | Leaves the guild.                                                                            |
 | listVoiceRegions()       | Returns a table of guild voice regions.                                                      |
 | pruneMembers([days])     | Removes members who have not been seen in 1-30 days (default: 1 day).                        |
-| queryMember(id)          | Returns a member from the guild cache or from Discord if it is not cached.                   |
 | unbanUser(user)          | Unbans a user from the guild.                                                                |
 

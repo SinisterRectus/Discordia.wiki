@@ -41,11 +41,11 @@
 | bulkDeleteAfter(message[, limit])            | Bulk delete after a specific message.                                                          |
 | bulkDeleteAround(message[, limit])           | Bulk delete around a specific message.                                                         |
 | bulkDeleteBefore(message[, limit])           | Bulk delete before a specific message.                                                         |
+| getMessageById(id)                           | Returns a message from the channel cache or from Discord if it is not cached.                  |
 | getMessageHistory([limit])                   | Returns an iterator 1 to 100 (default: 50) of the most recent messages in the channel.         |
 | getMessageHistoryAfter(message[, limit])     | Get message history after a specific message.                                                  |
 | getMessageHistoryAround(message[, limit])    | Get message history around a specific message.                                                 |
 | getMessageHistoryBefore(message[, limit])    | Get message history before a specific message.                                                 |
 | loadMessages([limit])                        | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
-| queryMessage(id)                             | Returns a message from the channel cache or from Discord if it is not cached.                  |
 | sendMessage(content[, mentions, tts, nonce]) | Sends a message to the channel.                                                                |
 

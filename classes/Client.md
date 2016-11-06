@@ -65,8 +65,8 @@
 | acceptInviteByCode(code)     | Accepts a guild invitation with the raw invite code.                                           |
 | createGuild(name, region)    | Creates a guild with the provided name and voice region.                                       |
 | getInviteByCode(code)        | Returns an Invite object corresponding to a raw invite code, if it exists.                     |
+| getUserById(id)              | Returns a user from the client cache or from Discord if it is not cached.                      |
 | listVoiceRegions()           | Returns a table of voice regions.                                                              |
-| queryUser(id)                | Returns a user from the client cache or from Discord if it is not cached.                      |
 | run(token)                   | Connects to a Discord gateway using a valid Discord token and starts the main program loop(s). |
 | setAvatar(avatar)            | Sets the user's avatar. Must be a base64-encoded JPEG.                                         |
 | setGameName(gameName)        | Sets the user's 'now playing' game title. Warning: This can silently fail!                     |
