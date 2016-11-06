@@ -24,8 +24,6 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 
 This is an index of Discordia classes and their properties and methods. This information can also be viewed by calling the `help` method on any Discordia object or class.
 
-- [[API]]
-- [[Base]]
 - [[Cache]]
 - [[Channel]]
 - [[Client]]
@@ -47,7 +45,6 @@ This is an index of Discordia classes and their properties and methods. This inf
 - [[RateLimiter]]
 - [[Role]]
 - [[Snowflake]]
-- [[Socket]]
 - [[Stopwatch]]
 - [[TextChannel]]
 - [[User]]

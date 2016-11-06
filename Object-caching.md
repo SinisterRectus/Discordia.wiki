@@ -4,7 +4,7 @@ As of version 1.0, **Discordia** relies heavily on custom [[Container]] and [[Ca
 
 When a WebSocket `OP 0` payload is received, its JSON string is parsed into a Lua table. The payload's data table (`payload.d`) is then passed to an event handler where it is processed accordingly: new objects are cached, existing objects are updated or deleted, and a corresponding client event is often emitted to signal that an event has been handled.
 
-Relevant objects will be passed to event callbacks, but sometimes the object you want is not immediately available. Like other Discord libraries, Discordia provides convenient ways to access objects in a hierarchical fashion: Every object has a parent object (ex: `message.parent` is the same as `message.channel`), and every parent object has a cache of child objects (ex: `channel.messages`).
+Relevant objects will be passed to event callbacks, but sometimes the object you want is not immediately available. Like other Discord libraries, Discordia provides convenient ways to access objects in a hierarchical fashion: Every object has a parent object (ex: `message.channel`), and every parent object has a cache of child objects (ex: `channel.messages`).
 
 The following is a list of tangible Discord containers and their parents as defined by Discordia:
 
@@ -16,7 +16,7 @@ The following is a list of tangible Discord containers and their parents as defi
 | [[Guild]]               | [[Client]]        |
 | [[Invite]]*             | [[Client]]        |
 | [[Member]]              | [[Guild]]         |
-| [[Message]]             | [[TextChannel]*   |
+| [[Message]]             | [[TextChannel]]*  |
 | [[PermissionOverwrite]] | [[GuildChannel]]* |
 | [[Role]]                | [[Guild]]         |
 | [[User]]                | [[Client]]        |
@@ -57,7 +57,7 @@ Caching behavior is defined as such:
 | [[GuildVoiceChannel]]   | id          | Always        |
 | [[PrivateChannel]]      | id          | Sometimes     |
 | [[Guild]]               | id          | Always        |
-| [[Invite]]*             | code        | Never         |
+| [[Invite]]              | code        | Never         |
 | [[Member]]              | id          | Sometimes     |
 | [[Message]]             | id          | Sometimes     |
 | [[PermissionOverwrite]] | id          | Sometimes     |
