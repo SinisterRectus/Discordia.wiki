@@ -72,5 +72,6 @@
 | leave()                  | Leaves the guild.                                                                            |
 | listVoiceRegions()       | Returns a table of guild voice regions.                                                      |
 | pruneMembers([days])     | Removes members who have not been seen in 1-30 days (default: 1 day).                        |
+| queryMember(id)          | Returns a member from the guild cache or from Discord if it is not cached.                   |
 | unbanUser(user)          | Unbans a user from the guild.                                                                |
 

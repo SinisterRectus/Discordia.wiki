@@ -62,7 +62,7 @@ Caching behavior is defined as such:
 | [[Message]]             | id          | Sometimes     |
 | [[PermissionOverwrite]] | id          | Sometimes     |
 | [[Role]]                | id          | Always        |
-| [[User]]                | id          | Always        |
+| [[User]]                | id          | Sometimes     |
 | [[VoiceState]]          | sessionId   | Always        |
 
 The primary key is a property of the object that is guaranteed to be unique for objects of the same type, and a key that can be used to lookup the object with O(1) time.
@@ -176,7 +176,7 @@ end
 
 PrivateChannels may not be cached, but they can still be accessed via Discord. If you need to send a DM to someone and you aren't sure that the channel exists, just use `User:sendMessage` instead. This function has a fallback that will open or create the channel if it doesn't exist.
 
-Members may not be cached, especially if you did not enable the `fetchMembers` option on client initialization. Presence updates *should* load member objects as they come online, but in case of a failure, use `User:getMembership`. This has a fallback that will grab the member data from Discord if it is not cached.
+Members and their corresponding User objects may not be cached, especially if you did not enable the `fetchMembers` option on client initialization. `Guild:queryMember` and `Client:queryUser` can be used, as they have fallbacks that request user or member data from Discord if the cached objects are not initially found. These functions are also used internally where the member or user is not provided with the object payload. For example: `message.member`, `permissionOverwrite.object`, and `voiceState.user`.
 
 Caching every message is possible, but not recommended. By default, Discordia will only cache the most recent 100 messages per channel. You can change this `messageLimit` on client initialization. If you need to access an uncached message, use `TextChannel:queryMessage` to get it directly from Discord vy ID or use `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel cache, or one of the various `TextChannel:getMessageHistory` iterators.
 
