@@ -1,4 +1,5 @@
 #### Represents a Discord user.
+
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |

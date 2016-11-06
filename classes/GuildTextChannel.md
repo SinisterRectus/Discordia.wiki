@@ -1,4 +1,5 @@
 #### Represents a Discord guild text channel.
+
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |
 | --------- | ------- |:-------:| -------------------------------- |
@@ -46,14 +47,10 @@
 | delete() | Deletes the channel. This cannot be undone for guild channels! |
 
 ### Methods Inherited From [[GuildChannel]]
-| Prototype                                        | Description                                                                                        |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| createInvite(maxAge, maxUses, temporary, unique) | Creates and returns an invite to the channel for users to join.                                    |
-| findPermissionOverwrite(predicate)               | Returns the channel's first cached PermissionOverwrite that satisfies a predicate.                 |
-| findPermissionOverwrites(predicate)              | Returns an iterator for the channel's cached PermissionOverwrites that satisfy a predicate.        |
-| getPermissionOverwrite([key,] value)             | Returns the channel's first cached PermissionOverwrite that matches the (key, value) pair.         |
-| getPermissionOverwriteFor(object)                | Returns an overwrite for the provided Role or Member                                               |
-| getPermissionOverwrites([key, value])            | Returns an iterator for the channel's cached PermissionOverwrites that match the (key, value) pair |
+| Prototype                                        | Description                                                     |
+| ------------------------------------------------ | --------------------------------------------------------------- |
+| createInvite(maxAge, maxUses, temporary, unique) | Creates and returns an invite to the channel for users to join. |
+| getPermissionOverwriteFor(object)                | Returns an overwrite for the provided Role or Member            |
 
 ### Methods Inherited From [[TextChannel]]
 | Prototype                                    | Description                                                                                    |
@@ -63,14 +60,10 @@
 | bulkDeleteAfter(message[, limit])            | Bulk delete after a specific message.                                                          |
 | bulkDeleteAround(message[, limit])           | Bulk delete around a specific message.                                                         |
 | bulkDeleteBefore(message[, limit])           | Bulk delete before a specific message.                                                         |
-| findMessage(predicate)                       | Returns the channel's first cached Message that satisfies a predicate.                         |
-| findMessages(predicate)                      | Returns an iterator for the channel's cached Messages that satisfy a predicate.                |
-| getMessage([key,] value)                     | Returns the channel's first cached Message that matches the (key, value) pair.                 |
 | getMessageHistory([limit])                   | Returns an iterator 1 to 100 (default: 50) of the most recent messages in the channel.         |
 | getMessageHistoryAfter(message[, limit])     | Get message history after a specific message.                                                  |
 | getMessageHistoryAround(message[, limit])    | Get message history around a specific message.                                                 |
 | getMessageHistoryBefore(message[, limit])    | Get message history before a specific message.                                                 |
-| getMessages([key, value])                    | Returns an iterator for the channel's cached Messages that match the (key, value) pair         |
 | loadMessages([limit])                        | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
 | sendMessage(content[, mentions, tts, nonce]) | Sends a message to the channel.                                                                |
 

@@ -1,4 +1,5 @@
 #### Represents a Discord private text channel between two users.
+
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |
 | --------- | ------- |:-------:| -------------------------------- |
@@ -43,14 +44,10 @@
 | bulkDeleteAfter(message[, limit])            | Bulk delete after a specific message.                                                          |
 | bulkDeleteAround(message[, limit])           | Bulk delete around a specific message.                                                         |
 | bulkDeleteBefore(message[, limit])           | Bulk delete before a specific message.                                                         |
-| findMessage(predicate)                       | Returns the channel's first cached Message that satisfies a predicate.                         |
-| findMessages(predicate)                      | Returns an iterator for the channel's cached Messages that satisfy a predicate.                |
-| getMessage([key,] value)                     | Returns the channel's first cached Message that matches the (key, value) pair.                 |
 | getMessageHistory([limit])                   | Returns an iterator 1 to 100 (default: 50) of the most recent messages in the channel.         |
 | getMessageHistoryAfter(message[, limit])     | Get message history after a specific message.                                                  |
 | getMessageHistoryAround(message[, limit])    | Get message history around a specific message.                                                 |
 | getMessageHistoryBefore(message[, limit])    | Get message history before a specific message.                                                 |
-| getMessages([key, value])                    | Returns an iterator for the channel's cached Messages that match the (key, value) pair         |
 | loadMessages([limit])                        | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
 | sendMessage(content[, mentions, tts, nonce]) | Sends a message to the channel.                                                                |
 

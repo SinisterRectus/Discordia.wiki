@@ -13,12 +13,11 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 - Writing your first bot
 
 ## Topics
-
 - [[Introduction]]
 - Events
 - Permissions
 - REST API calls
-- Object caching
+- [[Object caching]]
 - Asynchronous code
 
 ## Class Reference

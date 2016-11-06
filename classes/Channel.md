@@ -1,4 +1,5 @@
 #### Abstract base class for more specific channel types.
+
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |

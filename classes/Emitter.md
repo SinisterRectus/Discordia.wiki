@@ -1,4 +1,5 @@
 #### Modified version of Luvit's built-in event emitter. Automatically wraps event callbacks with coroutines.
+
 ### Class Methods
 | Prototype                      | Description                                                                                       |
 | ------------------------------ | ------------------------------------------------------------------------------------------------- |

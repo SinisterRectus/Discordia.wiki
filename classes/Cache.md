@@ -1,4 +1,5 @@
 #### Enhanced Lua table that is used to store Discord objects of the same type.
+
 ### Class Properties
 | Name  | Type   | Mutable | Description                 |
 | ----- | ------ |:-------:| --------------------------- |

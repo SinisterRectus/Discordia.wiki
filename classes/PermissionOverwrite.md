@@ -1,4 +1,5 @@
 #### Represents a Discord guild channel permission overwrite.
+
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |

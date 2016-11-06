@@ -1,4 +1,5 @@
 #### Wrapper for a Discord permissions bit set.
+
 ### Class Properties
 | Name  | Type   | Mutable | Description                                |
 | ----- | ------ |:-------:| ------------------------------------------ |

@@ -1,4 +1,5 @@
 #### Wrapper for a color's decimal value. Constructor accepts a decimal number, hex number, hex string, or RGB values.
+
 ### Class Properties
 | Name  | Type   | Mutable | Description                                |
 | ----- | ------ |:-------:| ------------------------------------------ |

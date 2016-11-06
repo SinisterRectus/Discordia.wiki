@@ -6,7 +6,7 @@ Discordia uses a custom class system where instances inherit from classes via me
 
 ##### Properties
 
-Public properties (or attributes) are formatted in `camelCase` and can be accessed directly or via an accessor method. For example, here are two equivalent ways to accessing a guild's default channel:
+Public properties (or attributes) are formatted in `camelCase` and can be accessed directly or via an accessor method. For example, here are two equivalent ways to access a guild's default channel:
 ```lua
 local channel = guild.defaultChannel
 local channel = guild:getDefaultChannel()
@@ -71,8 +71,6 @@ coroutine.wrap(function()
 	channel.guild:createTextChannel('new-channel')
 end)()
 ```
-It is worth noting that **each event callback is already wrapped with a coroutine**. Generally, users will not need to construct their own coroutines unless they want more asynchronicity or if they are calling API methods from outside of an event callback.
-
-If you get an error "attempt to yield across C-call boundry", then it is probably because you are trying to call an API method from outside of a coroutine. Also, a word of advice: never resume a coroutine that you didn't yield yourself!
+It is worth noting that **each event callback is already wrapped with a coroutine**. Generally, users will not need to construct their own coroutines unless they want more asynchronicity or if they are calling API methods from outside of an event callback. If you get an error "attempt to yield across C-call boundry", then it is probably because you are trying to call an API method from outside of a coroutine.
 
 For more information on coroutines, consult Lua documentation.

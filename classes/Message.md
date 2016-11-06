@@ -1,4 +1,5 @@
 #### Represents a Discord text channel message.
+
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |

@@ -1,4 +1,5 @@
 #### Represents a guild member's connection to a voice channel
+
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
 | ------ | ------ |:-------:| -------------------------------------------------- |
