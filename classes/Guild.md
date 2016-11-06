@@ -60,18 +60,18 @@
 | voiceStates          | function          |         | Iterator for the guild's cached VoiceStates.                                   |
 
 ### Class Methods
-| Prototype                | Description                                                                                  |
-| ------------------------ | -------------------------------------------------------------------------------------------- |
-| banUser(user[, days])    | Bans a user from the guild and optionally deletes their messages from 1-7 days.              |
-| createRole()             | Creates a new role in the guild.                                                             |
-| createTextChannel(name)  | Creates a new text channel in the guild.                                                     |
-| createVoiceChannel(name) | Creates a new voice channel in the guild.                                                    |
-| delete()                 | Deletes the guild.                                                                           |
-| getMemberById(id)        | Returns a member from the guild cache or from Discord if it is not cached.                   |
-| getPruneCount([days])    | Returns how many members would be removed if 1-30 day prune were performed (default: 1 day). |
-| kickUser(user)           | Kicks a user from the guild                                                                  |
-| leave()                  | Leaves the guild.                                                                            |
-| listVoiceRegions()       | Returns a table of guild voice regions.                                                      |
-| pruneMembers([days])     | Removes members who have not been seen in 1-30 days (default: 1 day).                        |
-| unbanUser(user)          | Unbans a user from the guild.                                                                |
+| Prototype                | Description                                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| banUser(user[, days])    | Bans a user from the guild and optionally deletes their messages from 1-7 days.                             |
+| createRole()             | Creates a new role in the guild.                                                                            |
+| createTextChannel(name)  | Creates a new text channel in the guild.                                                                    |
+| createVoiceChannel(name) | Creates a new voice channel in the guild.                                                                   |
+| delete()                 | Deletes the guild.                                                                                          |
+| getMemberById(id)        | Returns a member from the guild cache or from Discord if it is not cached.                                  |
+| getPruneCount([days])    | Returns how many members would be removed if 1-30 day prune were performed (default: 1 day).                |
+| kickUser(user)           | Kicks a user from the guild                                                                                 |
+| leave()                  | Leaves the guild.                                                                                           |
+| listVoiceRegions()       | Returns a table of guild voice regions.                                                                     |
+| pruneMembers([days])     | Removes members who have not been seen in 1-30 days (default: 1 day). Returns the number of pruned members. |
+| unbanUser(user)          | Unbans a user from the guild.                                                                               |
 

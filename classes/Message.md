@@ -21,9 +21,9 @@
 | editedTimestamp   | string      |         | Date and time that the message was edited                                    |
 | guild             | Guild       |         | The guild in which the message exists (does not exist for private channels)  |
 | member            | Member      |         | The member object for the author (does not exist for private channels)       |
-| mentionedChannels | function    |         | An iterator for GuildChannels that are mentions in the message               |
-| mentionedRoles    | function    |         | An iterator for Roles that are mentions in the message                       |
-| mentionedUsers    | function    |         | An iterator for Users that are mentions in the message                       |
+| mentionedChannels | function    |         | An iterator for known GuildTextChannels that are mentioned in the message    |
+| mentionedRoles    | function    |         | An iterator for known Roles that are mentioned in the message                |
+| mentionedUsers    | function    |         | An iterator for known Users that are mentioned in the message                |
 | pinned            | boolean     |         | Whether the message is pinned                                                |
 | timestamp         | string      |         | Date and time that the message was created                                   |
 | tts               | boolean     |         | Whether the message is a TTS one                                             |

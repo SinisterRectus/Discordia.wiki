@@ -29,7 +29,7 @@
 | allowPermissions(flag[, ...])     | Sets permissions for the overwrite by flag to allowed .     |
 | clearAllPermissions()             | Clears the setting of all permissions.                      |
 | clearPermissions(flag[, ...])     | Clears permissions settings for the overwrite by flag.      |
-| delete()                          | Permanently deletes the permission overwrite.               |
+| delete()                          | Deletes the permission overwrite.                           |
 | denyAllPermissions()              | Sets all permissions to denied.                             |
 | denyPermissions(flag[, ...])      | Sets permissions for the overwrite by flag to denied.       |
 | permissionAreAllowed(flag[, ...]) | Indicates whether permissions are allowed by the overwrite. |

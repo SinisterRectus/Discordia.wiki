@@ -40,7 +40,7 @@
 | Prototype                                    | Description                                                                       |
 | -------------------------------------------- | --------------------------------------------------------------------------------- |
 | addRoles(roles[, ...])                       | Adds a role or roles to the member.                                               |
-| ban([guild])                                 | Shortcut for `member.user:ban`. The member's guild is used if none is provided.   |
+| ban([guild][, days])                         | Shortcut for `member.user:ban`. The member's guild is used if none is provided.   |
 | getMembership([guild])                       | Shortcut for `member.user:getMembership`                                          |
 | kick([guild])                                | Shortcut for `member.user:kick`. The member's guild is used if none is provided.  |
 | removeRoles(roles[, ...])                    | Removes a role or roles from the member.                                          |
