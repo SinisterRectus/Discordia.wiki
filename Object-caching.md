@@ -178,7 +178,7 @@ PrivateChannels may not be cached, but they can still be accessed via Discord. I
 
 Members may not be cached, especially if you did not enable the `fetchMembers` option on client initialization. Presence updates *should* load member objects as they come online, but in case of a failure, use `User:getMembership`. This has a fallback that will grab the member data from Discord if it is not cached.
 
-Caching every message is possible, but not recommended. By default, Discordia will only cache the most recent 100 messages per channel. You can change this `messageLimit` on client initialization. If you need to access an uncached message, use `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel cache or one of the various `TextChannel:getMessageHistory` iterators.
+Caching every message is possible, but not recommended. By default, Discordia will only cache the most recent 100 messages per channel. You can change this `messageLimit` on client initialization. If you need to access an uncached message, use `TextChannel:queryMessage` to get it directly from Discord vy ID or use `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel cache, or one of the various `TextChannel:getMessageHistory` iterators.
 
 PermissionOverwrites are only cached if they were edited. Caching an empty overwrite for every guild role and member would be ridiculous. If you want to get a PermissionOverwrite for a specific role or member, use `GuildChannel:getPermissionOverwriteFor`. This has a fallback that will create a new object if one does not exist.
 

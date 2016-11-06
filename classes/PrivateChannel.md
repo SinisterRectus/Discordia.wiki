@@ -52,5 +52,6 @@
 | getMessageHistoryAround(message[, limit])    | Get message history around a specific message.                                                 |
 | getMessageHistoryBefore(message[, limit])    | Get message history before a specific message.                                                 |
 | loadMessages([limit])                        | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
+| queryMessage(id)                             | Returns a message from the channel cache or from Discord if it is not cached.                  |
 | sendMessage(content[, mentions, tts, nonce]) | Sends a message to the channel.                                                                |
 
