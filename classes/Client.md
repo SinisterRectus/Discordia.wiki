@@ -1,18 +1,18 @@
 #### The main point of entry into a Discordia app.
 
 ### Objects Accessible via [[Caches|Object caching]]
-- [[Channels|Channel]]
-- [[Guilds|Guild]]
-- [[GuildChannels|GuildChannel]]
-- [[GuildTextChannels|GuildTextChannel]]
-- [[GuildVoiceChannels|GuildVoiceChannel]]
-- [[Members|Member]]
-- [[Messages|Message]]
-- [[PrivateChannels|PrivateChannel]]
-- [[Roles|Role]]
-- [[TextChannels|TextChannel]]
-- [[Users|User]]
-- [[VoiceStates|VoiceState]]
+- Channels
+- Guilds
+- GuildChannels
+- GuildTextChannels
+- GuildVoiceChannels
+- Members
+- Messages
+- PrivateChannels
+- Roles
+- TextChannels
+- Users
+- VoiceStates
 
 ### Class Properties
 | Name                   | Type     | Mutable | Description                                                     |

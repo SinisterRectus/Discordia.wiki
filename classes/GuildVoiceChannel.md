@@ -1,5 +1,8 @@
 #### Represents a Discord guild voice channel.
 
+### Objects Accessible via [[Caches|Object caching]]
+- PermissionOverwrites
+
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |
 | --------- | ------- |:-------:| -------------------------------- |

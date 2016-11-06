@@ -1,13 +1,13 @@
 #### Represents a Discord guild (also known as a server).
 
 ### Objects Accessible via [[Caches|Object caching]]
-- [[Channels|Channel]]
-- [[Members|Member]]
-- [[Messages|Message]]
-- [[Roles|Role]]
-- [[TextChannels|TextChannel]]
-- [[VoiceChannels|VoiceChannel]]
-- [[VoiceStates|VoiceState]]
+- Channels
+- Members
+- Messages
+- Roles
+- TextChannels
+- VoiceChannels
+- VoiceStates
 
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |

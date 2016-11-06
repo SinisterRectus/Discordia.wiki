@@ -1,5 +1,8 @@
 #### Represents a Discord private text channel between two users.
 
+### Objects Accessible via [[Caches|Object caching]]
+- Messages
+
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |
 | --------- | ------- |:-------:| -------------------------------- |

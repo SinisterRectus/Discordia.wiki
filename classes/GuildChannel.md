@@ -1,7 +1,7 @@
 #### Abstract base class for guild text and voice channels.
 
 ### Objects Accessible via [[Caches|Object caching]]
-- [[PermissionOverwrites|PermissionOverwrite]]
+- PermissionOverwrites
 
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |

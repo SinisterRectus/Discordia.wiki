@@ -1,7 +1,7 @@
 #### Abstract base class for guild and private text channels.
 
 ### Objects Accessible via [[Caches|Object caching]]
-- [[Messages|Message]]
+- Messages
 
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |

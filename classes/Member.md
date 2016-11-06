@@ -1,7 +1,7 @@
 #### Represents a Discord guild member.
 
 ### Objects Accessible via [[Caches|Object caching]]
-- [[Roles|Role]]
+- Roles
 
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |

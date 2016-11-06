@@ -1,5 +1,9 @@
 #### Represents a Discord guild text channel.
 
+### Objects Accessible via [[Caches|Object caching]]
+- Messages
+- PermissionOverwrites
+
 ### Properties Inherited From [[Channel]]
 | Name      | Type    | Mutable | Description                      |
 | --------- | ------- |:-------:| -------------------------------- |
