@@ -17,6 +17,7 @@
 | ----------------- | ----------- |:-------:| ---------------------------------------------------------------------------- |
 | author            | User        |         | The user object representing the message's author                            |
 | channel           | TextChannel |         | The channel in which the message exists (GuildTextChannel or PrivateChannel) |
+| cleanContent      | string      |         | The message text with sanitized mentions                                     |
 | content           | string      |    X    | The raw message text                                                         |
 | editedTimestamp   | string      |         | Date and time that the message was edited                                    |
 | guild             | Guild       |         | The guild in which the message exists (does not exist for private channels)  |
