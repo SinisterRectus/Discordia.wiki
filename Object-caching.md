@@ -20,12 +20,13 @@ The following is a list of tangible Discord containers, their parents, and their
 | [[PermissionOverwrite]] | [[GuildChannel]]* | id          |
 | [[Role]]                | [[Guild]]         | id          |
 | [[User]]                | [[Client]]        | id          |
-| [[VoiceState]]          | [[Guild]]         | sessionId   |
+| [[VoiceState]]*         | [[Guild]]         | sessionId   |
 
 * Invites are not cached
 * TextChannel is an abstract class that can be either a PrivateChannel or GuildTextChannel
 * GuildChannel is an abstract class that can be either a GuildTextChannel or GuildVoiceChannel
 * The primary key is a property that is guaranteed to be unique for objects of the same type, and a key that can be used to lookup the object with O(1) time.
+* VoiceStates are not publicly accessible
 
 Notice that the parent of some objects is a client. Every Discord container object has a client property as a shortcut. For example, `role.client` or can be used instead of `role.guild.parent`. There may also be other shortcuts. For example, `message.guild` is the same as `message.channel.guild`, but be careful, as the shortcut may not always be valid. For example, `message.guild` and `message.member` do not exist if the message is in a PrivateChannel.
 
@@ -148,7 +149,7 @@ When there is a Discord server outage, some guilds (and their child objects) may
 
 If you do not enable the `fetchMembers` option on client initialization, offline guild members and their corresponding user objects may not be cached. Discordia compensates for this by caching user and member data as it is received. You can check the ratio of cached to uncached members by comparing `guild.memberCount` and `guild.totalMemberCount`.
 
-For developers, Discordia has `Client:getUserById` and `Guild:getMemberById`, which will use an HTTP fallback if the cached object is not found. These are also used internally in cases where objects may not carry user or member data in their payloads: `User:getMembership`, `message.member`, `permissionOverwrite.object`, or `voiceState.user`.
+For developers, Discordia has `Client:getUserById` and `Guild:getMemberById`, which will use an HTTP fallback if the cached object is not found. These are also used internally in cases where objects may not carry user or member data in their payloads: `User:getMembership`, `message.member`, or `permissionOverwrite.object`.
 
 ### Private Channels
 

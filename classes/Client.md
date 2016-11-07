@@ -13,7 +13,6 @@
 - TextChannels
 - Users
 - VoiceChannels
-- VoiceStates
 
 ### Class Properties
 | Name                   | Type     | Mutable | Description                                                     |
@@ -47,8 +46,6 @@
 | verified               | boolean  |         | Whether the client account is verified by Discord               |
 | voiceChannelCount      | number   |         | How many VoiceChannels are cached for the client.               |
 | voiceChannels          | function |         | Iterator for the client's cached VoiceChannels.                 |
-| voiceStateCount        | number   |         | How many VoiceStates are cached for the client.                 |
-| voiceStates            | function |         | Iterator for the client's cached VoiceStates.                   |
 
 ### Methods Inherited From [[Emitter]]
 | Prototype                      | Description                                                                                       |

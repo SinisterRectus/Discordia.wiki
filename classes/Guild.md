@@ -7,7 +7,6 @@
 - Roles
 - TextChannels
 - VoiceChannels
-- VoiceStates
 
 ### Properties Inherited From [[Container]]
 | Name   | Type   | Mutable | Description                                        |
@@ -56,8 +55,6 @@
 | vip                  | boolean           |         | Whether the guild is featured by Discord                                       |
 | voiceChannelCount    | number            |         | How many VoiceChannels are cached for the guild.                               |
 | voiceChannels        | function          |         | Iterator for the guild's cached VoiceChannels.                                 |
-| voiceStateCount      | number            |         | How many VoiceStates are cached for the guild.                                 |
-| voiceStates          | function          |         | Iterator for the guild's cached VoiceStates.                                   |
 
 ### Class Methods
 | Prototype                | Description                                                                                                 |
