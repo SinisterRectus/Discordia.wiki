@@ -17,7 +17,7 @@
 | ------------- | ------- |:-------:| -------------------------------------------------------- |
 | avatar        | string  |         | Hash representing the user's avatar                      |
 | avatarUrl     | string  |         | URL that points to the user's avatar                     |
-| bot           | boolean |         | Whether the user is a bot account                        |
+| bot           | boolean |    X    | Whether the user is a bot account                        |
 | discriminator | string  |         | The user's 4-digit discriminator                         |
 | mentionString | string  |         | Raw string that is parsed by Discord into a user mention |
 | name          | string  |         | The user's name (alias of username)                      |

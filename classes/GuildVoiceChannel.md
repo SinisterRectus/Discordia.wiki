@@ -32,10 +32,10 @@
 | id        | string |         | Snowflake ID for the object                                     |
 
 ### Class Properties
-| Name      | Type   | Mutable | Description                                                                 |
-| --------- | ------ |:-------:| --------------------------------------------------------------------------- |
-| bitrate   | number |    X    | Channel bitrate in bits per seconds (8000 to 9600 or 128000 for VIP guilds) |
-| userLimit | number |    X    | Limit to the number of users allowed in the channel (use 0 for infinite)    |
+| Name      | Type     | Mutable | Description                                                                                  |
+| --------- | -------- |:-------:| -------------------------------------------------------------------------------------------- |
+| bitrate   | [number] |    X    | Channel bitrate in bits per seconds (8000 to 96000 or 128000 for VIP guilds, default: 64000) |
+| userLimit | [number] |    X    | Limit to the number of users allowed in the channel (use 0 for infinite, default: 0)         |
 
 ### Methods Inherited From [[Channel]]
 | Prototype | Description                                                    |

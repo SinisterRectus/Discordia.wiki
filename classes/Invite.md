@@ -19,7 +19,7 @@
 | inviter     | User    |         | The user that created the invite (nil for widget invites) |
 | maxAge      | number  |         | How many seconds since creation the invite lasts          |
 | maxUses     | number  |         | How many times the invite can be used                     |
-| revoked     | boolean |         | Whether the invite is revoked and invalid                 |
+| revoked     | boolean |    X    | Whether the invite is revoked and invalid                 |
 | temporary   | boolean |         | Whether the invite grants temporary guild membership      |
 | uses        | number  |         | How many times this invite has been used                  |
 

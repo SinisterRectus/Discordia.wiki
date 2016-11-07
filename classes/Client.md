@@ -1,4 +1,4 @@
-#### The main point of entry into a Discordia app.
+#### The main point of entry into a Discordia application.
 
 ### Objects Accessible via [[Caches|Object caching]]
 - Channels
@@ -12,6 +12,7 @@
 - Roles
 - TextChannels
 - Users
+- VoiceChannels
 - VoiceStates
 
 ### Class Properties
@@ -44,6 +45,8 @@
 | userCount              | number   |         | How many Users are cached for the client.                       |
 | users                  | function |         | Iterator for the client's cached Users.                         |
 | verified               | boolean  |         | Whether the client account is verified by Discord               |
+| voiceChannelCount      | number   |         | How many VoiceChannels are cached for the client.               |
+| voiceChannels          | function |         | Iterator for the client's cached VoiceChannels.                 |
 | voiceStateCount        | number   |         | How many VoiceStates are cached for the client.                 |
 | voiceStates            | function |         | Iterator for the client's cached VoiceStates.                   |
 
