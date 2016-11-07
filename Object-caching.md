@@ -20,13 +20,11 @@ The following is a list of tangible Discord containers, their parents, and their
 | [[PermissionOverwrite]] | [[GuildChannel]]* | id          |
 | [[Role]]                | [[Guild]]         | id          |
 | [[User]]                | [[Client]]        | id          |
-| [[VoiceState]]*         | [[Guild]]         | sessionId   |
 
 * Invites are not cached
 * TextChannel is an abstract class that can be either a PrivateChannel or GuildTextChannel
 * GuildChannel is an abstract class that can be either a GuildTextChannel or GuildVoiceChannel
 * The primary key is a property that is guaranteed to be unique for objects of the same type, and a key that can be used to lookup the object with O(1) time.
-* VoiceStates are not publicly accessible
 
 Notice that the parent of some objects is a client. Every Discord container object has a client property as a shortcut. For example, `role.client` or can be used instead of `role.guild.parent`. There may also be other shortcuts. For example, `message.guild` is the same as `message.channel.guild`, but be careful, as the shortcut may not always be valid. For example, `message.guild` and `message.member` do not exist if the message is in a PrivateChannel.
 
@@ -42,7 +40,6 @@ To summarize, the container hierarchy looks like this:
 			- PermissionOverwrite
 		- Member
 		- Role
-		- VoiceState
 	- PrivateChannel
 		- Message
 	- User
