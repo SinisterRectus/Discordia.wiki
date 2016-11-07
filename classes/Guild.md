@@ -31,6 +31,7 @@
 | defaultChannel       | GuildTextChannel  |         | The guild's default text channel                                               |
 | defaultRole          | Role              |         | The guild's '@everyone' role                                                   |
 | icon                 | string            |    X    | Hash representing the guild's icon                                             |
+| iconUrl              | string            |         | URL that points to the guild's icon                                            |
 | invites              | function          |         | Iterator for the guild's invites (not cached)                                  |
 | joinedAt             | string            |         | Date and time at which the client joined the guild                             |
 | large                | boolean           |         | Whether the guild has a lot of members                                         |
