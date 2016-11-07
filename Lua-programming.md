@@ -1,4 +1,4 @@
-If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip to [Discordia Programming](#Discordia-Programming) below.
+If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip to [writing your first bot].
 
 ### Step 1: Get a decent text editor
 

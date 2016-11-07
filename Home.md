@@ -24,6 +24,8 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 
 This is an index of Discordia classes and their properties and methods. This information can also be viewed by calling the `help` method on any Discordia object or class.
 
+Note: With a few exceptions, Discord object methods and property mutators use asynchronous HTTP or WebSocket functions and must be called from within a coroutine or a client event callback (which is pre-wrapped with a coroutine). If you receive an "attempt to yield across C-call boundary" error, then you need to wrap the relevant code with a coroutine.
+
 - [[Cache]]
 - [[Channel]]
 - [[Client]]

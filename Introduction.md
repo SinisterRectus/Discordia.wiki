@@ -15,7 +15,7 @@ guild:setName("foo")
 
 Many other methods exist. For example:
 ```lua
-local message = channel:sendMessage('!Hello')
+local message = channel:sendMessage('Hello!')
 if message then -- can check to make sure the message was sent
 	print(message.content) -- 'Hello!'
 end
@@ -104,7 +104,7 @@ local function recycleTrashbin(guild)
 	if not channel then return end
  	if not channel:delete() then return end
 	if not guild:createTextChannel('trashbin') then return end
-	local owner = guild:getOwner() -- or guild.owner
+	local owner = guild:getOwner()
 	if not owner then return end
 	return owner:sendMessage('Trashbin was recycled!')
 end
@@ -146,6 +146,6 @@ end)()
 ```
 The HTTP requests made in these examples will not block the main Discordia event handler because that is running within its own coroutine. If any of these requests take a particularly long amount of time, the event handler will still run in the background.
 
-It is worth noting that **each event callback is already wrapped with a coroutine**. Generally, users will not need to construct their own coroutines unless they want more asynchronicity or if they are calling API methods from outside of an event callback. If you get an error "attempt to yield across C-call boundry", then it is probably because you are trying to call an API method from outside of a coroutine.
+It is worth noting that **each event callback is already wrapped with a coroutine**. Generally, users will not need to construct their own coroutines unless they want more asynchronicity or if they are calling certain API methods from outside of an event callback. If you receive an "attempt to yield across C-call boundary" error, then it is probably because you are trying to call an API method from outside of a coroutine.
 
 For more information on coroutines, consult Lua documentation.
