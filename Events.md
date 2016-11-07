@@ -117,7 +117,7 @@ Fired when the client user updates itself.
 - `user` - the user that was updated (equivalent to `client.user`)
 
 ### voiceConnect
-Fired when a guild member connects to voicec chat.
+Fired when a guild member connects to voice chat.
 - `member` - the member that connected
 - `mute` - whether the member is muted
 - `deaf` - whether the member is deafened

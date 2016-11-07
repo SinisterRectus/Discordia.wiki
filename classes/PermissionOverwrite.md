@@ -23,15 +23,16 @@
 | object             | Role or Member |         | The guild role or member object to which the overwrite applies     |
 
 ### Class Methods
-| Prototype                         | Description                                                 |
-| --------------------------------- | ----------------------------------------------------------- |
-| allowAllPermissions()             | Sets all permissions to allowed.                            |
-| allowPermissions(flag[, ...])     | Sets permissions for the overwrite by flag to allowed .     |
-| clearAllPermissions()             | Clears the setting of all permissions.                      |
-| clearPermissions(flag[, ...])     | Clears permissions settings for the overwrite by flag.      |
-| delete()                          | Deletes the permission overwrite.                           |
-| denyAllPermissions()              | Sets all permissions to denied.                             |
-| denyPermissions(flag[, ...])      | Sets permissions for the overwrite by flag to denied.       |
-| permissionAreAllowed(flag[, ...]) | Indicates whether permissions are allowed by the overwrite. |
-| permissionAreDenied(flag[, ...])  | Indicates whether permissions are denied by the overwrite.  |
+| Prototype                          | Description                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| allowAllPermissions()              | Sets all permissions to allowed.                                               |
+| allowPermissions(flag[, ...])      | Sets permissions for the overwrite by flag to allowed.                         |
+| clearAllPermissions()              | Clears the setting of all permissions.                                         |
+| clearPermissions(flag[, ...])      | Clears permissions settings for the overwrite by flag.                         |
+| delete()                           | Deletes the permission overwrite.                                              |
+| denyAllPermissions()               | Sets all permissions to denied.                                                |
+| denyPermissions(flag[, ...])       | Sets permissions for the overwrite by flag to denied.                          |
+| permissionsAreAllowed(flag[, ...]) | Indicates whether permissions are allowed by the overwrite.                    |
+| permissionsAreCleared(flag[, ...]) | Indicates whether permissions are neither allowed nor denied by the overwrite. |
+| permissionsAreDenied(flag[, ...])  | Indicates whether permissions are denied by the overwrite.                     |
 
