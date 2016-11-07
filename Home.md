@@ -1,6 +1,6 @@
 **Discordia** is a Discord API library written in Lua for the Luvit runtime. Here, you can find tutorials and API references for the library. You can find more general information about Discordia in the repository's [readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit at https://luvit.io/.
 
-If you need help with something, don't hesitate to ask in our [Discord channel](https://discord.gg/0SBTUU1wZTWVpm07), but please read the documentation first!
+Reading the documentation here should answer most of your questions. If you are still having trouble, visit our [Discord channel](https://discord.gg/0SBTUU1wZTWVpm07).
 
 ## Discord Documentation
 
@@ -14,13 +14,13 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 
 ## Topics
 - [[Introduction]]
-- Events
-- Permissions
-- REST API calls
+- [[Events]]
 - [[Object caching]]
-- Asynchronous code
+- [[Client options]]
+- [[Permissions]]
+- [[Asynchronous programming]]
 
-## Class Reference
+## Classes
 
 This is an index of Discordia classes and their properties and methods. This information can also be viewed by calling the `help` method on any Discordia object or class.
 
