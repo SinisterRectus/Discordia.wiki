@@ -10,29 +10,41 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 - [[Setting up a Discord application]]
 - [[Installing Discordia]]
 - [[Lua Programming]]
-- Writing your first bot
+- [[Writing your first bot]]
 
 ## Topics
 - [[Introduction]]
 - [[Events]]
 - [[Object caching]]
 - [[Client options]]
-- [[Permissions Management]]
+- [[Permissions Management]] (unfinished)
 - [[Asynchronous programming]]
+- [[Extensions]]
 
 ## Classes
 
 This is an index of Discordia classes and their properties and methods. This information can also be viewed by calling the `help` method on any Discordia object or class.
 
-Note: With a few exceptions, Discord object methods and property mutators use asynchronous HTTP or WebSocket functions and must be called from within a coroutine or a client event callback (which is pre-wrapped with a coroutine). If you receive an "attempt to yield across C-call boundary" error, then you need to wrap the relevant code with a coroutine.
+In addition to the documented methods, a `get` methods exists for every property and a `set` method exists for every mutable property.
 
-- [[Cache]]
-- [[Channel]]
+With a few exceptions, Discord object methods and property mutators use asynchronous HTTP or WebSocket functions and must be called from within a coroutine or a client event callback (which is pre-wrapped with a coroutine). If you receive an "attempt to yield across C-call boundary" error, then you need to wrap the relevant code with a coroutine.
+
+Client
 - [[Client]]
+
+Utilities
+- [[Cache]]
 - [[Color]]
 - [[Container]]
 - [[Deque]]
 - [[Emitter]]
+- [[Mutex]]
+- [[OrderedCache]]
+- [[Permissions]]
+- [[Stopwatch]]
+
+Discord Objects
+- [[Channel]]
 - [[Guild]]
 - [[GuildChannel]]
 - [[GuildTextChannel]]
@@ -40,14 +52,9 @@ Note: With a few exceptions, Discord object methods and property mutators use as
 - [[Invite]]
 - [[Member]]
 - [[Message]]
-- [[Mutex]]
-- [[OrderedCache]]
 - [[PermissionOverwrite]]
-- [[Permissions]]
 - [[PrivateChannel]]
 - [[Role]]
 - [[Snowflake]]
-- [[Stopwatch]]
 - [[TextChannel]]
 - [[User]]
-- [[VoiceState]]
