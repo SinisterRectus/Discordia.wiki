@@ -22,11 +22,11 @@
 | getAll([key, value]) | Returns an iterator for all objects that match the (key, value) pair.              |
 | has(obj)             | Returns a boolean indicating whether the cache contains the specified object.      |
 | iter([reverse])      | Equivalent to `iterFirstToLast` (or `iterLastToFirst` if reverse is `true`).       |
-| keys()               | Returns an array-like Lua table of all of the cached objects' keys, sorted by key. |
+| keys([key])          | Returns an array-like Lua table of all of the cached objects' keys, sorted by key. |
 | merge(array)         | Adds many new Discord object from an array of data tables.                         |
 | new(data)            | Adds a new Discord object from a data table and returns the object.                |
 | remove(obj)          | Remove an object from the cache. Must match the defined type.                      |
-| values()             | Returns an array-like Lua table of all of the cached objects, sorted by key.       |
+| values([key])        | Returns an array-like Lua table of all of the cached objects, sorted by key.       |
 
 ### Class Methods
 | Prototype         | Description                                                                      |
