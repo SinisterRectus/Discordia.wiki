@@ -1,9 +1,14 @@
-#### Extention of Deque that is used by the API class to throttle HTTP requests.
+#### Mutual exclusion class for coroutines.
 
 ### Properties Inherited From [[Deque]]
 | Name  | Type   | Mutable | Description                       |
 | ----- | ------ |:-------:| --------------------------------- |
 | count | number |         | How many objects are in the deque |
+
+### Class Properties
+| Name   | Type    | Mutable | Description                            |
+| ------ | ------- |:-------:| -------------------------------------- |
+| active | boolean |         | Indicates whether the mutex is in use. |
 
 ### Methods Inherited From [[Deque]]
 | Prototype      | Description                                                             |
@@ -17,8 +22,9 @@
 | pushRight(obj) | Push an object to the right side of the deque.                          |
 
 ### Class Methods
-| Prototype        | Description                                                                                                          |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
-| start([isRetry]) | Signals that a request has initiated. If the limiter is in-use, it will enqueue the request's thread.                |
-| stop(delay)      | Signals that a request has finished and that the limiter should wait x milliseconds before resuming the next thread. |
+| Prototype          | Description                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| lock([isRetry])    | Activates the mutex if not already active, or, enqueues and yields the current coroutine. |
+| unlock()           | Dequeues and resumes a coroutine if one exists, or, deactives the mutex.                  |
+| unlockAfter(delay) | Unlocks the mutex after x miliseconds.                                                    |
 
