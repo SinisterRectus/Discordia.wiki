@@ -34,6 +34,7 @@
 | messages               | function |         | Iterator for the client's cached Messages.                      |
 | mfaEnabled             | boolean  |         | Whether the client has MFA enabled                              |
 | mobile                 | boolean  |         | Whether the client has used a Discord mobile app (non-bot only) |
+| owner                  | User     |         | The User object for the account's owner                         |
 | privateChannelCount    | number   |         | How many PrivateChannels are cached for the client.             |
 | privateChannels        | function |         | Iterator for the client's cached PrivateChannels.               |
 | roleCount              | number   |         | How many Roles are cached for the client.                       |
@@ -62,10 +63,9 @@
 ### Class Methods
 | Prototype                    | Description                                                                                    |
 | ---------------------------- | ---------------------------------------------------------------------------------------------- |
-| acceptInviteByCode(code)     | Accepts a guild invitation with the raw invite code.                                           |
+| acceptInvite(code)           | Accepts a guild invitation with the raw invite code.                                           |
 | createGuild(name, region)    | Creates a guild with the provided name and voice region.                                       |
-| getInviteByCode(code)        | Returns an Invite object corresponding to a raw invite code, if it exists.                     |
-| getUserById(id)              | Returns a user from the client cache or from Discord if it is not cached.                      |
+| getInvite(code)              | Returns an Invite object corresponding to a raw invite code, if it exists.                     |
 | listVoiceRegions()           | Returns a table of voice regions.                                                              |
 | run(token)                   | Connects to a Discord gateway using a valid Discord token and starts the main program loop(s). |
 | setAvatar(avatar)            | Sets the user's avatar. Must be a base64-encoded JPEG.                                         |

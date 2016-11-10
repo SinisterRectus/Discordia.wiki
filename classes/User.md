@@ -13,15 +13,17 @@
 | id        | string |         | Snowflake ID for the object                                     |
 
 ### Class Properties
-| Name          | Type    | Mutable | Description                                              |
-| ------------- | ------- |:-------:| -------------------------------------------------------- |
-| avatar        | string  |         | Hash representing the user's avatar                      |
-| avatarUrl     | string  |         | URL that points to the user's avatar                     |
-| bot           | boolean |    X    | Whether the user is a bot account                        |
-| discriminator | string  |         | The user's 4-digit discriminator                         |
-| mentionString | string  |         | Raw string that is parsed by Discord into a user mention |
-| name          | string  |         | The user's name (alias of username)                      |
-| username      | string  |         | The user's name (alias of name)                          |
+| Name             | Type    | Mutable | Description                                              |
+| ---------------- | ------- |:-------:| -------------------------------------------------------- |
+| avatar           | string  |         | Hash representing the user's avatar                      |
+| avatarUrl        | string  |         | URL that points to the user's avatar                     |
+| bot              | boolean |    X    | Whether the user is a bot account                        |
+| defaultAvatar    | string  |         | Hash representing the user's default avatar              |
+| defaultAvatarUrl | string  |         | URL that points to the user's default avatar             |
+| discriminator    | string  |         | The user's 4-digit discriminator                         |
+| mentionString    | string  |         | Raw string that is parsed by Discord into a user mention |
+| name             | string  |         | The user's name (alias of username)                      |
+| username         | string  |         | The user's name (alias of name)                          |
 
 ### Class Methods
 | Prototype                                    | Description                                                                     |

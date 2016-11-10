@@ -146,7 +146,7 @@ When there is a Discord server outage, some guilds (and their child objects) may
 
 If you do not enable the `fetchMembers` option on client initialization, offline guild members and their corresponding user objects may not be cached. Discordia compensates for this by caching user and member data as it is received. You can check the ratio of cached to uncached members by comparing `guild.memberCount` and `guild.totalMemberCount`.
 
-For developers, Discordia has `Client:getUserById` and `Guild:getMemberById`, which will use an HTTP fallback if the cached object is not found. These are also used internally in cases where objects may not carry user or member data in their payloads: `User:getMembership`, `message.member`, or `permissionOverwrite.object`.
+`Client:getUser(id)` and `Guild:getMember(id)` both use an HTTP request fallback if the cached object is not found. These are also used internally in cases where objects may not carry user or member data in their payloads: `User:getMembership`, `message.member`, or `permissionOverwrite.object`.
 
 ### Private Channels
 
@@ -154,7 +154,7 @@ PrivateChannels may not be cached, but they can still be accessed or created. If
 
 ### Messages
 
-Caching every message is possible, but not recommended. By default, Discordia will only cache the most recent 100 messages per channel. You can change this `messageLimit` on client initialization. If you need to guaranteed access to a message, use `TextChannel:getMessageById`. This has a fallback that requests the message via HTTP if it is not cached (bot accounts only). You can also use `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel cache, or one of the various `TextChannel:getMessageHistory` iterators.
+Caching every message is possible, but not recommended. By default, Discordia will only cache the most recent 100 messages per channel. You can change this `messageLimit` on client initialization. `TextChannel:getMessage(id)` also uses an HTTP fallback if the cached message is not found (bot accounts only). You can also use `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel cache, or one of the various `TextChannel:getMessageHistory` iterators.
 
 ### Permission Overwrites
 
