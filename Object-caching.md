@@ -68,7 +68,7 @@ Notice that the parent object of a role is a guild. This means that, internally,
 local guild = client:getGuild('87654321')
 local role = guild:getRole('12345678')
 ```
-At the expense of one extra line of code, you may greatly improve your code's performance. Because, in this case, each lookup is O(1). It is always better to search for an object directly via its parent when possible, especially when you already have the parent object handy!
+At the expense of one extra line of code, you may greatly improve your code's performance; in this case, each lookup is O(1). It is always better to search for an object directly via its parent when possible, especially when you already have the parent object handy!
 
 You can also search objects by other keys:
 
@@ -119,11 +119,13 @@ local predicate = function(member)
 end
 ```
 This predicate will take a member and check how many roles it has. If it has more than 1 role, it will return true, which will cause the member to return back to your find method.
+
+If you want the first found match:
 ```lua
 local member = guild:findMember(predicate)
 print(member.id, member.roleCount)
 ```
-or if you wanted all of the members:
+or if you wanted all of the members that match:
 ```lua
 for member in guild:findMembers(predicate) do
 	print(member.id, member.roleCount)

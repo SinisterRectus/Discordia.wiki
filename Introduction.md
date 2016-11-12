@@ -37,7 +37,7 @@ object:method(arg)
 Class.method(object, arg)
 ```
 
-Lists of properties and methods can be found in the [class](Home/#Classes) documentation. In addition to the documented methods, a `get` methods exists for every property and a `set` method exists for every mutable property.
+Lists of properties and methods can be found in the [class](Home/#Classes) documentation. In addition to the documented methods, a `get` methods exists for every property, a `set` method exists for every mutable property, and `get` and `find` methods exist for the documented cached objects.
 
 ## Events
 
@@ -132,7 +132,7 @@ coroutine.wrap(function()
 	channel.guild:createTextChannel('new-channel')
 end)()
 ```
-The following code will send 3 messages and create a channel at the same time in no specific order:
+The following code will send 3 messages and create a channel simultaneously, with no guaranteed order:
 ```lua
 coroutine.wrap(function()
 	for i = 1, 3 do
