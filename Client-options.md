@@ -15,3 +15,4 @@ The `options` table and the fields in it are optional. Accepted fields are:
 | largeThreshold | 100     | limit to how many members are initially fetched per-guild on start-up                  |
 | fetchMembers   | false   | whether to fetch all offline members for all guilds                                    |
 | autoReconnect  | true    | whether to attempt to reconnect after an unexpected gateway disconnection              |
+| dateTime       | '%c'    | Date and time format to use by the client for warning and error logging                |

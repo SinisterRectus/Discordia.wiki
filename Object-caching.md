@@ -138,27 +138,36 @@ For a list of objects that can be accessed with these cache "get" and "find" met
 
 Discordia does its best to guarantee that an object is cached, but there may be situations when one is not cached.
 
-### Guild Unavailibility
+### HTTP Fallbacks
+
+Some methods allow you to access a direct child of a parent by primary key. Amongst these, the following use an HTTP fallback if the queried object is not cached:
+
+- `Client:getUser(id)`
+- `Client:getPrivateChannel(id)`
+- `Guild:getMember(id)`
+- `TextChannel:getMessage(id)`
+
+If you want to directly "get" from the cache by ID without the fallback option, use, for example, `Client:getUser('id', id)`.
+
+### Guild Unavailability
 
 When there is a Discord server outage, some guilds (and their child objects) may become unavailable. When this happens, Discordia guild objects may not be cached at all, may be mostly empty, or may be an old copy. In the latter two cases, `guild.unavailible` would be `true`.
 
-### Offline Member
+### Offline Members
 
 If you do not enable the `fetchMembers` option on client initialization, offline guild members and their corresponding user objects may not be cached. Discordia compensates for this by caching user and member data as it is received. You can check the ratio of cached to uncached members by comparing `guild.memberCount` and `guild.totalMemberCount`.
 
-`Client:getUser(id)` and `Guild:getMember(id)` both use an HTTP request fallback if the cached object is not found. These are also used internally in cases where objects may not carry user or member data in their payloads: `User:getMembership`, `message.member`, or `permissionOverwrite.object`.
-
 ### Private Channels
 
-PrivateChannels may not be cached, but they can still be accessed or created. If you need to send a DM to someone and you aren't sure that the channel exists, use `User:sendMessage` instead. This function has a fallback that will open or create the channel if it doesn't exist. If you do have the channel object, sending the message to the channel is more performant.
+PrivateChannels may not be cached if they were previously closed. If you are unable to access the channel object via either `Client:getPrivateChannel(id)` or other methods, use `User:sendMessage`. This will automatically re-open the channel and send the message to it.
 
 ### Messages
 
-Caching every message is possible, but not recommended. By default, Discordia will only cache the most recent 100 messages per channel. You can change this `messageLimit` on client initialization. `TextChannel:getMessage(id)` also uses an HTTP fallback if the cached message is not found (bot accounts only). You can also use `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel cache, or one of the various `TextChannel:getMessageHistory` iterators.
+By default, Discordia will have no cached messages on startup and will only cache the most recent 100 messages per channel as they are received. If you want messages on startup, you can call `TextChannel:loadMessages` to download 1 to 100 of the most recent messages into the channel's message cache. If you want to store more messages, you can change `messageLimit` on client initialization.
 
 ### Permission Overwrites
 
-PermissionOverwrites are only cached if they were edited. Caching an empty overwrite for every guild role and member would be ridiculous. If you want to get a PermissionOverwrite for a specific role or member, use `GuildChannel:getPermissionOverwriteFor`. This has a fallback that will create a new object if one does not exist.
+PermissionOverwrites are only cached if they were edited. Caching an empty overwrite for every guild role and member is unnecessary. If you want to get a PermissionOverwrite for a specific role or member, use `GuildChannel:getPermissionOverwriteFor`. This has a fallback that will create a new object if one does not exist.
 
 ### Invites
 
@@ -170,7 +179,7 @@ end
 ```
 or
 ```lua
-local invite = client:getInviteByCode(code)
+local invite = client:getInvite(code)
 ```
 Just remember that these query Discord via HTTP and that the invites may eventually expire.
 
