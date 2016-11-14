@@ -51,11 +51,8 @@ Given a two-dimensional, sequentially index table, this will return a new table 
 
 ## String
 
-### string.split(str, delim)
-Splits a string into sub-strings delimited by the specified delim. The sub-strings are returned in a sequentially-indexed table.
-
-### string.totable(str)
-Returns a sequentially-indexed table where each element is a character from the original string.
+### string.split(str[, delim])
+Splits a string into sub-strings delimited by the specified delim. If the delimiter is omitted, each character of the string will be split. The sub-strings are returned in a sequentially-indexed table.
 
 ### string.trim(str)
 Returns a string where the whitespace is removed from the far left and far right side of the original string.
