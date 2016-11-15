@@ -11,6 +11,7 @@
 | --------- | ------ |:-------:| --------------------------------------------------------------- |
 | createdAt | number |         | Unix time in seconds at which the object was created by Discord |
 | id        | string |         | Snowflake ID for the object                                     |
+| timestamp | string |         | Date and time that the message was created                      |
 
 ### Class Properties
 | Name              | Type        | Mutable | Description                                                                  |
@@ -26,7 +27,6 @@
 | mentionedRoles    | function    |         | An iterator for known Roles that are mentioned in the message                |
 | mentionedUsers    | function    |         | An iterator for known Users that are mentioned in the message                |
 | pinned            | boolean     |         | Whether the message is pinned                                                |
-| timestamp         | string      |         | Date and time that the message was created                                   |
 | tts               | boolean     |         | Whether the message is a TTS one                                             |
 
 ### Class Methods

@@ -27,10 +27,11 @@
 | position                 | number   |    X    | The position of the channel in the guild's list of channels |
 
 ### Properties Inherited From [[Snowflake]]
-| Name      | Type   | Mutable | Description                                                     |
-| --------- | ------ |:-------:| --------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord |
-| id        | string |         | Snowflake ID for the object                                     |
+| Name      | Type   | Mutable | Description                                                       |
+| --------- | ------ |:-------:| ----------------------------------------------------------------- |
+| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
+| id        | string |         | Snowflake ID for the object                                       |
+| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
 
 ### Properties Inherited From [[TextChannel]]
 | Name           | Type     | Mutable | Description                                            |
@@ -57,15 +58,15 @@
 | getPermissionOverwriteFor(object)                | Returns an overwrite for the provided Role or Member            |
 
 ### Methods Inherited From [[TextChannel]]
-| Prototype                                    | Description                                                                                    |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| broadcastTyping()                            | Causes the 'User is typing...' indicator to show in the channel.                               |
-| getMessageHistory([limit])                   | Returns an iterator for 1 to 100 (default: 50) of the most recent messages in the channel.     |
-| getMessageHistoryAfter(message[, limit])     | Get message history after a specific message.                                                  |
-| getMessageHistoryAround(message[, limit])    | Get message history around a specific message.                                                 |
-| getMessageHistoryBefore(message[, limit])    | Get message history before a specific message.                                                 |
-| loadMessages([limit])                        | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
-| sendMessage(content[, mentions, tts, nonce]) | Sends a message to the channel.                                                                |
+| Prototype                                 | Description                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| broadcastTyping()                         | Causes the 'User is typing...' indicator to show in the channel.                               |
+| getMessageHistory([limit])                | Returns an iterator for 1 to 100 (default: 50) of the most recent messages in the channel.     |
+| getMessageHistoryAfter(message[, limit])  | Get message history after a specific message.                                                  |
+| getMessageHistoryAround(message[, limit]) | Get message history around a specific message.                                                 |
+| getMessageHistoryBefore(message[, limit]) | Get message history before a specific message.                                                 |
+| loadMessages([limit])                     | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
+| sendMessage(content[, mentions, tts])     | Sends a message to the channel.                                                                |
 
 ### Class Methods
 | Prototype                          | Description                                                                                                   |

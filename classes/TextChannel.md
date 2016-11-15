@@ -16,10 +16,11 @@
 | parent | *      |         | Parent Discord object                              |
 
 ### Properties Inherited From [[Snowflake]]
-| Name      | Type   | Mutable | Description                                                     |
-| --------- | ------ |:-------:| --------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord |
-| id        | string |         | Snowflake ID for the object                                     |
+| Name      | Type   | Mutable | Description                                                       |
+| --------- | ------ |:-------:| ----------------------------------------------------------------- |
+| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
+| id        | string |         | Snowflake ID for the object                                       |
+| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
 
 ### Class Properties
 | Name           | Type     | Mutable | Description                                            |
@@ -34,13 +35,13 @@
 | delete() | Deletes the channel. This cannot be undone for guild channels! |
 
 ### Class Methods
-| Prototype                                    | Description                                                                                    |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| broadcastTyping()                            | Causes the 'User is typing...' indicator to show in the channel.                               |
-| getMessageHistory([limit])                   | Returns an iterator for 1 to 100 (default: 50) of the most recent messages in the channel.     |
-| getMessageHistoryAfter(message[, limit])     | Get message history after a specific message.                                                  |
-| getMessageHistoryAround(message[, limit])    | Get message history around a specific message.                                                 |
-| getMessageHistoryBefore(message[, limit])    | Get message history before a specific message.                                                 |
-| loadMessages([limit])                        | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
-| sendMessage(content[, mentions, tts, nonce]) | Sends a message to the channel.                                                                |
+| Prototype                                 | Description                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| broadcastTyping()                         | Causes the 'User is typing...' indicator to show in the channel.                               |
+| getMessageHistory([limit])                | Returns an iterator for 1 to 100 (default: 50) of the most recent messages in the channel.     |
+| getMessageHistoryAfter(message[, limit])  | Get message history after a specific message.                                                  |
+| getMessageHistoryAround(message[, limit]) | Get message history around a specific message.                                                 |
+| getMessageHistoryBefore(message[, limit]) | Get message history before a specific message.                                                 |
+| loadMessages([limit])                     | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
+| sendMessage(content[, mentions, tts])     | Sends a message to the channel.                                                                |
 
