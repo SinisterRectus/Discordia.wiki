@@ -49,6 +49,9 @@ Returns a copy of a sequentially-indexed table, sorted using Lua's `table.sort`.
 ### table.transposed(tbl)
 Given a two-dimensional, sequentially index table, this will return a new table with the rows and columns swapped.
 
+### table.slice(tbl[, start, stop, step])
+Returns a new table that is a slice of the original, defined by the start and stop bounds and the step size. The default start, stop, and step are 1, #tbl, and 1, respectively.
+
 ## String
 
 ### string.split(str[, delim])
