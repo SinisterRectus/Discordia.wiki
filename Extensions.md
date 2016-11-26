@@ -66,6 +66,9 @@ Adds spaces to the right side of the original string so that the new string is a
 ### string.padcenter(str, len)
 Adds spaces to the left and right side of the original string equally so that the new string is at least as long as the provided length. Priority is given to the right side for odd lengths.
 
+### string.levenshtein(str1, str2)
+Returns the Levenshtein distance between two strings. Higher numbers indicate a greater difference between the two strings.
+
 ## Math
 
 ### math.clamp(n, min, max)
