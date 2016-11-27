@@ -33,6 +33,7 @@ Client
 - [[Client]]
 
 Utilities
+- [[Buffer]]
 - [[Cache]]
 - [[Color]]
 - [[Container]]
