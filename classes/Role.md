@@ -20,7 +20,7 @@
 | guild         | Guild       |         | Discord guild in which the role exists                             |
 | hoist         | boolean     |    X    | Whether members with this role are displayed separated from others |
 | managed       | boolean     |         | Whether the role is managed by an integration                      |
-| mentionString | string      |         | string                                                             |
+| mentionString | string      |         | Raw string that is parsed by Discord into a role mention           |
 | mentionable   | boolean     |    X    | Whether guild members can mention this role                        |
 | name          | string      |    X    | Role name                                                          |
 | permissions   | Permissions |    X    | Object representing the role's permissions                         |

@@ -2,6 +2,7 @@
 
 ### Objects Accessible via [[Caches|Object caching]]
 - Channels
+- Emojis
 - Members
 - Messages
 - Roles
@@ -31,6 +32,8 @@
 | channels             | function          |         | Iterator for the guild's cached Channels.                                      |
 | defaultChannel       | GuildTextChannel  |         | The guild's default text channel                                               |
 | defaultRole          | Role              |         | The guild's '@everyone' role                                                   |
+| emojiCount           | number            |         | How many Emojis are cached for the guild.                                      |
+| emojis               | function          |         | Iterator for the guild's cached Emojis.                                        |
 | icon                 | string            |    X    | Hash representing the guild's icon                                             |
 | iconUrl              | string            |         | URL that points to the guild's icon                                            |
 | invites              | function          |         | Iterator for the guild's invites (not cached)                                  |

@@ -56,6 +56,10 @@ Fired when a user is unbanned from a guild.
 - `user` - the user that was unbanned
 - `guild` - the guild from which the user was unbanned
 
+### emojisUpdate
+Fired when a guild's custom emoji is updated
+- `guild` - the guild in which the emoji exists
+
 ### memberJoin
 Fired when a new user joins a guild and becomes a member
 - `member` - the member that joined the guild

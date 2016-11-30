@@ -10,6 +10,7 @@ The following is a list of tangible Discord containers, their parents, and their
 
 | Container               | Parent            | Primary Key |
 |-------------------------|-------------------|-------------|
+| [[Emoji]]               | [[Guild]]         | id          |
 | [[GuildTextChannel]]    | [[Guild]]         | id          |
 | [[GuildVoiceChannel]]   | [[Guild]]         | id          |
 | [[PrivateChannel]]      | [[Client]]        | id          |
@@ -33,6 +34,7 @@ To summarize, the container hierarchy looks like this:
 - Client
 	- Invite
 	- Guild
+		- Emoji
 		- GuildTextChannel
 			- Message
 			- PermissionOverwrite

@@ -1,4 +1,4 @@
-#### Zero-indexed, low level buffer.
+#### Modified version of Luvit's low-level buffer class.
 
 ### Class Properties
 | Name   | Type   | Mutable | Description                         |
