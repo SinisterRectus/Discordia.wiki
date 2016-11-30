@@ -106,6 +106,16 @@ Fired when a text channel message is deleted, but the message is not cached by t
 - `channel` - the channel in which the message was created
 - `messageId` - the Snowflake ID of the message
 
+### reactionAdd
+Fired when an emoji reaction is added to message.
+- `reaction` - the reaction object that was added
+- `user` - the user that added the reaction
+
+### reactionRemove
+Fired when an emoji reaction is removed from a message.
+- `reaction` - the reaction object that was removed
+- `user` - the user that removed the reaction
+
 ### presenceUpdate
 Fired when a member's online status or playing status changes. See [memberUpdate](#memberUpdate) for role and nickname changes.
 - `member` - the member whose presence has changed
