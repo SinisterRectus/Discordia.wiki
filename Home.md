@@ -46,6 +46,7 @@ Utilities
 
 Discord Objects
 - [[Channel]]
+- [[Emoji]]
 - [[Guild]]
 - [[GuildChannel]]
 - [[GuildTextChannel]]
@@ -55,6 +56,7 @@ Discord Objects
 - [[Message]]
 - [[PermissionOverwrite]]
 - [[PrivateChannel]]
+- [[Reaction]]
 - [[Role]]
 - [[Snowflake]]
 - [[TextChannel]]
