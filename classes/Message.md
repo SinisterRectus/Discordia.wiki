@@ -36,6 +36,7 @@
 | addReaction(emoji)                     | Adds an emoji (object or string) reaction to the message.                              |
 | clearReactions()                       | Removes all emoji reactions from the message.                                          |
 | delete()                               | Permanently deletes the message from the channel.                                      |
+| getReactionUsers(Emoji or string)      | Returns an iterator for the Users that have reacted with a specific emoji.             |
 | mentionsObject(obj)                    | Returns a boolean indicating whether the provided object was mentioned in the message. |
 | pin()                                  | Adds the message to the channel's pinned messages.                                     |
 | removeReaction(emoji[, member])        | Removes an emoji (object or string) reaction from the message.                         |
