@@ -60,13 +60,13 @@ Splits a string into sub-strings delimited by the specified delim. If the delimi
 ### string.trim(str)
 Returns a string where the whitespace is removed from the far left and far right side of the original string.
 
-### string.padleft(str, len)
+### string.padleft(str, len[, pattern])
 Adds spaces to the left side of the original string so that the new string is at least as long as the provided length.
 
-### string.padright(str, len)
+### string.padright(str, len[, pattern])
 Adds spaces to the right side of the original string so that the new string is at least as long as the provided length.
 
-### string.padcenter(str, len)
+### string.padcenter(str, len[, pattern])
 Adds spaces to the left and right side of the original string equally so that the new string is at least as long as the provided length. Priority is given to the right side for odd lengths.
 
 ### string.startswith(str, pattern[, plain])
