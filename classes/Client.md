@@ -48,6 +48,12 @@
 | voiceChannelCount      | number   |         | How many VoiceChannels are cached for the client.               |
 | voiceChannels          | function |         | Iterator for the client's cached VoiceChannels.                 |
 
+### Methods Inherited From [[ClientBase]]
+| Prototype        | Description                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| error(message)   | Emits an error event if a listener exists, otherwise, prints an error to the console and terminates the process. |
+| warning(message) | Emits a warning event if a listener exists, otherwise, prints a warning to the console.                          |
+
 ### Methods Inherited From [[Emitter]]
 | Prototype                      | Description                                                                                       |
 | ------------------------------ | ------------------------------------------------------------------------------------------------- |
