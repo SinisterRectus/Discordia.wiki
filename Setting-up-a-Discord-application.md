@@ -4,7 +4,7 @@ If you already have a bot account, you can skip to [[installing Discordia]].
 
 ## Discord Applications
 
-* Head to https://discordapp.com/developers/applications/me a open a new application:
+* Head to https://discordapp.com/developers/applications/me to open a new application:
 ![](http://i.imgur.com/3RsackU.png)
 
 
