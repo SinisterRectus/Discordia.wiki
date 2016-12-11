@@ -4,7 +4,7 @@ Discordia clients all have voice manager handles at `Client.voice` (or `Client:g
 
 Discord voice uses Opus-encoded, Sodium-encrypted audio data. If you plan to use voice in your Discordia application, you will need to include **libopus** and **libsodium** dynamic libraries. Additionally, you will probably want **FFmpeg** if you plan to stream a variety of audio formats.
 
-- [Opus](https://opus-codec.org/) is an open source audio codec by Xiph.Org. It useful for a wide range of bitrates (6 to 510 kb/s) and sample rates (8 to 48 kHz).
+- [Opus](https://opus-codec.org/) is an open source audio codec by Xiph.Org. It is useful for a wide range of bitrates (6 to 510 kb/s) and sample rates (8 to 48 kHz).
 - [Sodium](https://download.libsodium.org/doc/) is a library used for encryption and other security applications.
 - [FFmpeg](https://www.ffmpeg.org/) is a software suite that contains a variety of tools for multimedia format conversions and streaming.
 
@@ -15,7 +15,7 @@ Discord voice uses Opus-encoded, Sodium-encrypted audio data. If you plan to use
 **Windows** users will need `.dll` (dynamic-link library) binaries. For convenience, Windows binaries are provided [here](https://github.com/SinisterRectus/Discordia/tree/master/bin) in the Discordia GitHub repository. Alternatively, you can try to find pre-built binaries for Opus [here](https://opus-codec.org/downloads/) or Sodium [here](https://download.libsodium.org/libsodium/releases/), or you can build your own from source.
 
 
-**Linux** users will need `.so` (shared object) binaries. If you are capable, you can build your own from source, or use a package manager to install the dev versions. For example, Ubuntu has both: [http://packages.ubuntu.com/libopus-dev](libopus-dev) and [http://packages.ubuntu.com/libsodium-dev](libsodium-dev).
+**Linux** users will need `.so` (shared object) binaries. If you are capable, you can build your own from source, or use a package manager to install the dev versions. For example, Ubuntu has both [libopus-dev](http://packages.ubuntu.com/libopus-dev) and [libsodium-dev](http://packages.ubuntu.com/libsodium-dev).
 
 Be sure to match your system architecture. If you are not sure of which to use, check `jit.arch` in Luvit. This will generally be `x86` or `x64`.
 
@@ -29,9 +29,8 @@ Before you run your application, you will need to load the libopus and libsodium
 
 ```lua
 local client = discordia.Client()
-
-voice:loadOpus('libopus-x64')
-voice:loadSodium('libsodium-x64')
+client.voice:loadOpus('libopus-x64')
+client.voice:loadSodium('libsodium-x64')
 ```
 
 The libraries are loaded according to LuaJIT's [`ffi.load`](http://luajit.org/ext_ffi_api.html) function. If the audio library files are in the same directory as the Lua file that you ran with luvit, then you can simply use the file names, with or without file extensions. If the files are not in the same directory, you will likely need to use the full path to the file.
@@ -40,25 +39,25 @@ The FFmpeg executable does not need to be "loaded", but it must be in either the
 
 ## Connecting to Voice Channels
 
-After you run your bot, you can attempt to connect to voice channels. This is done by calling `join` on a [[GuildVoiceChannel]]:
+After you run your bot, you can attempt to connect to voice channels. This is done by calling `join` on a [[GuildVoiceChannel]] object:
 ```lua
 client:on('ready', function()
 	local channel = client:getVoiceChannel('123456')
 	local connection = channel:join()
 end)
 ```
-If a voice channel connection is made successfully, a [[VoiceConnection]] object is returned. If the account does not have permission to join, or if there is a connection issue, the request will timeout and no object will be returned. You should, therefore, check that the connection is not `nil` before using it.
+If a voice channel connection is successfully made, a [[VoiceConnection]] object is returned. If the account does not have permission to join, or if there is another issue, the request will timeout and no object will be returned. You should, therefore, check that the connection is not `nil` before using it.
 
-Note that a bot can connect to one voice channel per guild. If a bot is connected to a channel and joins a different channel *in the same guild*, the bot will move to the other channel and reuse the previous connection in that channel. If the second channel is *in a different guild*, an independent connection is created.
+Note that a bot can connect to one voice channel per guild. If a bot is connected to a channel and joins a different channel in the *same guild*, the bot will move to the other channel and reuse the previous connection. If the second channel is in a *different guild*, an independent connection is created.
 
-Disconnections are handled in manner similar to that of connections, by calling the `leave` method.
+Disconnections are handled in manner similar to that of connections, by calling the `leave` method on the channel object.
 
 ## Streaming Audio
 If it is valid, then you can begin to stream audio over the connection. There are currently four ways to stream audio:
 
 ### Audio Files
 
-If you have FFmpeg set up, you can stream the any audio or video file that FFmpeg supports. For example:
+If you have FFmpeg set up, you can stream any audio or video file that FFmpeg supports. For example:
 ```lua
 client:on('ready', function()
 	local channel = client:getVoiceChannel('123456')
@@ -74,7 +73,7 @@ client:on('ready', function()
 	connection:playFile('music.mp3', 3000)
 end)
 ```
-**Note:** Audio streaming method are locally blocking, and follow the same behavior that any other locally blocking Discordia function has. If you'd like to do other things while the audio is streaming, you can wrap the method call in a coroutine:
+**Note:** Audio streaming method are locally blocking, and follow the same behavior that any other locally blocking Discordia function has. If you'd like to do other things while the audio is streaming, you can wrap the method call in a new coroutine:
 ```lua
 client:on('ready', function()
 	local channel = client:getVoiceChannel('123456')
@@ -82,12 +81,12 @@ client:on('ready', function()
 	coroutine.wrap(function()
 		connection:playFile('music.mp3')
 		print('done streaming!')
-	end)
-	channel.guild.defaultChannel:sendMessage('This will send while the audio is streaming.')
+	end)()
+	channel.guild.defaultChannel:sendMessage('Audio is streaming!')
 end)
 ```
 ### Raw Bytes
-Using the `playBytes(bytes)` method, you can stream raw bytes. The `bytes` argument must be a Lua string. When streaming, the string is treated as a zero-indexed, little-endian, byte array interpreted as 48 kHz, interleaved 2-channel, 16-bit PCM. Thus, if you have a WAVE that is already in this format, you can do the following:
+Using the `playBytes` method, you can stream raw bytes. The `bytes` argument must be a Lua string. When streaming, the string is treated as a zero-indexed, little-endian, byte array interpreted as 48 kHz, interleaved 2-channel, 16-bit PCM. Thus, if you have a file that is already in this format, you can do the following:
 ```lua
 client:on('ready', function()
 	local channel = client:getVoiceChannel('123456')
@@ -98,9 +97,9 @@ client:on('ready', function()
 end)
 ```
 ### Raw PCM
-Using the `playPCM(pcm)` method, you can stream raw PCM data. The `pcm` argument must be a Lua table. When streaming, the table is treated as a one-indexed array of 48 kHz, interleaved 2-channel, 16-bit PCM.
+Using the `playPCM` method, you can stream raw PCM data. The `pcm` argument must be a Lua table of numbers. When streaming, the table is treated as a one-indexed array of 48 kHz, interleaved 2-channel, 16-bit PCM.
 
-For example, random noise could be streamed:
+For example, white noise could be streamed:
 ```lua
 client:on('ready', function()
 	local channel = client:getVoiceChannel('123456')
@@ -115,7 +114,7 @@ client:on('ready', function()
 end)
 ```
 ### Raw Waveform
-Using the `playWaveform(generator)` method, you can play dynamically generated PCM data. For example, a sine wave could be streamed:
+Using the `playWaveform` method, you can play dynamically generated PCM data. For example, a sine wave could be streamed:
 ```lua
 local rate = 48000
 local maxint16 = 32767
