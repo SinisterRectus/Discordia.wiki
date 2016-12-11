@@ -20,6 +20,7 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 - [[Permissions Management]] (unfinished)
 - [[Asynchronous programming]]
 - [[Extensions]]
+- [[Voice]]
 
 ## Classes
 
@@ -31,6 +32,10 @@ With a few exceptions, Discord object methods and property mutators use asynchro
 
 Client
 - [[Client]]
+
+Voice
+- [[VoiceManager]]
+- [[VoiceConnection]]
 
 Utilities
 - [[Buffer]]

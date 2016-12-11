@@ -33,10 +33,11 @@
 | timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
 
 ### Class Properties
-| Name      | Type     | Mutable | Description                                                                                  |
-| --------- | -------- |:-------:| -------------------------------------------------------------------------------------------- |
-| bitrate   | [number] |    X    | Channel bitrate in bits per seconds (8000 to 96000 or 128000 for VIP guilds, default: 64000) |
-| userLimit | [number] |    X    | Limit to the number of users allowed in the channel (use 0 for infinite, default: 0)         |
+| Name       | Type            | Mutable | Description                                                                                  |
+| ---------- | --------------- |:-------:| -------------------------------------------------------------------------------------------- |
+| bitrate    | [number]        |    X    | Channel bitrate in bits per seconds (8000 to 96000 or 128000 for VIP guilds, default: 64000) |
+| connection | VoiceConnection |         | The handle for this channel's voice connection, if one exists                                |
+| userLimit  | [number]        |    X    | Limit to the number of users allowed in the channel (use 0 for infinite, default: 0)         |
 
 ### Methods Inherited From [[Channel]]
 | Prototype | Description                                                    |
@@ -48,4 +49,10 @@
 | ------------------------------------------------ | --------------------------------------------------------------- |
 | createInvite(maxAge, maxUses, temporary, unique) | Creates and returns an invite to the channel for users to join. |
 | getPermissionOverwriteFor(object)                | Returns an overwrite for the provided Role or Member            |
+
+### Class Methods
+| Prototype | Description                                                                                |
+| ------- | ------------------------------------------------------------------------------------------ |
+| join()  | Joins the voice channel. A connection, either a new or old one, is returned if successful. |
+| leave() | Leaves the voice channel. A boolean is returned to indicate success.                       |
 

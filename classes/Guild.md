@@ -30,6 +30,7 @@
 | bannedUsers          | function          |         | Iterator for the banned users in the guild                                     |
 | channelCount         | number            |         | How many Channels are cached for the guild.                                    |
 | channels             | function          |         | Iterator for the guild's cached Channels.                                      |
+| connection           | VoiceConnection   |         | The handle for this guild's voice connection, if one exists                    |
 | defaultChannel       | GuildTextChannel  |         | The guild's default text channel                                               |
 | defaultRole          | Role              |         | The guild's '@everyone' role                                                   |
 | emojiCount           | number            |         | How many Emojis are cached for the guild.                                      |

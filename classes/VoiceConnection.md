@@ -10,7 +10,7 @@
 | ----------------------------------- | ----------------------------------------------------------------------- |
 | getBitrate()                        | Returns the current bitrate for the connection in bits per second.      |
 | pauseStream()                       | Pauses the current audio stream, if one exists and is playing.          |
-| playBytes(string[, duration])       | Interprets a Lua string as a byte array streams it.                     |
+| playBytes(string[, duration])       | Interprets a Lua string as a byte array and streams it.                 |
 | playFile(filename[, duration])      | Streams an audio file via FFmpeg.                                       |
 | playPCM(table[, duration])          | Interprets a Lua table as a PCM array and streams it.                   |
 | playWaveform(generator[, duration]) | Streams PCM data returned from a generator function.                    |
