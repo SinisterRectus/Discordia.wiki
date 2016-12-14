@@ -150,3 +150,16 @@ client:on('messageCreate', function(message)
 end)
 ```
 See the [[VoiceManager]] and [[VoiceConnection]] pages for more information.
+
+### Adjusting Bitrates
+
+The default bitrate of all Discordia audio streams is 64000 bits per second. To change the default, set the `bitrate` [[client option|Client options]].
+
+After a voice connection is made, you can get or set the bitrate of that specific connection using the `getBitrate` and `setBitrate` VoiceConnection methods:
+
+```lua
+connection:setBitrate(96000)
+print(connection:getBitrate())
+```
+
+Note that the bitrate of any connection always clamped between 8000 and 128000 bits per second. Also note that the connection bitrate does not automatically adjust to the voice channel's bitrate setting; you will need to manually manage this if you want it to match.
