@@ -1,5 +1,3 @@
-### Note: Discordia's voice support is a work-in-progress and is only available via GitHub. This guide does not describe the current release of Discordia.
-
 Discordia clients all have voice manager handles at `Client.voice` (or `Client:getVoice()`). It is through this that you will manage voice objects. Check the [[VoiceManager]] page for more information.
 
 Discord voice uses Opus-encoded, Sodium-encrypted audio data. If you plan to use voice in your Discordia application, you will need to include **libopus** and **libsodium** dynamic libraries. Additionally, you will probably want **FFmpeg** if you plan to stream a variety of audio formats.
