@@ -40,6 +40,7 @@ Voice
 Utilities
 - [[Buffer]]
 - [[Cache]]
+- [[Clock]]
 - [[Color]]
 - [[Container]]
 - [[Deque]]
