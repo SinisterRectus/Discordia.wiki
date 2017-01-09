@@ -19,7 +19,7 @@ Be sure to match your system architecture. If you are not sure of which to use, 
 
 ### FFmpeg
 
-Discordia uses an FFmpeg executable to stream audio files. To obtain FFmpeg, download a static build for your operating system and architecture [here](https://www.ffmpeg.org/download.html). The **Windows** version will be `ffmpeg.exe`, while the **Linux** version will be simply `ffmpeg`.
+Discordia uses an FFmpeg executable to stream audio files. To obtain FFmpeg, download a **static build** for your operating system and architecture [here](https://www.ffmpeg.org/download.html). The **Windows** version will be `ffmpeg.exe`, while the **Linux** version will be simply `ffmpeg`.
 
 ## Loading Audio Libraries
 
