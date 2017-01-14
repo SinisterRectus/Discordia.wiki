@@ -49,5 +49,5 @@
 | getMessageHistoryAround(message[, limit]) | Get message history around a specific message.                                                 |
 | getMessageHistoryBefore(message[, limit]) | Get message history before a specific message.                                                 |
 | loadMessages([limit])                     | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
-| sendMessage(content[, mentions, tts])     | Sends a message to the channel.                                                                |
+| sendMessage(content)                      | Sends a message to the channel. Content is a string or table.                                  |
 

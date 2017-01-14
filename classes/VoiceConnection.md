@@ -1,10 +1,11 @@
 #### Represents a connection to a Discord voice server.
 
 ### Class Properties
-| Name      | Type              | Mutable | Description                                           |
-| --------- | ----------------- |:-------:| ----------------------------------------------------- |
-| channel   | GuildVoiceChannel |         | The channel for which the connection exists.          |
-| isPlaying | boolean           |         | Whether audio is currently playing on the connection. |
+| Name      | Type              | Mutable | Description                                               |
+| --------- | ----------------- |:-------:| --------------------------------------------------------- |
+| channel   | GuildVoiceChannel |         | The channel for which the connection exists               |
+| isPlaying | boolean           |         | Whether audio is currently playing on the connection      |
+| playTime  | number            |         | The elapsed play time of the audio stream in milliseconds |
 
 ### Class Methods
 | Prototype                           | Description                                                             |
