@@ -4,6 +4,7 @@
 | Name      | Type              | Mutable | Description                                               |
 | --------- | ----------------- |:-------:| --------------------------------------------------------- |
 | channel   | GuildVoiceChannel |         | The channel for which the connection exists               |
+| isPaused  | boolean           |         | Whether audio is currently paused on the connection       |
 | isPlaying | boolean           |         | Whether audio is currently playing on the connection      |
 | playTime  | number            |         | The elapsed play time of the audio stream in milliseconds |
 
