@@ -111,10 +111,18 @@ Fired when an emoji reaction is added to message.
 - `reaction` - the reaction object that was added
 - `user` - the user that added the reaction
 
+### reactionAddUncached
+Fired when an emoji reaction is added to message, but the message is not cached by the client.
+- `data` - raw data table from the event payload
+
 ### reactionRemove
 Fired when an emoji reaction is removed from a message.
 - `reaction` - the reaction object that was removed
 - `user` - the user that removed the reaction
+
+### reactionRemoveUncached
+Fired when an emoji reaction is removed from a message, but the message is not cached by the client.
+- `data` - raw data table from the event payload
 
 ### presenceUpdate
 Fired when a member's online status or playing status changes. See [memberUpdate](#memberUpdate) for role and nickname changes.
