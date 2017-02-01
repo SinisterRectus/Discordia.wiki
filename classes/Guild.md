@@ -52,6 +52,7 @@
 | region               | string            |    X    | String representing the guild's voice region                                   |
 | roleCount            | number            |         | How many Roles are cached for the guild.                                       |
 | roles                | function          |         | Iterator for the guild's cached Roles.                                         |
+| shardId              | number            |         | The ID of the shard on which this guild's events will be transmitted           |
 | splash               | string            |         | Hash representing the guild's custom splash                                    |
 | textChannelCount     | number            |         | How many TextChannels are cached for the guild.                                |
 | textChannels         | function          |         | Iterator for the guild's cached TextChannels.                                  |

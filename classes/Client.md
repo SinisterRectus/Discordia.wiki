@@ -39,6 +39,7 @@
 | privateChannels        | function     |         | Iterator for the client's cached PrivateChannels.               |
 | roleCount              | number       |         | How many Roles are cached for the client.                       |
 | roles                  | function     |         | Iterator for the client's cached Roles.                         |
+| shardCount             | number       |         | The number of gateway shards on which the client is operating   |
 | textChannelCount       | number       |         | How many TextChannels are cached for the client.                |
 | textChannels           | function     |         | Iterator for the client's cached TextChannels.                  |
 | user                   | User         |         | The User object for the client                                  |
