@@ -3,12 +3,15 @@ As mentioned in the [[introduction]] and [[object caching]], Discordia uses an e
 ## Discord Events
 
 ### ready
-Fired after the client successfully connects to a Discord gateway and loads all available guilds and their corresponding data.
+Fired after all shards and guilds are fully loaded.
 - *no arguments*
+
+### shardReady
+Fired after a shard successfully connects to a Discord gateway and loads all corresponding guilds.
 
 ### resumed
 Fired after the client successfully reconnects and resumes receiving payloads.
-- *no arguments*
+- `shardId` - ID of the shard whose connection resumed.
 
 ### channelCreate
 Fired when a guild channel is created or when a private channel is created or opened.
