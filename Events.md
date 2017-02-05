@@ -11,7 +11,7 @@ Fired after a shard successfully connects to a Discord gateway and loads all cor
 
 ### resumed
 Fired after the client successfully reconnects and resumes receiving payloads.
-- `shardId` - ID of the shard whose connection resumed.
+- `shardId` - ID of the shard whose connection resumed
 
 ### channelCreate
 Fired when a guild channel is created or when a private channel is created or opened.
@@ -175,6 +175,7 @@ Fired when a guild member leaves a voice channel.
 Fired when Discord responds with a heartbeat acknowledgement.
 - `sequence` - the current gateway sequence number
 - `latency` - round-trip latency of the heartbeat in milliseconds
+- `shardID` - the ID of the shard that received the acknowledgement
 
 ### raw
 Fired for every Discord gateway event.
