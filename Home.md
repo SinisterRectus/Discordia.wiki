@@ -10,7 +10,6 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 - [[Setting up a Discord application]]
 - [[Installing Discordia]]
 - [[Lua Programming]]
-- [[Writing your first bot]]
 
 ## Topics
 - [[Introduction]]

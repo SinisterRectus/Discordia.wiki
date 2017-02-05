@@ -1,4 +1,4 @@
-If you already know how to program, great. If you are already proficient with Lua, even better. You can probably skip to [writing your first bot].
+If you already know how to program, great. If you are already proficient with Lua, even better. If you don't know either, making a bot might be difficult, but not impossible. For any user, use this guide to get started or refresh your memory.
 
 ### Step 1: Get a decent text editor
 
@@ -30,4 +30,4 @@ Here are some resources you can use to learn more about Lua, Luvit, and LuaJIT:
 
 ----
 
-Prev: [[Installing Discordia]] | Next: [[Writing your first bot]]
+Prev: [[Installing Discordia]]
