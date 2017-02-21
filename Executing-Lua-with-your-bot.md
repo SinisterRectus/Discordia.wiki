@@ -103,7 +103,7 @@ end
 
 Discordia has a `table.copy` function. Here, it is used to make a shallow copy of the current global environment `_G`.
 
-Of course, you can customize your environment to include or exclude certain features. For example, you might want to excluse the `os` library:
+Of course, you can customize your environment to include or exclude certain features. For example, you might want to exclude the `os` library:
 
 ```lua
 local function exec(arg, msg)
@@ -255,7 +255,7 @@ local function exec(arg, msg)
 end
 ```
 
-After the table has been filled, you need to concatenate the lines and send them to then channel:
+After the table has been filled, you need to concatenate the lines and send them to the channel:
 
 ```lua
 local function exec(arg, msg)
@@ -288,7 +288,7 @@ local function exec(arg, msg)
 end
 ```
 
-### Stripping Input and Outpot
+### Stripping Input and Output
 
 What if you have a lot of code to input? Sometimes it's easier to put it into a code block, but Lua cannot interpret markdown code blocks. You have to strip the markdown characters from the content before running the code:
 
