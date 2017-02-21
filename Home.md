@@ -7,9 +7,12 @@ Reading the documentation here should answer most of your questions. If you are 
 Discord has its own official API [documentation](https://discordapp.com/developers/docs/intro). Reading this is recommended, as it may supplement the Discordia documentation found here.
 
 ## Tutorials
-- [[Setting up a Discord application]]
-- [[Installing Discordia]]
-- [[Lua Programming]]
+- Beginner
+  - [[Setting up a Discord application]]
+  - [[Installing Discordia]]
+  - [[Lua Programming]]
+- Experienced
+  - [[Executing Lua with your bot]]
 
 ## Topics
 - [[Introduction]]
