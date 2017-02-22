@@ -360,7 +360,7 @@ local function exec(arg, msg)
 		lines = lines:sub(1, 1990)
 	end
 
-	return msg:reply(code(#lines))
+	return msg:reply(code(lines))
 
 end
 ```
