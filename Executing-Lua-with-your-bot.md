@@ -114,7 +114,7 @@ local function exec(arg, msg)
 	local sandbox = table.copy(_G)
 	sandbox.os = nil -- remove features if necessary
 
-	local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox)
+	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError))
 
 	local success, runtimeError = pcall(fn)
@@ -134,7 +134,7 @@ local function exec(arg, msg)
 	local sandbox = table.copy(_G)
 	sandbox.message = msg -- add features if necessary
 
-	local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox)
+	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError))
 
 	local success, runtimeError = pcall(fn)
@@ -162,7 +162,7 @@ local function exec(arg, msg)
 		msg:reply(...)
 	end)
 
-	local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox)
+	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError))
 
 	local success, runtimeError = pcall(fn)
@@ -186,7 +186,7 @@ local function exec(arg, msg)
 	local sandbox = table.copy(_G)
 	sandbox.message = msg
 
-	local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox)
+	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError))
 
 	local success, runtimeError = pcall(fn)
@@ -246,7 +246,7 @@ local function exec(arg, msg)
 		table.insert(lines, prettyLine(...))
 	end
 
-	local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox)
+	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError))
 
 	local success, runtimeError = pcall(fn)
@@ -276,7 +276,7 @@ local function exec(arg, msg)
 		table.insert(lines, prettyLine(...))
 	end
 
-	local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox)
+	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError))
 
 	local success, runtimeError = pcall(fn)
@@ -313,7 +313,7 @@ local function exec(arg, msg)
 		table.insert(lines, prettyLine(...))
 	end
 
-	local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox)
+	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError))
 
 	local success, runtimeError = pcall(fn)
@@ -348,7 +348,7 @@ local function exec(arg, msg)
 		table.insert(lines, prettyLine(...))
 	end
 
-	local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox)
+	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError))
 
 	local success, runtimeError = pcall(fn)
