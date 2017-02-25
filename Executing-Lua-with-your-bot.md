@@ -55,7 +55,7 @@ local function exec(arg, msg)
 	if msg.author ~= msg.client.owner then return end
 
 	local fn, syntaxError = load(arg) -- load the code
-	if not fn then return msg:reply(code(syntaxError)) -- handle syntax errors
+	if not fn then return msg:reply(code(syntaxError)) -- handle syntax errors end
 
 end
 ```
@@ -68,7 +68,7 @@ local function exec(arg, msg)
 	if msg.author ~= msg.client.owner then return end
 
 	local fn, syntaxError = load(arg)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn) -- run the code
 	if not success then return msg:reply(code(runtimeError)) end -- handle runtime errors
@@ -93,7 +93,7 @@ local function exec(arg, msg)
 	local sandbox = table.copy(_G) -- create a sandbox environment
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
@@ -115,7 +115,7 @@ local function exec(arg, msg)
 	sandbox.os = nil -- remove features if necessary
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
@@ -135,7 +135,7 @@ local function exec(arg, msg)
 	sandbox.message = msg -- add features if necessary
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
@@ -163,7 +163,7 @@ local function exec(arg, msg)
 	end)
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
@@ -187,7 +187,7 @@ local function exec(arg, msg)
 	sandbox.message = msg
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
@@ -247,7 +247,7 @@ local function exec(arg, msg)
 	end
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
@@ -277,7 +277,7 @@ local function exec(arg, msg)
 	end
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
@@ -314,7 +314,7 @@ local function exec(arg, msg)
 	end
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
@@ -349,7 +349,7 @@ local function exec(arg, msg)
 	end
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError))
+	if not fn then return msg:reply(code(syntaxError)) end
 
 	local success, runtimeError = pcall(fn)
 	if not success then return msg:reply(code(runtimeError)) end
