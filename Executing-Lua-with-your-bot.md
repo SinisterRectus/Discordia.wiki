@@ -23,7 +23,7 @@ becomes
 To help out later, we will define a helper function that will wrap text in a markdown code block:
 ```lua
 local function code(str)
-	return string.format('```%s```', str)
+	return string.format('```\n%s```', str)
 end
 ```
 
