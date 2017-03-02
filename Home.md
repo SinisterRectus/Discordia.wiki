@@ -12,6 +12,7 @@ Discord has its own official API [documentation](https://discordapp.com/develope
   - [[Installing Discordia]]
   - [[Lua Programming]]
 - Experienced
+  - [[Asynchronous programming]]
   - [[Executing Lua with your bot]]
 
 ## Topics
@@ -19,8 +20,8 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 - [[Events]]
 - [[Object caching]]
 - [[Client options]]
-- [[Permissions Management]] (unfinished)
-- [[Asynchronous programming]]
+- [[Permissions management]]
+- [[Message management]]
 - [[Extensions]]
 - [[Voice]]
 
