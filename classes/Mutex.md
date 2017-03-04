@@ -11,20 +11,20 @@
 | active | boolean |         | Indicates whether the mutex is in use. |
 
 ### Methods Inherited From [[Deque]]
-| Prototype      | Description                                                             |
-| -------------- | ----------------------------------------------------------------------- |
-| iter()         | Returns an iterator for the objects in the deque, from left to right.   |
-| peekLeft()     | Returns the object at the left side of the deque, but does not pop it.  |
-| peekRight()    | Returns the object at the right side of the deque, but does not pop it. |
-| popLeft()      | Pop an object from the left side of the deque and return it.            |
-| popRight()     | Pop and object from the right side of the deque and return it.          |
-| pushLeft(obj)  | Push an object to the left side of the deque.                           |
-| pushRight(obj) | Push an object to the right side of the deque.                          |
+| Prototype      | Interface | Description                                                             |
+| -------------- | ----- | ----------------------------------------------------------------------- |
+| iter()         | Local | Returns an iterator for the objects in the deque, from left to right.   |
+| peekLeft()     | Local | Returns the object at the left side of the deque, but does not pop it.  |
+| peekRight()    | Local | Returns the object at the right side of the deque, but does not pop it. |
+| popLeft()      | Local | Pop an object from the left side of the deque and return it.            |
+| popRight()     | Local | Pop and object from the right side of the deque and return it.          |
+| pushLeft(obj)  | Local | Push an object to the left side of the deque.                           |
+| pushRight(obj) | Local | Push an object to the right side of the deque.                          |
 
 ### Class Methods
-| Prototype          | Description                                                                               |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| lock([isRetry])    | Activates the mutex if not already active, or, enqueues and yields the current coroutine. |
-| unlock()           | Dequeues and resumes a coroutine if one exists, or, deactives the mutex.                  |
-| unlockAfter(delay) | Unlocks the mutex after x miliseconds.                                                    |
+| Prototype          | Interface | Description                                                                               |
+| ------------------ | ----- | ----------------------------------------------------------------------------------------- |
+| lock([isRetry])    | Local | Activates the mutex if not already active, or, enqueues and yields the current coroutine. |
+| unlock()           | Local | Dequeues and resumes a coroutine if one exists, or, deactives the mutex.                  |
+| unlockAfter(delay) | Local | Unlocks the mutex after x miliseconds.                                                    |
 

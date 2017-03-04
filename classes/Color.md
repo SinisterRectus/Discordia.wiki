@@ -9,8 +9,8 @@
 | value | number |         | Decimal value representing the total color |
 
 ### Class Methods
-| Prototype | Description                                                  |
-| ------- | ------------------------------------------------------------ |
-| copy()  | Returns a new Color instance that is a copy of the original. |
-| toHex() | Returns a hex string for the color's value.                  |
+| Prototype | Interface | Description                                                  |
+| ------- | ----- | ------------------------------------------------------------ |
+| copy()  | Local | Returns a new Color instance that is a copy of the original. |
+| toHex() | Local | Returns a hex string for the color's value.                  |
 

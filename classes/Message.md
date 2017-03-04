@@ -37,15 +37,15 @@
 | tts               | boolean     |         | Whether the message is a TTS one                                             |
 
 ### Class Methods
-| Prototype                         | Description                                                                            |
-| --------------------------------- | -------------------------------------------------------------------------------------- |
-| addReaction(emoji)                | Adds an emoji (object or string) reaction to the message.                              |
-| clearReactions()                  | Removes all emoji reactions from the message.                                          |
-| delete()                          | Permanently deletes the message from the channel.                                      |
-| getReactionUsers(Emoji or string) | Returns an iterator for the Users that have reacted with a specific emoji.             |
-| mentionsObject(obj)               | Returns a boolean indicating whether the provided object was mentioned in the message. |
-| pin()                             | Adds the message to the channel's pinned messages.                                     |
-| removeReaction(emoji[, member])   | Removes an emoji (object or string) reaction from the message.                         |
-| reply(content)                    | Shortcut for `message.channel:sendMessage`.                                            |
-| unpin()                           | Removes the message from the channel's pinned messages.                                |
+| Prototype                         | Interface | Description                                                                            |
+| --------------------------------- | ----- | -------------------------------------------------------------------------------------- |
+| addReaction(emoji)                | HTTP  | Adds an emoji (object or string) reaction to the message.                              |
+| clearReactions()                  | HTTP  | Removes all emoji reactions from the message.                                          |
+| delete()                          | HTTP  | Permanently deletes the message from the channel.                                      |
+| getReactionUsers(Emoji or string) | HTTP  | Returns an iterator for the Users that have reacted with a specific emoji.             |
+| mentionsObject(obj)               | Local | Returns a boolean indicating whether the provided object was mentioned in the message. |
+| pin()                             | HTTP  | Adds the message to the channel's pinned messages.                                     |
+| removeReaction(emoji[, member])   | HTTP  | Removes an emoji (object or string) reaction from the message.                         |
+| reply(content)                    | HTTP  | Shortcut for `message.channel:sendMessage`.                                            |
+| unpin()                           | HTTP  | Removes the message from the channel's pinned messages.                                |
 

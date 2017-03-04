@@ -20,7 +20,7 @@
 | type      | string  |         | The channel type (text or voice) |
 
 ### Class Methods
-| Prototype | Description                                                    |
-| -------- | -------------------------------------------------------------- |
-| delete() | Deletes the channel. This cannot be undone for guild channels! |
+| Prototype | Interface | Description                                                    |
+| -------- | ---- | -------------------------------------------------------------- |
+| delete() | HTTP | Deletes the channel. This cannot be undone for guild channels! |
 

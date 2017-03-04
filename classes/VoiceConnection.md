@@ -9,15 +9,15 @@
 | playTime  | number            |         | The elapsed play time of the audio stream in milliseconds |
 
 ### Class Methods
-| Prototype                           | Description                                                             |
-| ----------------------------------- | ----------------------------------------------------------------------- |
-| getBitrate()                        | Returns the current bitrate for the connection in bits per second.      |
-| pauseStream()                       | Pauses the current audio stream, if one exists and is playing.          |
-| playBytes(string[, duration])       | Interprets a Lua string as a byte array and streams it.                 |
-| playFile(filename[, duration])      | Streams an audio file via FFmpeg.                                       |
-| playPCM(table[, duration])          | Interprets a Lua table as a PCM array and streams it.                   |
-| playWaveform(generator[, duration]) | Streams PCM data returned from a generator function.                    |
-| resumeStream()                      | Resumes the current audio stream, if one exists and is paused.          |
-| setBitrate()                        | Sets the current bitrate for the connection (8000 to 128000 bps range). |
-| stopStream()                        | Stops the current audio stream, if one exists.                          |
+| Prototype                           | Interface | Description                                                             |
+| ----------------------------------- | ----- | ----------------------------------------------------------------------- |
+| getBitrate()                        | Local | Returns the current bitrate for the connection in bits per second.      |
+| pauseStream()                       | WS    | Pauses the current audio stream, if one exists and is playing.          |
+| playBytes(string[, duration])       | WS    | Interprets a Lua string as a byte array and streams it.                 |
+| playFile(filename[, duration])      | WS    | Streams an audio file via FFmpeg.                                       |
+| playPCM(table[, duration])          | WS    | Interprets a Lua table as a PCM array and streams it.                   |
+| playWaveform(generator[, duration]) | WS    | Streams PCM data returned from a generator function.                    |
+| resumeStream()                      | WS    | Resumes the current audio stream, if one exists and is paused.          |
+| setBitrate()                        | Local | Sets the current bitrate for the connection (8000 to 128000 bps range). |
+| stopStream()                        | WS    | Stops the current audio stream, if one exists.                          |
 

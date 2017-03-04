@@ -24,8 +24,8 @@
 | uses        | number  |         | How many times this invite has been used                |
 
 ### Class Methods
-| Prototype | Description                                              |
-| -------- | -------------------------------------------------------- |
-| accept() | Joins the guild and channel for which the invite exists. |
-| delete() | Revokes and deletes the invite.                          |
+| Prototype | Interface | Description                                              |
+| -------- | ---- | -------------------------------------------------------- |
+| accept() | HTTP | Joins the guild and channel for which the invite exists. |
+| delete() | HTTP | Revokes and deletes the invite.                          |
 

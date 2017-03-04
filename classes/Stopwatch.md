@@ -11,9 +11,9 @@
 | seconds      | number |         | Elapsed time in seconds      |
 
 ### Class Methods
-| Prototype | Description                                           |
-| --------- | ----------------------------------------------------- |
-| pause()   | Effectively pauses the stopwatch until it is resumed. |
-| restart() | Sets the stopwatch's time to zero.                    |
-| resume()  | Effectively resumes the stopwatch if it is paused.    |
+| Prototype | Interface | Description                                           |
+| --------- | ----- | ----------------------------------------------------- |
+| pause()   | Local | Effectively pauses the stopwatch until it is resumed. |
+| restart() | Local | Sets the stopwatch's time to zero.                    |
+| resume()  | Local | Effectively resumes the stopwatch if it is paused.    |
 

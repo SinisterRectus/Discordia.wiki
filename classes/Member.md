@@ -40,19 +40,19 @@
 | voiceChannel     | GuildVoiceChannel? |    X    | If connected, this is the member's voice channel.             |
 
 ### Class Methods
-| Prototype                 | Description                                                                       |
-| ------------------------- | --------------------------------------------------------------------------------- |
-| addRole(role)             | Adds a role to the member.                                                        |
-| addRoles(roles[, ...])    | Adds a role or roles to the member.                                               |
-| ban([guild][, days])      | Shortcut for `member.user:ban`. The member's guild is used if none is provided.   |
-| getMembership([guild])    | Shortcut for `member.user:getMembership`                                          |
-| hasRole(role)             | Returns whether the member has a role.                                            |
-| hasRoles(roles[, ...])    | Returns whether the member has a role or roles.                                   |
-| kick([guild])             | Shortcut for `member.user:kick`. The member's guild is used if none is provided.  |
-| removeRole(role)          | Removes a role from the member.                                                   |
-| removeRoles(roles[, ...]) | Removes a role or roles from the member.                                          |
-| sendMessage(content)      | Shortcut for `member.user:sendMessage`                                            |
-| setDeaf([boolean])        | Deafens or undeafens the member guild-wide (default: false).                      |
-| setMute([boolean])        | Mutes or unmutes the member guild-wide (default: false).                          |
-| unban([guild])            | Shortcut for `member.user:unban`. The member's guild is used if none is provided. |
+| Prototype                 | Interface     | Description                                                                       |
+| ------------------------- | ------------- | --------------------------------------------------------------------------------- |
+| addRole(role)             | HTTP          | Adds a role to the member.                                                        |
+| addRoles(roles[, ...])    | HTTP          | Adds a role or roles to the member.                                               |
+| ban([guild][, days])      | HTTP          | Shortcut for `member.user:ban`. The member's guild is used if none is provided.   |
+| getMembership([guild])    | Local or HTTP | Shortcut for `member.user:getMembership`                                          |
+| hasRole(role)             | Local         | Returns whether the member has a role.                                            |
+| hasRoles(roles[, ...])    | Local         | Returns whether the member has a role or roles.                                   |
+| kick([guild])             | HTTP          | Shortcut for `member.user:kick`. The member's guild is used if none is provided.  |
+| removeRole(role)          | HTTP          | Removes a role from the member.                                                   |
+| removeRoles(roles[, ...]) | HTTP          | Removes a role or roles from the member.                                          |
+| sendMessage(content)      | HTTP          | Shortcut for `member.user:sendMessage`                                            |
+| setDeaf([boolean])        | HTTP          | Deafens or undeafens the member guild-wide (default: false).                      |
+| setMute([boolean])        | HTTP          | Mutes or unmutes the member guild-wide (default: false).                          |
+| unban([guild])            | HTTP          | Shortcut for `member.user:unban`. The member's guild is used if none is provided. |
 

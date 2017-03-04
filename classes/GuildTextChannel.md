@@ -47,32 +47,32 @@
 | topic         | string |    X    | The channel topic (at the top of the channel in the Discord client) |
 
 ### Methods Inherited From [[Channel]]
-| Prototype | Description                                                    |
-| -------- | -------------------------------------------------------------- |
-| delete() | Deletes the channel. This cannot be undone for guild channels! |
+| Prototype | Interface | Description                                                    |
+| -------- | ---- | -------------------------------------------------------------- |
+| delete() | HTTP | Deletes the channel. This cannot be undone for guild channels! |
 
 ### Methods Inherited From [[GuildChannel]]
-| Prototype                                        | Description                                                     |
-| ------------------------------------------------ | --------------------------------------------------------------- |
-| createInvite(maxAge, maxUses, temporary, unique) | Creates and returns an invite to the channel for users to join. |
-| getPermissionOverwriteFor(object)                | Returns an overwrite for the provided Role or Member            |
+| Prototype                                        | Interface | Description                                                     |
+| ------------------------------------------------ | ----- | --------------------------------------------------------------- |
+| createInvite(maxAge, maxUses, temporary, unique) | HTTP  | Creates and returns an invite to the channel for users to join. |
+| getPermissionOverwriteFor(object)                | Local | Returns an overwrite for the provided Role or Member            |
 
 ### Methods Inherited From [[TextChannel]]
-| Prototype                                 | Description                                                                                    |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| broadcastTyping()                         | Causes the 'User is typing...' indicator to show in the channel.                               |
-| getMessageHistory([limit])                | Returns an iterator for 1 to 100 (default: 50) of the most recent messages in the channel.     |
-| getMessageHistoryAfter(message[, limit])  | Get message history after a specific message.                                                  |
-| getMessageHistoryAround(message[, limit]) | Get message history around a specific message.                                                 |
-| getMessageHistoryBefore(message[, limit]) | Get message history before a specific message.                                                 |
-| loadMessages([limit])                     | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
-| sendMessage(content)                      | Sends a message to the channel. Content is a string or table.                                  |
+| Prototype                                 | Interface | Description                                                                                    |
+| ----------------------------------------- | ---- | ---------------------------------------------------------------------------------------------- |
+| broadcastTyping()                         | HTTP | Causes the 'User is typing...' indicator to show in the channel.                               |
+| getMessageHistory([limit])                | HTTP | Returns an iterator for 1 to 100 (default: 50) of the most recent messages in the channel.     |
+| getMessageHistoryAfter(message[, limit])  | HTTP | Get message history after a specific message.                                                  |
+| getMessageHistoryAround(message[, limit]) | HTTP | Get message history around a specific message.                                                 |
+| getMessageHistoryBefore(message[, limit]) | HTTP | Get message history before a specific message.                                                 |
+| loadMessages([limit])                     | HTTP | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
+| sendMessage(content)                      | HTTP | Sends a message to the channel. Content is a string or table.                                  |
 
 ### Class Methods
-| Prototype                          | Description                                                                                                   |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| bulkDelete([limit])                | Deletes 1 to 100 (default: 50) of the most recent messages from the channel and returns an iterator for them. |
-| bulkDeleteAfter(message[, limit])  | Bulk delete after a specific message.                                                                         |
-| bulkDeleteAround(message[, limit]) | Bulk delete around a specific message.                                                                        |
-| bulkDeleteBefore(message[, limit]) | Bulk delete before a specific message.                                                                        |
+| Prototype                          | Interface | Description                                                                                                   |
+| ---------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------- |
+| bulkDelete([limit])                | HTTP | Deletes 1 to 100 (default: 50) of the most recent messages from the channel and returns an iterator for them. |
+| bulkDeleteAfter(message[, limit])  | HTTP | Bulk delete after a specific message.                                                                         |
+| bulkDeleteAround(message[, limit]) | HTTP | Bulk delete around a specific message.                                                                        |
+| bulkDeleteBefore(message[, limit]) | HTTP | Bulk delete before a specific message.                                                                        |
 

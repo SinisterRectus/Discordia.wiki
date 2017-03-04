@@ -33,13 +33,13 @@
 | position                 | number   |    X    | The position of the channel in the guild's list of channels |
 
 ### Methods Inherited From [[Channel]]
-| Prototype | Description                                                    |
-| -------- | -------------------------------------------------------------- |
-| delete() | Deletes the channel. This cannot be undone for guild channels! |
+| Prototype | Interface | Description                                                    |
+| -------- | ---- | -------------------------------------------------------------- |
+| delete() | HTTP | Deletes the channel. This cannot be undone for guild channels! |
 
 ### Class Methods
-| Prototype                                        | Description                                                     |
-| ------------------------------------------------ | --------------------------------------------------------------- |
-| createInvite(maxAge, maxUses, temporary, unique) | Creates and returns an invite to the channel for users to join. |
-| getPermissionOverwriteFor(object)                | Returns an overwrite for the provided Role or Member            |
+| Prototype                                        | Interface | Description                                                     |
+| ------------------------------------------------ | ----- | --------------------------------------------------------------- |
+| createInvite(maxAge, maxUses, temporary, unique) | HTTP  | Creates and returns an invite to the channel for users to join. |
+| getPermissionOverwriteFor(object)                | Local | Returns an overwrite for the provided Role or Member            |
 

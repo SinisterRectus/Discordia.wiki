@@ -43,19 +43,19 @@
 | userLimit   | [number]         |    X    | Limit to the number of users allowed in the channel (use 0 for infinite, default: 0)         |
 
 ### Methods Inherited From [[Channel]]
-| Prototype | Description                                                    |
-| -------- | -------------------------------------------------------------- |
-| delete() | Deletes the channel. This cannot be undone for guild channels! |
+| Prototype | Interface | Description                                                    |
+| -------- | ---- | -------------------------------------------------------------- |
+| delete() | HTTP | Deletes the channel. This cannot be undone for guild channels! |
 
 ### Methods Inherited From [[GuildChannel]]
-| Prototype                                        | Description                                                     |
-| ------------------------------------------------ | --------------------------------------------------------------- |
-| createInvite(maxAge, maxUses, temporary, unique) | Creates and returns an invite to the channel for users to join. |
-| getPermissionOverwriteFor(object)                | Returns an overwrite for the provided Role or Member            |
+| Prototype                                        | Interface | Description                                                     |
+| ------------------------------------------------ | ----- | --------------------------------------------------------------- |
+| createInvite(maxAge, maxUses, temporary, unique) | HTTP  | Creates and returns an invite to the channel for users to join. |
+| getPermissionOverwriteFor(object)                | Local | Returns an overwrite for the provided Role or Member            |
 
 ### Class Methods
-| Prototype | Description                                                                                |
-| ------- | ------------------------------------------------------------------------------------------ |
-| join()  | Joins the voice channel. A connection, either a new or old one, is returned if successful. |
-| leave() | Leaves the voice channel. A boolean is returned to indicate success.                       |
+| Prototype | Interface | Description                                                                                |
+| ------- | -- | ------------------------------------------------------------------------------------------ |
+| join()  | WS | Joins the voice channel. A connection, either a new or old one, is returned if successful. |
+| leave() | WS | Leaves the voice channel. A boolean is returned to indicate success.                       |
 

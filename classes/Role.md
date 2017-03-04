@@ -27,11 +27,11 @@
 | position      | number      |    X    | The position setting of the guild's list of roles                  |
 
 ### Class Methods
-| Prototype                       | Description                                |
-| ------------------------------- | ------------------------------------------ |
-| delete()                        | Permanently deletes the role.              |
-| disableAllPermissions()         | Disables all permissions for the role.     |
-| disablePermissions(flag[, ...]) | Disables permissions for the role by flag. |
-| enableAllPermissions()          | Enables all permissions for the role.      |
-| enablePermissions(flag[, ...])  | Enables permissions for the role by flag.  |
+| Prototype                       | Interface | Description                                |
+| ------------------------------- | ---- | ------------------------------------------ |
+| delete()                        | HTTP | Permanently deletes the role.              |
+| disableAllPermissions()         | HTTP | Disables all permissions for the role.     |
+| disablePermissions(flag[, ...]) | HTTP | Disables permissions for the role by flag. |
+| enableAllPermissions()          | HTTP | Enables all permissions for the role.      |
+| enablePermissions(flag[, ...])  | HTTP | Enables permissions for the role by flag.  |
 

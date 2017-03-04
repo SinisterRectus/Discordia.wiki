@@ -18,7 +18,7 @@
 | ---------------- | -------- |:-------:| --------------------------------------------------------------------------- |
 | avatar           | string?  |         | Hash representing the user's avatar                                         |
 | avatarUrl        | string   |         | URL that points to the user's avatar                                        |
-| bot              | boolean  |    X    | Whether the user is a bot account                                           |
+| bot              | boolean  |         | Whether the user is a bot account                                           |
 | defaultAvatar    | string   |         | Hash representing the user's default avatar                                 |
 | defaultAvatarUrl | string   |         | URL that points to the user's default avatar                                |
 | discriminator    | string   |         | The user's 4-digit discriminator                                            |
@@ -28,11 +28,11 @@
 | username         | string   |         | The user's name (alias of name)                                             |
 
 ### Class Methods
-| Prototype            | Description                                                                     |
-| -------------------- | ------------------------------------------------------------------------------- |
-| ban(guild[, days])   | Bans the user from a guild and optionally deletes their messages from 1-7 days. |
-| getMembership(guild) | Returns the user's Member object for the provided guild.                        |
-| kick(guild)          | Kicks the user from the provided guild.                                         |
-| sendMessage(content) | Sends a private message to the user.                                            |
-| unban(guild)         | Unbans the user from the provided guild.                                        |
+| Prototype            | Interface     | Description                                                                     |
+| -------------------- | ------------- | ------------------------------------------------------------------------------- |
+| ban(guild[, days])   | HTTP          | Bans the user from a guild and optionally deletes their messages from 1-7 days. |
+| getMembership(guild) | Local or HTTP | Returns the user's Member object for the provided guild.                        |
+| kick(guild)          | HTTP          | Kicks the user from the provided guild.                                         |
+| sendMessage(content) | HTTP          | Sends a private message to the user.                                            |
+| unban(guild)         | HTTP          | Unbans the user from the provided guild.                                        |
 

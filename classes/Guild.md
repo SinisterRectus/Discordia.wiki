@@ -64,17 +64,17 @@
 | voiceChannels        | function          |         | Iterator for the guild's cached VoiceChannels.                                 |
 
 ### Class Methods
-| Prototype                | Description                                                                                                 |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| banUser(user[, days])    | Bans a user from the guild and optionally deletes their messages from 1-7 days.                             |
-| createRole()             | Creates a new role in the guild.                                                                            |
-| createTextChannel(name)  | Creates a new text channel in the guild.                                                                    |
-| createVoiceChannel(name) | Creates a new voice channel in the guild.                                                                   |
-| delete()                 | Deletes the guild.                                                                                          |
-| getPruneCount([days])    | Returns how many members would be removed if 1-30 day prune were performed (default: 1 day).                |
-| kickUser(user)           | Kicks a user from the guild                                                                                 |
-| leave()                  | Leaves the guild.                                                                                           |
-| listVoiceRegions()       | Returns a table of guild voice regions.                                                                     |
-| pruneMembers([days])     | Removes members who have not been seen in 1-30 days (default: 1 day). Returns the number of pruned members. |
-| unbanUser(user)          | Unbans a user from the guild.                                                                               |
+| Prototype                | Interface | Description                                                                                                 |
+| ------------------------ | ---- | ----------------------------------------------------------------------------------------------------------- |
+| banUser(user[, days])    | HTTP | Bans a user from the guild and optionally deletes their messages from 1-7 days.                             |
+| createRole()             | HTTP | Creates a new role in the guild.                                                                            |
+| createTextChannel(name)  | HTTP | Creates a new text channel in the guild.                                                                    |
+| createVoiceChannel(name) | HTTP | Creates a new voice channel in the guild.                                                                   |
+| delete()                 | HTTP | Deletes the guild.                                                                                          |
+| getPruneCount([days])    | HTTP | Returns how many members would be removed if 1-30 day prune were performed (default: 1 day).                |
+| kickUser(user)           | HTTP | Kicks a user from the guild                                                                                 |
+| leave()                  | HTTP | Leaves the guild.                                                                                           |
+| listVoiceRegions()       | HTTP | Returns a table of guild voice regions.                                                                     |
+| pruneMembers([days])     | HTTP | Removes members who have not been seen in 1-30 days (default: 1 day). Returns the number of pruned members. |
+| unbanUser(user)          | HTTP | Unbans a user from the guild.                                                                               |
 

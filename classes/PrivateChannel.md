@@ -36,18 +36,18 @@
 | recipient | User   |         | The recipient of the private channel (the other half of your conversation) |
 
 ### Methods Inherited From [[Channel]]
-| Prototype | Description                                                    |
-| -------- | -------------------------------------------------------------- |
-| delete() | Deletes the channel. This cannot be undone for guild channels! |
+| Prototype | Interface | Description                                                    |
+| -------- | ---- | -------------------------------------------------------------- |
+| delete() | HTTP | Deletes the channel. This cannot be undone for guild channels! |
 
 ### Methods Inherited From [[TextChannel]]
-| Prototype                                 | Description                                                                                    |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| broadcastTyping()                         | Causes the 'User is typing...' indicator to show in the channel.                               |
-| getMessageHistory([limit])                | Returns an iterator for 1 to 100 (default: 50) of the most recent messages in the channel.     |
-| getMessageHistoryAfter(message[, limit])  | Get message history after a specific message.                                                  |
-| getMessageHistoryAround(message[, limit]) | Get message history around a specific message.                                                 |
-| getMessageHistoryBefore(message[, limit]) | Get message history before a specific message.                                                 |
-| loadMessages([limit])                     | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
-| sendMessage(content)                      | Sends a message to the channel. Content is a string or table.                                  |
+| Prototype                                 | Interface | Description                                                                                    |
+| ----------------------------------------- | ---- | ---------------------------------------------------------------------------------------------- |
+| broadcastTyping()                         | HTTP | Causes the 'User is typing...' indicator to show in the channel.                               |
+| getMessageHistory([limit])                | HTTP | Returns an iterator for 1 to 100 (default: 50) of the most recent messages in the channel.     |
+| getMessageHistoryAfter(message[, limit])  | HTTP | Get message history after a specific message.                                                  |
+| getMessageHistoryAround(message[, limit]) | HTTP | Get message history around a specific message.                                                 |
+| getMessageHistoryBefore(message[, limit]) | HTTP | Get message history before a specific message.                                                 |
+| loadMessages([limit])                     | HTTP | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache. |
+| sendMessage(content)                      | HTTP | Sends a message to the channel. Content is a string or table.                                  |
 

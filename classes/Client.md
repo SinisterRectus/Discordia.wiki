@@ -51,30 +51,30 @@
 | voiceChannels          | function     |         | Iterator for the client's cached VoiceChannels.                 |
 
 ### Methods Inherited From [[Emitter]]
-| Prototype                      | Description                                                                                       |
-| ------------------------------ | ------------------------------------------------------------------------------------------------- |
-| emit(name[, ...])              | Emits a named event with an optional variable amount of arguments.                                |
-| getListenerCount(name)         | Returns the number of listeners that are registered to a named event.                             |
-| getListeners(name)             | Returns a iterator for the listeners registered to a named event.                                 |
-| on(name, listener)             | Registers a listener function that is called every time a named event is emitted.                 |
-| once(name, listener)           | Registers a listener function that is called once and unregistered when a named event is emitted. |
-| propagate(name, target)        | Causes all named event emissions to propagates to another target emitter.                         |
-| removeAllListeners(name)       | Unregisters all listeners from a named event.                                                     |
-| removeListener(name, listener) | Unregisters a listener from a named event.                                                        |
+| Prototype                      | Interface | Description                                                                                       |
+| ------------------------------ | ----- | ------------------------------------------------------------------------------------------------- |
+| emit(name[, ...])              | Local | Emits a named event with an optional variable amount of arguments.                                |
+| getListenerCount(name)         | Local | Returns the number of listeners that are registered to a named event.                             |
+| getListeners(name)             | Local | Returns a iterator for the listeners registered to a named event.                                 |
+| on(name, listener)             | Local | Registers a listener function that is called every time a named event is emitted.                 |
+| once(name, listener)           | Local | Registers a listener function that is called once and unregistered when a named event is emitted. |
+| propagate(name, target)        | Local | Causes all named event emissions to propagates to another target emitter.                         |
+| removeAllListeners(name)       | Local | Unregisters all listeners from a named event.                                                     |
+| removeListener(name, listener) | Local | Unregisters a listener from a named event.                                                        |
 
 ### Class Methods
-| Prototype                    | Description                                                                                    |
-| ---------------------------- | ---------------------------------------------------------------------------------------------- |
-| acceptInvite(code)           | Accepts a guild invitation with the raw invite code.                                           |
-| createGuild(name, region)    | Creates a guild with the provided name and voice region.                                       |
-| getInvite(code)              | Returns an Invite object corresponding to a raw invite code, if it exists.                     |
-| listVoiceRegions()           | Returns a table of voice regions.                                                              |
-| run(token)                   | Connects to a Discord gateway using a valid Discord token and starts the main program loop(s). |
-| setAvatar(avatar)            | Sets the user's avatar. Must be a base64-encoded JPEG.                                         |
-| setGameName(gameName)        | Sets the user's 'now playing' game title. Warning: This can silently fail!                     |
-| setNickname(guild, nickname) | Sets the user's nickname for the indicated guild.                                              |
-| setStatusIdle()              | Sets the user status to idle. Warning: This can silently fail!                                 |
-| setStatusOnline()            | Sets the user status to idle. Warning: This can silently fail!                                 |
-| setUsername(username)        | Sets the user's username.                                                                      |
-| stop(shouldExit)             | Disconnects from the Discord gateway and optionally exits the process.                         |
+| Prototype                    | Interface   | Description                                                                                    |
+| ---------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| acceptInvite(code)           | HTTP        | Accepts a guild invitation with the raw invite code.                                           |
+| createGuild(name, region)    | HTTP        | Creates a guild with the provided name and voice region.                                       |
+| getInvite(code)              | HTTP        | Returns an Invite object corresponding to a raw invite code, if it exists.                     |
+| listVoiceRegions()           | HTTP        | Returns a table of voice regions.                                                              |
+| run(token)                   | HTTP and WS | Connects to a Discord gateway using a valid Discord token and starts the main program loop(s). |
+| setAvatar(avatar)            | HTTP        | Sets the user's avatar. Must be a base64-encoded JPEG.                                         |
+| setGameName(gameName)        | WS          | Sets the user's 'now playing' game title. Warning: This can silently fail!                     |
+| setNickname(guild, nickname) | HTTP        | Sets the user's nickname for the indicated guild.                                              |
+| setStatusIdle()              | WS          | Sets the user status to idle. Warning: This can silently fail!                                 |
+| setStatusOnline()            | WS          | Sets the user status to idle. Warning: This can silently fail!                                 |
+| setUsername(username)        | HTTP        | Sets the user's username.                                                                      |
+| stop(shouldExit)             | WS          | Disconnects from the Discord gateway and optionally exits the process.                         |
 

@@ -24,13 +24,13 @@
 | object             | Role or Member |         | The guild role or member object to which the overwrite applies     |
 
 ### Class Methods
-| Prototype                     | Description                                            |
-| ----------------------------- | ------------------------------------------------------ |
-| allowAllPermissions()         | Sets all permissions to allowed.                       |
-| allowPermissions(flag[, ...]) | Sets permissions for the overwrite by flag to allowed. |
-| clearAllPermissions()         | Clears the setting of all permissions.                 |
-| clearPermissions(flag[, ...]) | Clears permissions settings for the overwrite by flag. |
-| delete()                      | Deletes the permission overwrite.                      |
-| denyAllPermissions()          | Sets all permissions to denied.                        |
-| denyPermissions(flag[, ...])  | Sets permissions for the overwrite by flag to denied.  |
+| Prototype                     | Interface | Description                                            |
+| ----------------------------- | ---- | ------------------------------------------------------ |
+| allowAllPermissions()         | HTTP | Sets all permissions to allowed.                       |
+| allowPermissions(flag[, ...]) | HTTP | Sets permissions for the overwrite by flag to allowed. |
+| clearAllPermissions()         | HTTP | Clears the setting of all permissions.                 |
+| clearPermissions(flag[, ...]) | HTTP | Clears permissions settings for the overwrite by flag. |
+| delete()                      | HTTP | Deletes the permission overwrite.                      |
+| denyAllPermissions()          | HTTP | Sets all permissions to denied.                        |
+| denyPermissions(flag[, ...])  | HTTP | Sets permissions for the overwrite by flag to denied.  |
 
