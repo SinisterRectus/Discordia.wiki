@@ -57,6 +57,9 @@ Returns a new table that is a slice of the original, defined by the start and st
 ### string.split(str[, delim])
 Splits a string into sub-strings delimited by the specified delim. If the delimiter is omitted or empty, each character of the string will be split. The sub-strings are returned in a sequentially-indexed table.
 
+### string.split2(str[, delim])
+Splits a string similarly to `string.split`, though this version supports delimiting by patterns and does not return individual characters if the delimiter is omitted.
+
 ### string.trim(str)
 Returns a string where the whitespace is removed from the far left and far right side of the original string.
 
