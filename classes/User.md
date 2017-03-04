@@ -16,7 +16,7 @@
 ### Class Properties
 | Name             | Type     | Mutable | Description                                                                 |
 | ---------------- | -------- |:-------:| --------------------------------------------------------------------------- |
-| avatar           | string   |         | Hash representing the user's avatar                                         |
+| avatar           | string?  |         | Hash representing the user's avatar                                         |
 | avatarUrl        | string   |         | URL that points to the user's avatar                                        |
 | bot              | boolean  |    X    | Whether the user is a bot account                                           |
 | defaultAvatar    | string   |         | Hash representing the user's default avatar                                 |

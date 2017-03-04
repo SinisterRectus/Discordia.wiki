@@ -19,7 +19,7 @@
 | ---------------------- | ------------ |:-------:| --------------------------------------------------------------- |
 | channelCount           | number       |         | How many Channels are cached for the client.                    |
 | channels               | function     |         | Iterator for the client's cached Channels.                      |
-| email                  | string       |         | The client's email address (non-bot only)                       |
+| email                  | string?      |         | The client's email address (non-bot only)                       |
 | guildChannelCount      | number       |         | How many GuildChannels are cached for the client.               |
 | guildChannels          | function     |         | Iterator for the client's cached GuildChannels.                 |
 | guildCount             | number       |         | How many Guilds are cached for the client.                      |
@@ -33,7 +33,7 @@
 | messageCount           | number       |         | How many Messages are cached for the client.                    |
 | messages               | function     |         | Iterator for the client's cached Messages.                      |
 | mfaEnabled             | boolean      |         | Whether the client has MFA enabled                              |
-| mobile                 | boolean      |         | Whether the client has used a Discord mobile app (non-bot only) |
+| mobile                 | boolean?     |         | Whether the client has used a Discord mobile app (non-bot only) |
 | owner                  | User         |         | The User object for the account's owner                         |
 | privateChannelCount    | number       |         | How many PrivateChannels are cached for the client.             |
 | privateChannels        | function     |         | Iterator for the client's cached PrivateChannels.               |

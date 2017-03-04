@@ -34,13 +34,13 @@
 | timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
 
 ### Class Properties
-| Name        | Type            | Mutable | Description                                                                                  |
-| ----------- | --------------- |:-------:| -------------------------------------------------------------------------------------------- |
-| bitrate     | [number]        |    X    | Channel bitrate in bits per seconds (8000 to 96000 or 128000 for VIP guilds, default: 64000) |
-| connection  | VoiceConnection |         | The handle for this channel's voice connection, if one exists                                |
-| memberCount | number          |         | How many Members are cached for the channel.                                                 |
-| members     | function        |         | Iterator for the channel's cached Members.                                                   |
-| userLimit   | [number]        |    X    | Limit to the number of users allowed in the channel (use 0 for infinite, default: 0)         |
+| Name        | Type             | Mutable | Description                                                                                  |
+| ----------- | ---------------- |:-------:| -------------------------------------------------------------------------------------------- |
+| bitrate     | [number]         |    X    | Channel bitrate in bits per seconds (8000 to 96000 or 128000 for VIP guilds, default: 64000) |
+| connection  | VoiceConnection? |         | The handle for this channel's voice connection, if one exists                                |
+| memberCount | number           |         | How many Members are cached for the channel.                                                 |
+| members     | function         |         | Iterator for the channel's cached Members.                                                   |
+| userLimit   | [number]         |    X    | Limit to the number of users allowed in the channel (use 0 for infinite, default: 0)         |
 
 ### Methods Inherited From [[Channel]]
 | Prototype | Description                                                    |

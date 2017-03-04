@@ -30,13 +30,13 @@
 | bannedUsers          | function          |         | Iterator for the banned users in the guild                                     |
 | channelCount         | number            |         | How many Channels are cached for the guild.                                    |
 | channels             | function          |         | Iterator for the guild's cached Channels.                                      |
-| connection           | VoiceConnection   |         | The handle for this guild's voice connection, if one exists                    |
+| connection           | VoiceConnection?  |         | The handle for this guild's voice connection, if one exists                    |
 | defaultChannel       | GuildTextChannel  |         | The guild's default text channel                                               |
 | defaultRole          | Role              |         | The guild's '@everyone' role                                                   |
 | emojiCount           | number            |         | How many Emojis are cached for the guild.                                      |
 | emojis               | function          |         | Iterator for the guild's cached Emojis.                                        |
-| icon                 | string            |    X    | Hash representing the guild's icon                                             |
-| iconUrl              | string            |         | URL that points to the guild's icon                                            |
+| icon                 | string?           |    X    | Hash representing the guild's icon                                             |
+| iconUrl              | string?           |         | URL that points to the guild's icon                                            |
 | invites              | function          |         | Iterator for the guild's invites (not cached)                                  |
 | joinedAt             | string            |         | Date and time at which the client joined the guild                             |
 | large                | boolean           |         | Whether the guild has a lot of members                                         |
@@ -53,7 +53,7 @@
 | roleCount            | number            |         | How many Roles are cached for the guild.                                       |
 | roles                | function          |         | Iterator for the guild's cached Roles.                                         |
 | shardId              | number            |         | The ID of the shard on which this guild's events will be transmitted           |
-| splash               | string            |         | Hash representing the guild's custom splash                                    |
+| splash               | string?           |         | Hash representing the guild's custom splash                                    |
 | textChannelCount     | number            |         | How many TextChannels are cached for the guild.                                |
 | textChannels         | function          |         | Iterator for the guild's cached TextChannels.                                  |
 | totalMemberCount     | number            |         | How many members exist in the guild (can be different from cached memberCount) |

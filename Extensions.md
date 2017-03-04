@@ -55,7 +55,7 @@ Returns a new table that is a slice of the original, defined by the start and st
 ## String
 
 ### string.split(str[, delim])
-Splits a string into sub-strings delimited by the specified delim. If the delimiter is omitted, each character of the string will be split. The sub-strings are returned in a sequentially-indexed table.
+Splits a string into sub-strings delimited by the specified delim. If the delimiter is omitted or empty, each character of the string will be split. The sub-strings are returned in a sequentially-indexed table.
 
 ### string.trim(str)
 Returns a string where the whitespace is removed from the far left and far right side of the original string.
@@ -77,6 +77,9 @@ Indicates whether a string ends with the provided pattern. The plain parameter i
 
 ### string.levenshtein(str1, str2)
 Returns the Levenshtein distance between two strings. Higher numbers indicate a greater difference.
+
+### string.random(len[, min, max])
+Returns a string of random characters of the specified length. If provided, the min and max bounds cannot be outside 0 to 255. Use 32 to 126 for printable characters.
 
 ## Math
 
