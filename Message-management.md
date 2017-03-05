@@ -14,8 +14,20 @@ Discordia has 9 events that correspond to messages:
 
 Visit the [[events]] page for more information.
 
-## Caching
-By default, only the most recent 100 messages per channel are cached. Messages can be accessed with cache or HTTP properties and methods. Visit the [[object caching]] page for more information.
+## Caching and Querying Messages
+By default, Discordia caches up to 100 messages per channel.
+
+- If you want to access cached messages, use the standard cache properties and methods. Visit the [[object caching]] page for more information.
+
+- Note that bot accounts can access any channel message by ID, as long as it has permissions to do so. `TextChannel:getMessage(id)` will use an HTTP request if the message is not found in cache. `TextChannel:getMessage("id", id)` can be used to prevent the HTTP request attempt.
+
+- If you want to populate a channel's message cache, call `TextChannel:loadMessages(limit)` where `limit` is a number 1 to 100 (default = 50). This will load the most recent messages for the channel, and is useful on startup when the caches are empty.
+
+- If you want to iterate over messages via HTTP, use `TextChannel:getMessageHistory(limit)` and related methods.
+
+- If you want to iterate over pinned messages via HTTP, use `TextChannel:getPinnedMessages()` or `TextChannel.pinnedMessages`.
+
+- If you want to bulk delete messages, use `GuildTextChannel:bulkDelete(limit)` and related methods. Note that this returns an iterator for the deleted messages.
 
 ## Sending Messsages
 Messages can be sent to different destinations by two different methods. The destination can be either a [[PrivateChannel]], [[GuildTextChannel]], [[User]], or [[Member]] instance.
@@ -24,7 +36,7 @@ Messages can be sent to different destinations by two different methods. The des
 ```lua
 channel:sendMessage("Hello!")
 ```
-This is used when you just want to send a simple string to a channel. 
+This is used when you just want to send a simple string to a channel. Remember that `sendMessage` returns a `Message` object when successful, or `nil` when it is not.
 
 ### Advanced message formatting
 
@@ -84,6 +96,23 @@ Note that `color` must be an integer and `timestamp` must be a string formatted 
   }
   ```
 
+## Editing Messages
+Discordia applications can edit the content and embeds of their own messages. This is done by either directly setting the properties of a message object or with a mutator method:
+```lua
+message.content = "goodbye!"
+message.embed = {
+	description = "edited!",
+	color = discordia.Color("#FFFFFF")
+}
+```
+```lua
+message:setContent("goodbye!")
+message:setEmbed {
+	description = "edited"
+	color = discordia.Color("#FFFFFF")
+}
+```
+
 ## Reactions
 You can use Discordia to add and remove reactions to and from messages (assuming that your account has permissions to do so). For custom emojis, you must use an emoji object. For standard unicode emojis, you can use either a unicode character or unicode string:
 
@@ -92,5 +121,4 @@ local emoji = guild:getEmoji("name", "lua")
 message:addReaction(emoji)
 message:addReaction("👌")
 message:removeReaction("\240\159\145\140")
-```
 ```
