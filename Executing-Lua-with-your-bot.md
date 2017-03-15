@@ -82,15 +82,15 @@ This is actually enough information to execute Lua code, but there are probably 
 
 ### Function Environments
 
-Without getting into excessive detail, Lua functions have an environment that contains all of the variables that the function can "see". The default environment for a function created by `load` is a sandboxed standard Lua global environment with nothing special; no Luvit or Discordia features. In order to have advanced functionality, you wil need to define a custom environment table.
+Without getting into excessive detail, Lua functions have an environment that contains all of the variables that the function can "see". The default environment for a function created by `load` is a sandboxed standard Lua global environment with nothing special; no Luvit or Discordia features. In order to have advanced functionality, you will need to define a custom environment table.
 
 ```lua
+local sandbox = {}
+
 local function exec(arg, msg)
 
 	if not arg then return end
 	if msg.author ~= msg.client.owner then return end
-
-	local sandbox = table.copy(_G) -- create a sandbox environment
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError)) end
@@ -101,18 +101,33 @@ local function exec(arg, msg)
 end
 ```
 
-Discordia has a `table.copy` function. Here, it is used to make a shallow copy of the current global environment `_G`.
+Unfortunately, an empty table is not useful for doing much. You can whitelist necessary components:
+```lua
+local sandbox = {
+	math = math,
+	string = string,
+}
+```
+If you'd like to have the global environment of your Luvit script be available, you can use a metatable to indirectly access `_G`:
+```lua
+local sandbox = setmetatable({}, {__index = _G})
+```
 
-Of course, you can customize your environment to include or exclude certain features. For example, you might want to exclude the `os` library:
+If you'd like to blacklist certain libraries, you can set them to be an empty table. Use of a metatable prevents modification of `_G` itself:
+```lua
+local sandbox = setmetatable({
+	os = {}
+}, {__index = _G})
+```
 
+When executing the dynamic code, you might want to drop some Discordia objects into the sandbox:
 ```lua
 local function exec(arg, msg)
 
 	if not arg then return end
 	if msg.author ~= msg.client.owner then return end
 
-	local sandbox = table.copy(_G)
-	sandbox.os = nil -- remove features if necessary
+	sandbox.message = msg -- add features as necessary
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
 	if not fn then return msg:reply(code(syntaxError)) end
@@ -123,27 +138,7 @@ local function exec(arg, msg)
 end
 ```
 
-Or you might want to add Discordia objects:
-
-```lua
-local function exec(arg, msg)
-
-	if not arg then return end
-	if msg.author ~= msg.client.owner then return end
-
-	local sandbox = table.copy(_G)
-	sandbox.message = msg -- add features if necessary
-
-	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-	if not fn then return msg:reply(code(syntaxError)) end
-
-	local success, runtimeError = pcall(fn)
-	if not success then return msg:reply(code(runtimeError)) end
-
-end
-```
-
-Now you can do things like send messages to a channel or print your guild's member count.
+Now you can do things like send messages to a channel or check your guild's member count.
 
 ### Re-directing print statements
 
@@ -155,7 +150,6 @@ local function exec(arg, msg)
 	if not arg then return end
 	if msg.author ~= msg.client.owner then return end
 
-	local sandbox = table.copy(_G)
 	sandbox.message = msg
 
 	sandbox.print = function(...) -- don't do this
@@ -183,7 +177,6 @@ local function exec(arg, msg)
 
 	local lines = {} -- this is where our printed lines will collect
 
-	local sandbox = table.copy(_G)
 	sandbox.message = msg
 
 	local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
@@ -235,7 +228,6 @@ local function exec(arg, msg)
 
 	local lines = {}
 
-	local sandbox = table.copy(_G)
 	sandbox.message = msg
 
 	sandbox.print = function(...) -- intercept printed lines with this
@@ -265,7 +257,6 @@ local function exec(arg, msg)
 
 	local lines = {}
 
-	local sandbox = table.copy(_G)
 	sandbox.message = msg
 
 	sandbox.print = function(...)
@@ -302,7 +293,6 @@ local function exec(arg, msg)
 
 	local lines = {}
 
-	local sandbox = table.copy(_G)
 	sandbox.message = msg
 
 	sandbox.print = function(...)
@@ -337,7 +327,6 @@ local function exec(arg, msg)
 
 	local lines = {}
 
-	local sandbox = table.copy(_G)
 	sandbox.message = msg
 
 	sandbox.print = function(...)
