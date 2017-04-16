@@ -28,10 +28,11 @@
 | discriminator    | string             |         | Shortcut for member.user.discriminator                        |
 | gameName         | string?            |         | Name of the game set in the member's status                   |
 | guild            | Guild              |         | The guild in which this member exists                         |
-| joinedAt         | string?            |         | Date and time when the member joined the guild                |
+| joinedAt         | string             |         | Date and time when the member joined the guild                |
 | mentionString    | string             |         | Shortcut for member.user.mentionString                        |
 | name             | string             |         | The member's nickname if one is set. Otherwise, its username. |
 | nickname         | string?            |    X    | The member's nickname for the guild in which it exists        |
+| privateChannel   | string             |         | Shortcut for member.user.privateChannel                       |
 | roleCount        | number             |         | How many Roles are cached for the member.                     |
 | roles            | function           |         | Iterator for the member's cached Roles.                       |
 | status           | string             |         | Whether the member is online, offline, or idle                |

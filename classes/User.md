@@ -14,18 +14,19 @@
 | timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
 
 ### Class Properties
-| Name             | Type     | Mutable | Description                                                                 |
-| ---------------- | -------- |:-------:| --------------------------------------------------------------------------- |
-| avatar           | string?  |         | Hash representing the user's avatar                                         |
-| avatarUrl        | string   |         | URL that points to the user's avatar                                        |
-| bot              | boolean  |         | Whether the user is a bot account                                           |
-| defaultAvatar    | string   |         | Hash representing the user's default avatar                                 |
-| defaultAvatarUrl | string   |         | URL that points to the user's default avatar                                |
-| discriminator    | string   |         | The user's 4-digit discriminator                                            |
-| mentionString    | string   |         | Raw string that is parsed by Discord into a user mention                    |
-| mutualGuilds     | function |         | Iterator for guilds in which both the user and client user share membership |
-| name             | string   |         | The user's name (alias of username)                                         |
-| username         | string   |         | The user's name (alias of name)                                             |
+| Name             | Type           | Mutable | Description                                                                 |
+| ---------------- | -------------- |:-------:| --------------------------------------------------------------------------- |
+| avatar           | string?        |         | Hash representing the user's avatar                                         |
+| avatarUrl        | string         |         | URL that points to the user's avatar                                        |
+| bot              | boolean        |         | Whether the user is a bot account                                           |
+| defaultAvatar    | string         |         | Hash representing the user's default avatar                                 |
+| defaultAvatarUrl | string         |         | URL that points to the user's default avatar                                |
+| discriminator    | string         |         | The user's 4-digit discriminator                                            |
+| mentionString    | string         |         | Raw string that is parsed by Discord into a user mention                    |
+| mutualGuilds     | function       |         | Iterator for guilds in which both the user and client user share membership |
+| name             | string         |         | The user's name (alias of username)                                         |
+| privateChannel   | PrivateChannel |         | A private channel between the client user and the target user               |
+| username         | string         |         | The user's name (alias of name)                                             |
 
 ### Class Methods
 | Prototype            | Interface     | Description                                                                     |

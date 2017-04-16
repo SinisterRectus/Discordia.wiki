@@ -21,8 +21,9 @@ The following is a list of tangible Discord containers, their parents, and their
 | [[PermissionOverwrite]] | [[GuildChannel]]* | id          |
 | [[Role]]                | [[Guild]]         | id          |
 | [[User]]                | [[Client]]        | id          |
+| [[Webhook]]*            | [[Client]]        | id          |
 
-* Invites are not cached
+* Invites and Webhooks are not cached
 * TextChannel is an abstract class that can be either a PrivateChannel or GuildTextChannel
 * GuildChannel is an abstract class that can be either a GuildTextChannel or GuildVoiceChannel
 * The primary key is a property that is guaranteed to be unique for objects of the same type, and a key that can be used to lookup the object with O(1) time.
@@ -45,6 +46,7 @@ To summarize, the container hierarchy looks like this:
 	- PrivateChannel
 		- Message
 	- User
+	- Webhook
 
 ## Accessing Cached Containers
 

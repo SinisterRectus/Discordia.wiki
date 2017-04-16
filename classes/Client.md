@@ -68,13 +68,14 @@
 | acceptInvite(code)           | HTTP        | Accepts a guild invitation with the raw invite code.                                           |
 | createGuild(name, region)    | HTTP        | Creates a guild with the provided name and voice region.                                       |
 | getInvite(code)              | HTTP        | Returns an Invite object corresponding to a raw invite code, if it exists.                     |
+| getWebhook(id)               | HTTP        | Returns a Webhook object corresponding to a raw webhook ID, if it exists.                      |
 | listVoiceRegions()           | HTTP        | Returns a table of voice regions.                                                              |
 | run(token)                   | HTTP and WS | Connects to a Discord gateway using a valid Discord token and starts the main program loop(s). |
 | setAvatar(avatar)            | HTTP        | Sets the user's avatar. Must be a base64-encoded JPEG.                                         |
 | setGameName(gameName)        | WS          | Sets the user's 'now playing' game title. Warning: This can silently fail!                     |
 | setNickname(guild, nickname) | HTTP        | Sets the user's nickname for the indicated guild.                                              |
 | setStatusIdle()              | WS          | Sets the user status to idle. Warning: This can silently fail!                                 |
-| setStatusOnline()            | WS          | Sets the user status to idle. Warning: This can silently fail!                                 |
+| setStatusOnline()            | WS          | Sets the user status to online. Warning: This can silently fail!                               |
 | setUsername(username)        | HTTP        | Sets the user's username.                                                                      |
 | stop(shouldExit)             | WS          | Disconnects from the Discord gateway and optionally exits the process.                         |
 

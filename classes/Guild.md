@@ -62,12 +62,13 @@
 | vip                  | boolean           |         | Whether the guild is featured by Discord                                       |
 | voiceChannelCount    | number            |         | How many VoiceChannels are cached for the guild.                               |
 | voiceChannels        | function          |         | Iterator for the guild's cached VoiceChannels.                                 |
+| webhooks             | function          |         | Iterator for the guild's webhooks (not cached)                                 |
 
 ### Class Methods
 | Prototype                | Interface | Description                                                                                                 |
 | ------------------------ | ---- | ----------------------------------------------------------------------------------------------------------- |
 | banUser(user[, days])    | HTTP | Bans a user from the guild and optionally deletes their messages from 1-7 days.                             |
-| createRole()             | HTTP | Creates a new role in the guild.                                                                            |
+| createRole(name)         | HTTP | Creates a new role in the guild.                                                                            |
 | createTextChannel(name)  | HTTP | Creates a new text channel in the guild.                                                                    |
 | createVoiceChannel(name) | HTTP | Creates a new voice channel in the guild.                                                                   |
 | delete()                 | HTTP | Deletes the guild.                                                                                          |
