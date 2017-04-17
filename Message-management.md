@@ -79,7 +79,7 @@ You can also use a table to format your outgoing message. Acceptable fields are:
     }
   }
   ```
-Note that `color` must be an integer and `timestamp` must be a string formatted as shown.
+  Note that `color` must be an integer and `timestamp` must be a string formatted as shown.
 
 - **file** is a relative or full path to a file to upload with the message, or, a table with the filename and raw file content as a string:
   ```lua
@@ -113,18 +113,18 @@ Note that `color` must be an integer and `timestamp` must be a string formatted 
   ```
 
 - **mentions** is either a mentionable object or a table of mentionable objects that will automatically be inserted as mentions at the front of the message:
-```lua
-channel:sendMessage {
-  content = "Hello!",
-  mentions = message.author,
-}
-```
-```lua
-channel:sendMessage {
-  content = "Hello!",
-  mentions = {message.author, client.owner},
-}
-```
+  ```lua
+  channel:sendMessage {
+    content = "Hello!",
+    mentions = message.author,
+  }
+  ```
+  ```lua
+  channel:sendMessage {
+    content = "Hello!",
+    mentions = {message.author, client.owner},
+  }
+  ```
 
 ## Editing Messages
 Discordia applications can edit the content and embeds of their own messages. This is done by either directly setting the properties of a message object or with a mutator method:
