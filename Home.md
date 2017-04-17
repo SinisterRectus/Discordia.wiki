@@ -70,3 +70,4 @@ Discord Objects
 - [[Snowflake]]
 - [[TextChannel]]
 - [[User]]
+- [[Webhook]]

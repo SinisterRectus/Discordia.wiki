@@ -40,7 +40,7 @@ This is used when you just want to send a simple string to a channel. Remember t
 
 ### Advanced message formatting
 
-You can also use a table to format your outgoing message. Acceptable fields are: `content`, `tts`, `nonce`, `embed`, `file`, and `filename`. A message *must* have either `content` or `embed` or `file` to be valid.
+You can also use a table to format your outgoing message. Acceptable fields are: `content`, `tts`, `nonce`, `embed`, `file`, `filename`, `files`, and `mentions`. A message *must* have either `content` or `embed` or `file` or `files` to be valid.
 
 - **content** must be a Lua string. Due to limitations in unicode handling, characters outside of the printable range of ASCII characters may prevent a message from being sent.
   ```lua
@@ -81,35 +81,65 @@ You can also use a table to format your outgoing message. Acceptable fields are:
   ```
 Note that `color` must be an integer and `timestamp` must be a string formatted as shown.
 
-- **file** is a relative or full path to a file to upload with the message. Simple URLs are also supported; Discordia will attempt to download the file to memory and re-upload it with the message.
+- **file** is a relative or full path to a file to upload with the message, or, a table with the filename and raw file content as a string:
   ```lua
   channel:sendMessage {
     file = "lolcat.jpg",
+  }
+  ```
+  ```lua
+  channel:sendMessage {
+    file = {"document.txt", "This is a text document."}
+  }
+ ```
+
+- **files** is an array of files to upload with the message:
+  ```lua
+  channel:sendMessage {
+    files = {
+	  "lolcat.jpg",
+	  "document.txt",
+	  {"other.txt", "This is a multi-file upload."}
+    }
   }
   ```
 
 - **filename** can be used to give files a custom name. It will do nothing if a file is not attached.
   ```lua
   channel:sendMessage {
-    file = "123456.txt",
-    filename = "document.txt"
+	file = "123456.txt",
+	filename = "document.txt"
   }
   ```
+
+- **mentions** is either a mentionable object or a table of mentionable objects that will automatically be inserted as mentions at the front of the message:
+```lua
+channel:sendMessage {
+  content = "Hello!",
+  mentions = message.author,
+}
+```
+```lua
+channel:sendMessage {
+  content = "Hello!",
+  mentions = {message.author, client.owner},
+}
+```
 
 ## Editing Messages
 Discordia applications can edit the content and embeds of their own messages. This is done by either directly setting the properties of a message object or with a mutator method:
 ```lua
 message.content = "goodbye!"
 message.embed = {
-	description = "edited!",
-	color = discordia.Color("#FFFFFF")
+  description = "edited!",
+  color = discordia.Color("#FFFFFF")
 }
 ```
 ```lua
 message:setContent("goodbye!")
 message:setEmbed {
-	description = "edited"
-	color = discordia.Color("#FFFFFF")
+  description = "edited"
+  color = discordia.Color("#FFFFFF")
 }
 ```
 
