@@ -17,8 +17,8 @@ local role = guild.roles:get('1234567890') -- get by ID directly
 
 local role = guild.roles:find(fn) -- find with predicate
 
--- property is also iterable
-for role in guild.roles do
+-- iter method used to iterate over objects
+for role in guild.roles:iter() do
 	print(role.name)
 end
 
