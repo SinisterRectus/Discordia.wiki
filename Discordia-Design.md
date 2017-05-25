@@ -46,7 +46,7 @@ for role in guild.roles:getAll('name', 'new role') do
 end
 ```
 
-#### Option 3: Use find with an key
+#### Option 3: Use find with a key
 - easier to use, but complicates library code
 - leaves the plain "get(id)" method simple, but obscures the usages of "find(fn)"
 
@@ -110,7 +110,7 @@ end
 #### Option 1: Just use findObject or findObjects, which already exist
 - simplifies library code and docs, but may be harder to use for some users
 
-#### Option 2: Use get with an key
+#### Option 2: Use get with a key
 - easier to use, but complicates library code
 - equates "get" with "getting", but obscures the usage of "getObject(id)"
 
@@ -122,7 +122,7 @@ for role in guild:getRoles('name', 'new role') do
 end
 ```
 
-#### Option 3: Use find with an key
+#### Option 3: Use find with a key
 - easier to use, but complicates library code
 - leaves the plain "getObject(id)" method simple, but may be confusing at first
 
