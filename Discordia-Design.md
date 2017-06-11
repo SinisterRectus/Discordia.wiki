@@ -8,8 +8,8 @@ Primary Iterables
 | parent | iterables | initial source | update source | objects auto-update | collections auto-update |
 |--------|-----------|----------------|---------------|---------------------|-------------------------|
 | Client | guilds | ready event | objects create, update, and delete via gateway | yes | yes |
-| Client | private Channels | ready event | objects create, update, and delete via gateway | yes | yes |
-| Client | group Channels | ready event | objects create, update, and delete via gateway | yes | yes |
+| Client | private channels | ready event | objects create, update, and delete via gateway | yes | yes |
+| Client | group channels | ready event | objects create, update, and delete via gateway | yes | yes |
 | Guild | text channels | guild data | objects create, update, and delete via gateway | yes | yes |
 | Guild | voice channels | guild data | objects create, update, and delete via gateway | yes | yes |
 | Guild | roles | guild data | objects create, update, and delete via gateway | yes | yes |
@@ -32,6 +32,7 @@ Secondary Iterables
 |--------|-----------|----------------|---------|---------------|---------------------|-------------------------|
 | GroupChannel | recipients | channel data | Client users | objects add and remove over gateway | maybe | yes |
 | Guild | banned users | http | Client users | objects add and remove over gateway | maybe | yes |
+| Reaction | users | http | Client users | objects add and remove over gateway | maybe | yes |
 | Message | mentioned users | message data | Client users | the array of all objects updates via gateway | yes | yes, with complexity |
 | Message | mentioned roles | message data | Guild roles | an array of ids updates via gateway, the objects are dynamically selected | yes | yes, with some complexity |
 | Message | mentioned text channels | message data | Guild text channels | an array of ids updates via gateway, the objects are dynamically selected | yes | yes, with complexity |
