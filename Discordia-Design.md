@@ -6,7 +6,7 @@ This page may be used to plan and design future versions of Discordia.
 Primary Iterables
 
 | parent | iterable | update source | type |
-|--------|-----------|----------------|---------------|---------------------|-------------------------|------|
+|--------|----------|---------------|------|
 | Client | guilds | objects create, update, and delete via gateway | Cache |
 | Client | private channels | objects create, update, and delete via gateway | Cache |
 | Client | group channels | objects create, update, and delete via gateway | Cache |
@@ -23,7 +23,7 @@ Primary Iterables
 Secondary Iterables
 
 | parent | iterable | update source | type |
-|--------|-----------|----------------|---------------|---------------------|-------------------------|------|
+|--------|----------|---------------|------|
 | GroupChannel | recipients | objects add and remove over gateway | SecondaryCache |
 | Message | mentioned users | the array of all objects updates via gateway | ArrayIterable (stores array of users) |
 | Message | mentioned roles | an array of ids updates via gateway, the objects are dynamically selected | ArrayIterable (mapped to guild roles) |
@@ -35,7 +35,7 @@ Secondary Iterables
 HTTP Iterables
 
 | parent | iterable | update source |  type |
-|--------|-----------|----------------|---------------|---------------------|-------------------------|------|
+|--------|----------|---------------|-------|
 | TextChannel | message history | objects update and delete via gateway |
 | TextChannel | pinned messages | collection has an update event, but no data is provided |
 | Guild | banned users | objects add and remove over gateway |
