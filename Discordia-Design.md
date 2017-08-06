@@ -38,7 +38,7 @@ HTTP Iterables
 |--------|----------|---------------|-------|
 | TextChannel | message history | objects update and delete via gateway |
 | TextChannel | pinned messages | collection has an update event, but no data is provided |
-| Guild | banned users | objects add and remove over gateway |
+| Guild | bans | internal users add and remove over gateway, full object provided |
 | Reaction | users | ids add and remove over gateway |
 | Guild | webhooks | objects have update event, but no data is provided |
 | GuildTextChannel | webhooks | objects have update event, but no data is provided |
