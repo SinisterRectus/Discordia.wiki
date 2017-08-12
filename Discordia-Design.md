@@ -36,11 +36,11 @@ HTTP Iterables
 
 | parent | iterable | update source |  type |
 |--------|----------|---------------|-------|
-| TextChannel | message history | objects update and delete via gateway |
-| TextChannel | pinned messages | collection has an update event, but no data is provided |
-| Guild | bans | internal users add and remove over gateway, full object provided |
-| Reaction | users | ids add and remove over gateway |
-| Guild | webhooks | objects have update event, but no data is provided |
-| GuildTextChannel | webhooks | objects have update event, but no data is provided |
-| Guild | invites | objects never update |
-| GuildChannel | invites | objects never update |
+| TextChannel | message history | objects update and delete via gateway | SecondaryCache |
+| TextChannel | pinned messages | collection has an update event, but no data is provided | SecondaryCache |
+| Guild | bans | internal users add and remove over gateway, reason not provided | Cache |
+| Reaction | users | ids add and remove over gateway | SecondaryCache |
+| Guild | webhooks | objects have update event, but no data is provided | Cache |
+| GuildTextChannel | webhooks | objects have update event, but no data is provided | Cache |
+| Guild | invites | objects never update | Cache |
+| GuildChannel | invites | objects never update | Cache |
