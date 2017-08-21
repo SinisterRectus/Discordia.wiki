@@ -30,7 +30,7 @@ Secondary Iterables
 | Message | mentioned channels | an array of ids updates via gateway, the objects are dynamically selected | ArrayIterable (mapped to all channels) |
 | Member | roles | an array of ids updates via gateway, the objects are dynamically selected | ArrayIterable (mapped to guild roles) |
 | GuildVoiceChannel | members | the objects are dynamically selected |
-| User | mutual guilds | the objects are dynamically selected |
+| User | mutual guilds | the objects are dynamically selected | FilteredIterable |
 
 HTTP Iterables
 
