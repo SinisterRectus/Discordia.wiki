@@ -1,25 +1,29 @@
-#### Represents a custom Discord emoji.
+## **extends [[Snowflake]]*]]*
 
-### Properties Inherited From [[Container]]
-| Name   | Type   | Mutable | Description                                        |
-| ------ | ------ |:-------:| -------------------------------------------------- |
-| client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object                              |
+Represents a custom emoji object usable in message content and reactions.
+Standard unicode emojis do not have a class; they are just strings.
 
-### Properties Inherited From [[Snowflake]]
-| Name      | Type   | Mutable | Description                                                       |
-| --------- | ------ |:-------:| ----------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
-| id        | string |         | Snowflake ID for the object                                       |
-| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
+## Properties
 
-### Class Properties
-| Name          | Type    | Mutable | Description                                                  |
-| ------------- | ------- |:-------:| ------------------------------------------------------------ |
-| guild         | Guild   |         | Discord guild in which the emoji exists                      |
-| managed       | boolean |         | Whether the emoji is managed by an integration               |
-| name          | string  |         | Emoji name                                                   |
-| requireColons | boolean |         | Whether the emoji must be wrapped by colons                  |
-| string        | string  |         | Discord client resolveable string similar to a mentionString |
-| url           | string  |         | URL that points to the emoji's image file                    |
+### `string` name
+The name of the emoji.
 
+### `Guild` guild
+The guild in which the emoji exists.
+
+### `string` mentionString
+A string that, when included in a message content, may resolve as an emoji image
+in the official Discord client.
+
+### `string` url
+The URL that can be used to view a full version of the emoji.
+
+### `boolean` managed
+Whether this emoji is managed by an integration such as Twitch or YouTube.
+
+### `boolean` requireColons
+Whether this emoji requires colons to be used in the official Discord client.
+
+### `ArrayIterable` roles
+An iterable array of roles that may be required to use this emoji, generally
+related to integration-managed emojis. Object order is not guaranteed.

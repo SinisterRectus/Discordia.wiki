@@ -1,37 +1,129 @@
-#### Represents a Discord guild role.
+## *extends [[Snowflake]]*
 
-### Properties Inherited From [[Container]]
-| Name   | Type   | Mutable | Description                                        |
-| ------ | ------ |:-------:| -------------------------------------------------- |
-| client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object                              |
+Represents a Discord guild role, which is used to assign priority, permissions,
+and a color to guild members.
 
-### Properties Inherited From [[Snowflake]]
-| Name      | Type   | Mutable | Description                                                       |
-| --------- | ------ |:-------:| ----------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
-| id        | string |         | Snowflake ID for the object                                       |
-| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
+## Methods
 
-### Class Properties
-| Name          | Type        | Mutable | Description                                                        |
-| ------------- | ----------- |:-------:| ------------------------------------------------------------------ |
-| color         | Color       |    X    | Object representing the role color                                 |
-| guild         | Guild       |         | Discord guild in which the role exists                             |
-| hoist         | boolean     |    X    | Whether members with this role are displayed separated from others |
-| managed       | boolean     |         | Whether the role is managed by an integration                      |
-| mentionString | string      |         | Raw string that is parsed by Discord into a role mention           |
-| mentionable   | boolean     |    X    | Whether guild members can mention this role                        |
-| name          | string      |    X    | Role name                                                          |
-| permissions   | Permissions |    X    | Object representing the role's permissions                         |
-| position      | number      |    X    | The position setting of the guild's list of roles                  |
+### `boolean` delete()
 
-### Class Methods
-| Prototype                       | Interface | Description                                |
-| ------------------------------- | ---- | ------------------------------------------ |
-| delete()                        | HTTP | Permanently deletes the role.              |
-| disableAllPermissions()         | HTTP | Disables all permissions for the role.     |
-| disablePermissions(flag[, ...]) | HTTP | Disables permissions for the role by flag. |
-| enableAllPermissions()          | HTTP | Enables all permissions for the role.      |
-| enablePermissions(flag[, ...])  | HTTP | Enables permissions for the role by flag.  |
+Permanently deletes the role. This cannot be undone!
 
+### `boolean` moveDown([n])
+- n: number
+
+Moves a role down its list. The parameter `n` indicates how many spaces the
+role should be moved, clamped to the lowest position, with a default of 1 if
+it is omitted. This will also normalize the positions of all roles. Note that
+the default everyone role cannot be moved.
+
+### `boolean` moveUp([n])
+- n: number
+
+Moves a role up its list. The parameter `n` indicates how many spaces the
+role should be moved, clamped to the highest position, with a default of 1 if
+it is omitted. This will also normalize the positions of all roles. Note that
+the default everyone role cannot be moved.
+
+### `boolean` setName(name)
+- name: string
+
+Sets the role's name. The name must be between 1 and 100 characters in length.
+
+### `boolean` setColor(color)
+- color: Color Resolveable
+
+Sets the role's display color.
+
+### `boolean` setPermissions(permissions)
+- permissions: Permissions Resolveable
+
+Sets the permissions that this role explicitly allows.
+
+### `boolean` hoist()
+Causes members with this role to display above unhoisted roles in the member
+list.
+
+### `boolean` unhoist()
+Causes member with this role to display amongst other unhoisted members.
+
+### `boolean` enableMentioning()
+Allows anyone to mention this role in text messages.
+
+### `boolean` disableMentioning()
+Disallows anyone to mention this role in text messages.
+
+### `boolean` enablePermissions(...)
+- ...: Permissions Resolveable(s)
+
+Enables individual permissions for this role. This does not necessarily fully
+allow the permissions.
+
+### `boolean` disablePermissions(...)
+- ...: Permissions Resolveable(s)
+
+Disables individual permissions for this role.This does not necessarily fully
+allow the permissions.
+
+### `boolean` enableAllPermissions()
+Enables all permissions for this role. This does not necessarily fully
+allow the permissions.
+
+### `boolean` disableAllPermissions()
+Disables all permissions for this role. This does not necessarily fully
+allow the permissions.
+
+### `Color` getColor()
+
+Returns a color object that represents the role's display color.
+
+### `Permissions` getPermissions()
+Returns a permissions object that represents the permissions that this role
+has enabled.
+
+## Properties
+
+### `boolean` hoisted
+
+Whether members with this role should be shown separated from other members
+in the guild member list.
+
+### `boolean` mentionable
+
+Whether this role can be mentioned in a text channel message.
+
+### `boolean` managed
+
+Whether this role is managed by some integration or bot inclusion.
+
+### `string` name
+
+The name of the role. This shoud be between 1 and 100 characters in length.
+
+### `number` position
+
+The position of the role, where 0 is the lowest.
+
+### `number` color
+
+Represents the display color of the role as a decimal value.
+
+### `number` permissions
+
+Represents the total permissions of the role as a decimal value.
+
+### `string` mentionString
+
+A string that, when included in a message content, may resolve as a role
+notification in the official Discord client.
+
+### `Guild` guild
+
+The guild in which this role exists.
+
+### `FilteredIterable` members
+
+A filtered iterable of guild members that have this role. If you want to check
+whether a specific member has this role, it would be better to get the member
+object elsewhere and use `Member:hasRole` rather than check whether the member
+exists here.

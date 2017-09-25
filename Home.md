@@ -2,62 +2,71 @@
 
 Reading the documentation here should answer most of your questions. If you are still having trouble, visit our [Discord channel](https://discord.gg/0SBTUU1wZTWVpm07).
 
+**Note:** With the recent release of Discordia 2.0, this documentation is being mostly re-written. Please have patience while we continue to fix, update, and expand what is provided here.
+
 ## Discord Documentation
 
 Discord has its own official API [documentation](https://discordapp.com/developers/docs/intro). Reading this is recommended, as it may supplement the Discordia documentation found here.
 
 ## Tutorials
-- Beginner
-  - [[Setting up a Discord application]]
-  - [[Installing Discordia]]
-  - [[Lua Programming]]
-- Experienced
-  - [[Asynchronous programming]]
-  - [[Executing Lua with your bot]]
+
+### Beginner
+- [[Setting up a Discord application]] - TODO
+- [[Installing Discordia]]
+- [[Writing Your First Bot]] - TODO
+
+### Experienced
+- [[Asynchronous programming]] - TODO
+- [[Executing Lua with your bot]] - TODO
 
 ## Topics
-- [[Introduction]]
+- [[Discordia module]]
+- [[Classes]]
 - [[Events]]
-- [[Object caching]]
+- [[Enumerations]]
+- [[Containers and iterables]]
 - [[Client options]]
-- [[Permissions management]]
-- [[Message management]]
-- [[Extensions]]
-- [[Voice]]
+- [[Managing messages]]
+- [[Managing permissions]] - TODO
+- [[Input resolution]] - TODO
+- [[Errors and logging]] - TODO
+- [[Extensions]] - TODO
+- [[Sharding]] - TODO
+- [[Voice]] - TODO
 
-## Classes
+## Class API
 
-This is an index of Discordia classes and their properties and methods. This information can also be viewed by calling the `help` method on any Discordia object or class.
-
-In addition to the documented methods, a `get` methods exists for every property, a `set` method exists for every mutable property, and `get` and `find` methods exist for the documented cached objects. See the topics above for more information about this.
-
-With a few exceptions, Discord object methods and property mutators use asynchronous HTTP or WebSocket functions and must be called from within a coroutine or a client event callback (which is pre-wrapped with a coroutine). If you receive an "attempt to yield across C-call boundary" error, then you need to wrap the relevant code with a coroutine.
+The following is a list of all classes with which users can expect to interact. Don't forget to read the documentation for parent classes! For example, some properties or methods for `GuildTextChannel` may be defined and documented in the `TextChannel` class.
 
 Client
 - [[Client]]
 
-Voice
-- [[VoiceManager]]
-- [[VoiceConnection]]
-
 Utilities
-- [[Buffer]]
-- [[Cache]]
 - [[Clock]]
 - [[Color]]
-- [[Container]]
+- [[Date]]
 - [[Deque]]
 - [[Emitter]]
+- [[Logger]]
 - [[Mutex]]
-- [[OrderedCache]]
 - [[Permissions]]
 - [[Stopwatch]]
+- [[Time]]
 
-Discord Objects
+Abstract Containers
 - [[Channel]]
-- [[Emoji]]
-- [[Guild]]
+- [[Container]]
 - [[GuildChannel]]
+- [[Snowflake]]
+- [[TextChannel]]
+- [[UserPresence]]
+
+Containers
+- [[Ban]]
+- [[Emoji]]
+- [[GroupChannel]]
+- [[Guild]]
+- [[GuildCategoryChannel]]
 - [[GuildTextChannel]]
 - [[GuildVoiceChannel]]
 - [[Invite]]
@@ -66,8 +75,17 @@ Discord Objects
 - [[PermissionOverwrite]]
 - [[PrivateChannel]]
 - [[Reaction]]
+- [[Relationship]]
 - [[Role]]
-- [[Snowflake]]
-- [[TextChannel]]
 - [[User]]
 - [[Webhook]]
+
+Abstract Iterables
+- [[Iterable]]
+
+Iterables
+- [[ArrayIterable]]
+- [[Cache]]
+- [[FilteredIterable]]
+- [[SecondaryCache]]
+- [[WeakCache]]

@@ -1,15 +1,26 @@
-#### Abstract base class for Discord objects that have unique Snowflake IDs.
+## *extends [[Container]]*
 
-### Properties Inherited From [[Container]]
-| Name   | Type   | Mutable | Description                                        |
-| ------ | ------ |:-------:| -------------------------------------------------- |
-| client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object                              |
+Abstract base class that defines the base methods and/or properties for all
+Discord objects that have a Snowflake ID.
 
-### Class Properties
-| Name      | Type   | Mutable | Description                                                       |
-| --------- | ------ |:-------:| ----------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
-| id        | string |         | Snowflake ID for the object                                       |
-| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
+## Properties
 
+### `string` id
+
+The Snowflake ID that can be used to identify the object. This is guaranteed to
+be unique except in cases where an object shares the ID of its parent.
+
+### `number` createdAt
+
+The Unix time in seconds at which this object was created by Discord. Additional
+decimal points may be present, though only the first 3 (milliseconds) should be
+considered accurate.
+
+Equivalent to `Date.parseSnowflake(Snowflake.id)`.
+
+### `string` timestamp
+
+The date and time at which this object was created by Discord, represented as
+an ISO 8601 string plus microseconds when available.
+
+Eqvuivalent to `Date.fromSnowflake(Snowflake.id):toISO()`.

@@ -1,36 +1,78 @@
-#### Represents a Discord guild channel permission overwrite.
+## *extends [[Snowflake]]*
 
-### Properties Inherited From [[Container]]
-| Name   | Type   | Mutable | Description                                        |
-| ------ | ------ |:-------:| -------------------------------------------------- |
-| client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object                              |
+Represents an object that is used to allow or deny specific permissions for a
+role or member in a Discord guild channel.
 
-### Properties Inherited From [[Snowflake]]
-| Name      | Type   | Mutable | Description                                                       |
-| --------- | ------ |:-------:| ----------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
-| id        | string |         | Snowflake ID for the object                                       |
-| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
+## Methods
 
-### Class Properties
-| Name               | Type           | Mutable | Description                                                        |
-| ------------------ | -------------- |:-------:| ------------------------------------------------------------------ |
-| allowedPermissions | Permissions    |    X    | Object representing permissions that are allowed by the overwrite. |
-| channel            | GuildChannel   |         | The channel to which the overwrite belongs                         |
-| deniedPermissions  | Permissions    |    X    | Object representing permissions that are denied by the overwrite.  |
-| guild              | Guild          |         | The guild in which the overwrite exists                            |
-| name               | string         |         | Equivalent to the role or member to which the overwrite applies    |
-| object             | Role or Member |         | The guild role or member object to which the overwrite applies     |
+### `boolean` delete()
+Delets the permission overwrite. This can be undone by created a new version of
+the same overwrite.
 
-### Class Methods
-| Prototype                     | Interface | Description                                            |
-| ----------------------------- | ---- | ------------------------------------------------------ |
-| allowAllPermissions()         | HTTP | Sets all permissions to allowed.                       |
-| allowPermissions(flag[, ...]) | HTTP | Sets permissions for the overwrite by flag to allowed. |
-| clearAllPermissions()         | HTTP | Clears the setting of all permissions.                 |
-| clearPermissions(flag[, ...]) | HTTP | Clears permissions settings for the overwrite by flag. |
-| delete()                      | HTTP | Deletes the permission overwrite.                      |
-| denyAllPermissions()          | HTTP | Sets all permissions to denied.                        |
-| denyPermissions(flag[, ...])  | HTTP | Sets permissions for the overwrite by flag to denied.  |
+### `Role|Member` getObject()
+Returns the object associated with this overwrite, either a role or member.
+This may make an HTTP request if the object is not cached.
 
+### `Permissions` getAllowedPermissions()
+Returns a permissions object that represents the permissions that this overwrite
+explicitly allows.
+
+### `Permissions` getDeniedPermissions()
+Returns a permissions object that represents the permissions that this overwrite
+explicitly denies.
+
+### `boolean` setAllowedPermissions(allowed)
+- allowed: Permissions Resolveable
+
+Sets the permissions that this overwrite explicitly allows.
+
+### `boolean` setDeniedPermissions(denied)
+- denied: Permissions Resolveable
+
+Sets the permissions that this overwrite explicitly denies.
+
+### `boolean` allowPermissions(...)
+- ...: Permissions Resolveable(s)
+
+Allows individual permissions in this overwrite.
+
+### `boolean` denyPermissions(...)
+- ...: Permissions Resolveable(s)
+
+Denies individual permissions in this overwrite.
+
+### `boolean` clearPermissions(...)
+- ...: Permissions Resolveable(s)
+
+Clears individual permissions in this overwrite.
+
+### `boolean` allowAllPermissions()
+Allows all permissions in this overwrite.
+
+### `boolean` denyAllPermissions()
+Denies all permissions in this overwrite.
+
+### `boolean` clearAllPermissions()
+Clears all permissions in this overwrite.
+
+## Properties
+
+### `string` type
+
+The overwrite type; either "role" or "member".
+
+### `GuildChannel` channel
+
+The channel in which this overwrite exists.
+
+### `Guild` guild
+
+The guild in which this overwrite exists. Equivalent to `PermissionOverwrite.channel.guild`.
+
+### `number` allowedPermissions
+
+The number representing the total permissions allowed by this overwrite.
+
+### `number` deniedPermissions
+
+The number representing the total permissions denied by this overwrite.

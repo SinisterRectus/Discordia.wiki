@@ -1,61 +1,30 @@
-#### Represents a Discord guild voice channel.
+*extends [[GuildChannel]]*
 
-### Objects Accessible via [[Caches|Object caching]]
-- Members
-- PermissionOverwrites
+Represents a voice channel in a Discord guild, where guild members can connect
+and communicate via voice chat.
 
-### Properties Inherited From [[Channel]]
-| Name      | Type    | Mutable | Description                      |
-| --------- | ------- |:-------:| -------------------------------- |
-| isPrivate | boolean |         | Whether the channel is private   |
-| type      | string  |         | The channel type (text or voice) |
+## Methods
 
-### Properties Inherited From [[Container]]
-| Name   | Type   | Mutable | Description                                        |
-| ------ | ------ |:-------:| -------------------------------------------------- |
-| client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object                              |
+### `boolean` setBitrate(bitrate)
+- bitrate: number
 
-### Properties Inherited From [[GuildChannel]]
-| Name                     | Type     | Mutable | Description                                                 |
-| ------------------------ | -------- |:-------:| ----------------------------------------------------------- |
-| guild                    | Guild    |         | The guild in which the channel exists                       |
-| invites                  | function |         | Returns an iterator for the channel's invites (not cached)  |
-| name                     | string   |    X    | The name of the guild channel                               |
-| permissionOverwriteCount | number   |         | How many PermissionOverwrites are cached for the channel.   |
-| permissionOverwrites     | function |         | Iterator for the channel's cached PermissionOverwrites.     |
-| position                 | number   |    X    | The position of the channel in the guild's list of channels |
+Sets the channel's audio bitrate in bits per second (bps). This must be between
+8000 and 96000 (or 128000 for partnered servers). If `nil` is passed, the
+default is set, which is 64000.
 
-### Properties Inherited From [[Snowflake]]
-| Name      | Type   | Mutable | Description                                                       |
-| --------- | ------ |:-------:| ----------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
-| id        | string |         | Snowflake ID for the object                                       |
-| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
+### `boolean` setUserLimit(userLimit)
+- userLimit: number
 
-### Class Properties
-| Name        | Type             | Mutable | Description                                                                                  |
-| ----------- | ---------------- |:-------:| -------------------------------------------------------------------------------------------- |
-| bitrate     | [number]         |    X    | Channel bitrate in bits per seconds (8000 to 96000 or 128000 for VIP guilds, default: 64000) |
-| connection  | VoiceConnection? |         | The handle for this channel's voice connection, if one exists                                |
-| memberCount | number           |         | How many Members are cached for the channel.                                                 |
-| members     | function         |         | Iterator for the channel's cached Members.                                                   |
-| userLimit   | [number]         |    X    | Limit to the number of users allowed in the channel (use 0 for infinite, default: 0)         |
+Sets the channel's user limit. This must be between 0 and 99 (where 0 is
+unlimited). If `nil` is passed, the default is set, which is 0.
 
-### Methods Inherited From [[Channel]]
-| Prototype | Interface | Description                                                    |
-| -------- | ---- | -------------------------------------------------------------- |
-| delete() | HTTP | Deletes the channel. This cannot be undone for guild channels! |
+## Properties
 
-### Methods Inherited From [[GuildChannel]]
-| Prototype                                        | Interface | Description                                                     |
-| ------------------------------------------------ | ----- | --------------------------------------------------------------- |
-| createInvite(maxAge, maxUses, temporary, unique) | HTTP  | Creates and returns an invite to the channel for users to join. |
-| getPermissionOverwriteFor(object)                | Local | Returns an overwrite for the provided Role or Member            |
+### `number` bitrate
 
-### Class Methods
-| Prototype | Interface | Description                                                                                |
-| ------- | -- | ------------------------------------------------------------------------------------------ |
-| join()  | WS | Joins the voice channel. A connection, either a new or old one, is returned if successful. |
-| leave() | WS | Leaves the voice channel. A boolean is returned to indicate success.                       |
+The channel's bitrate in bits per second (bps). This should be between 8000 and
+96000 (or 128000 for partnered servers).
 
+### `number` userLimit
+
+The channel's user limit. This should between 0 and 99 (where 0 is unlimited).

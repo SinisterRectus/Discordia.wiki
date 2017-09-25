@@ -1,30 +1,19 @@
-#### Mutual exclusion class for coroutines.
+Mutual exclusion class used to control Lua coroutine execution order.
 
-### Properties Inherited From [[Deque]]
-| Name  | Type   | Mutable | Description                       |
-| ----- | ------ |:-------:| --------------------------------- |
-| count | number |         | How many objects are in the deque |
+### @method lock
+- prepend: boolean
 
-### Class Properties
-| Name   | Type    | Mutable | Description                            |
-| ------ | ------- |:-------:| -------------------------------------- |
-| active | boolean |         | Indicates whether the mutex is in use. |
+If the mutex is not active (if a coroutine is not queued), this will activate
+the mutex; otherwise, this will yield and queue the current coroutine.
 
-### Methods Inherited From [[Deque]]
-| Prototype      | Interface | Description                                                             |
-| -------------- | ----- | ----------------------------------------------------------------------- |
-| iter()         | Local | Returns an iterator for the objects in the deque, from left to right.   |
-| peekLeft()     | Local | Returns the object at the left side of the deque, but does not pop it.  |
-| peekRight()    | Local | Returns the object at the right side of the deque, but does not pop it. |
-| popLeft()      | Local | Pop an object from the left side of the deque and return it.            |
-| popRight()     | Local | Pop and object from the right side of the deque and return it.          |
-| pushLeft(obj)  | Local | Push an object to the left side of the deque.                           |
-| pushRight(obj) | Local | Push an object to the right side of the deque.                          |
+### @method unlock
 
-### Class Methods
-| Prototype          | Interface | Description                                                                               |
-| ------------------ | ----- | ----------------------------------------------------------------------------------------- |
-| lock([isRetry])    | Local | Activates the mutex if not already active, or, enqueues and yields the current coroutine. |
-| unlock()           | Local | Dequeues and resumes a coroutine if one exists, or, deactives the mutex.                  |
-| unlockAfter(delay) | Local | Unlocks the mutex after x miliseconds.                                                    |
+If the mutex is active (if a coroutine is queued), this will dequeue and resume
+the next available coroutine; otherwise, this will deactive the mutex.
 
+### @method unlockAfter
+- delay: number
+**Returns: **`userdata
+
+Asynchronously unlocks the mutex after a specified time in milliseconds. The
+relevant `uv_timer` object is returned.

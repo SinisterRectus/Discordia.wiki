@@ -1,26 +1,16 @@
-#### Abstract base class for more specific channel types.
+## *extends [[Snowflake]]*
 
-### Properties Inherited From [[Container]]
-| Name   | Type   | Mutable | Description                                        |
-| ------ | ------ |:-------:| -------------------------------------------------- |
-| client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object                              |
+Abstract base class that defines the base methods and/or properties for all
+Discord channel types.
 
-### Properties Inherited From [[Snowflake]]
-| Name      | Type   | Mutable | Description                                                       |
-| --------- | ------ |:-------:| ----------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
-| id        | string |         | Snowflake ID for the object                                       |
-| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
+## Properties
 
-### Class Properties
-| Name      | Type    | Mutable | Description                      |
-| --------- | ------- |:-------:| -------------------------------- |
-| isPrivate | boolean |         | Whether the channel is private   |
-| type      | string  |         | The channel type (text or voice) |
+### `number` type
 
-### Class Methods
-| Prototype | Interface | Description                                                    |
-| -------- | ---- | -------------------------------------------------------------- |
-| delete() | HTTP | Deletes the channel. This cannot be undone for guild channels! |
+The channel type. See the `channelType` enumeration for a human-readable
+representation.
 
+### `string` mentionString
+
+A string that, when included in a message content, may resolve as a link to
+a channel in the official Discord client.

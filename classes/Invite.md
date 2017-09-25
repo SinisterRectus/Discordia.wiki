@@ -1,31 +1,71 @@
-#### Represents a Discord invitation for joining guilds.
+## *extends [[Container]]*
 
-### Properties Inherited From [[Container]]
-| Name   | Type   | Mutable | Description                                        |
-| ------ | ------ |:-------:| -------------------------------------------------- |
-| client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object                              |
+Represents an invitation to a Discord guild channel. Invites can be used to join
+a guild, though they are not always permanent.
 
-### Class Properties
-| Name        | Type    | Mutable | Description                                             |
-| ----------- | ------- |:-------:| ------------------------------------------------------- |
-| channelId   | string  |         | Snowflake ID of the channel for which the invite exists |
-| channelName | string  |         | Name of the channel for which the invite exists         |
-| channelType | string  |         | Type of the channel for which the invite exists         |
-| code        | string  |         | Invite identifying code                                 |
-| createdAt   | string  |         | When the invite was created                             |
-| guildId     | string  |         | Snowflake ID of the guild for which the invite exists   |
-| guildName   | string  |         | Name of the guild for which the invite exists           |
-| inviter     | User?   |         | The user that created the invite                        |
-| maxAge      | number  |         | How many seconds since creation the invite lasts        |
-| maxUses     | number  |         | How many times the invite can be used                   |
-| revoked     | boolean |    X    | Whether the invite is revoked and invalid               |
-| temporary   | boolean |         | Whether the invite grants temporary guild membership    |
-| uses        | number  |         | How many times this invite has been used                |
+## Methods
 
-### Class Methods
-| Prototype | Interface | Description                                              |
-| -------- | ---- | -------------------------------------------------------- |
-| accept() | HTTP | Joins the guild and channel for which the invite exists. |
-| delete() | HTTP | Revokes and deletes the invite.                          |
+### `delete` delete()
+Permanently deletes the invite. This cannot be undone!
 
+## Properties
+
+### `string` code
+The invite's code which can be used to identify the invite.
+
+### `string` guildId
+The Snowflake ID of the guild to which this invite belongs.
+
+### `string` guildName
+The name of the guild to which this invite belongs.
+
+### `string` channelId
+The Snowflake ID of the channel to which this belongs.
+
+### `string` channelName
+The name of the channel to which this invite belongs.
+
+### `number` channelType
+The type of the channel to which this invite belongs. Use the `channelType`
+enumeration for a human-readable representation.
+
+### `string|nil` guildIcon
+The hash for the guild's custom icon, if one is set.
+
+### `string|nil` guildSplash
+The hash for the guild's custom splash, if one is set.
+
+### `string|nil` guildIconURL
+The URL that can be used to view the guild's icon, if one is set.
+
+### `string|nil` guildSplashURL
+The URL that can be used to view the guild's splash, if one is set.
+
+### `User|nil` inviter
+The object of the user that created the inviter. This will not exist if the
+invite is a guild widget or a vanity invite.
+
+### `number|nil` uses
+How many times this invite has been used. This will not exist if the invite is
+accessed via `Client:getInvite`.
+
+### `number|nil` maxUses
+The maximum amount of times this invite can be used. This will not exist if the
+invite is accessed via `Client:getInvite`.
+
+### `number|nil` maxAge
+How long, in seconds, this invite lasts before it expires. This will not exist
+if the invite is accessed via `Client:getInvite`.
+
+### `boolean|nil` temporary
+Whether the invite grants temporary membership. This will not exist if the
+invite is accessed via `Client:getInvite`.
+
+### `string|nil` createdAt
+The date and time at which the invite was created, represented as an ISO 8601
+string plus microseconds when available. This will not exist if the invite is
+accessed via `Client:getInvite`.
+
+### `boolean|nil` revoked
+Whether the invite has been revoked. This will not exist if the invite is
+accessed via `Client:getInvite`.

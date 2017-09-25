@@ -1,19 +1,28 @@
-#### Utility that measures elapsed time with nanosecond precision.
+Used to measure an elapsed period of time. If a truthy value is passed as an
+argument, then the stopwatch will initialize in an idle state; otherwise, it
+will initialize in an active state. Although nanosecond precision is available,
+Lua can only reliably provide microsecond accuracy due to the lack of native
+64-bit integer support. Generally, milliseconds should be sufficient here.
 
-### Class Properties
-| Name         | Type   | Mutable | Description                  |
-| ------------ | ------ |:-------:| ---------------------------- |
-| hours        | number |         | Elapsed time in hours        |
-| microseconds | number |         | Elapsed time in microseconds |
-| milliseconds | number |         | Elapsed time in milliseconds |
-| minutes      | number |         | Elapsed time in minutes      |
-| nanoseconds  | number |         | Elapsed time in nanoseconds  |
-| seconds      | number |         | Elapsed time in seconds      |
+### @method stop
 
-### Class Methods
-| Prototype | Interface | Description                                           |
-| --------- | ----- | ----------------------------------------------------- |
-| pause()   | Local | Effectively pauses the stopwatch until it is resumed. |
-| restart() | Local | Sets the stopwatch's time to zero.                    |
-| resume()  | Local | Effectively resumes the stopwatch if it is paused.    |
+Effectively stops the stopwatch.
 
+### @method start
+
+Effectively starts the stopwatch.
+
+### @method reset
+
+Effectively resets the stopwatch.
+
+### @method getTime
+**Returns: **`Time
+
+Returns a new Time object that represents the currently elapsed time. This is
+useful for "catching" the current time and comparing its many forms as required.
+
+@property value: number
+
+The total number of elapsed milliseconds. If the stopwatch is running, this will
+naturally be different each time that it is accessed.

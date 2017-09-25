@@ -1,49 +1,77 @@
-#### Abstract base class for guild and private text channels.
+## *extends [[Channel]]*
 
-### Objects Accessible via [[Caches|Object caching]]
-- Messages
+Abstract base class that defines the base methods and/or properties for all
+Discord text channels.
 
-### Properties Inherited From [[Channel]]
-| Name      | Type    | Mutable | Description                      |
-| --------- | ------- |:-------:| -------------------------------- |
-| isPrivate | boolean |         | Whether the channel is private   |
-| type      | string  |         | The channel type (text or voice) |
+## Methods
 
-### Properties Inherited From [[Container]]
-| Name   | Type   | Mutable | Description                                        |
-| ------ | ------ |:-------:| -------------------------------------------------- |
-| client | Client |         | Client object to which the Discord object is known |
-| parent | *      |         | Parent Discord object                              |
+### `Message` getMessage(id)
+- id: Message ID Resolveable
 
-### Properties Inherited From [[Snowflake]]
-| Name      | Type   | Mutable | Description                                                       |
-| --------- | ------ |:-------:| ----------------------------------------------------------------- |
-| createdAt | number |         | Unix time in seconds at which the object was created by Discord   |
-| id        | string |         | Snowflake ID for the object                                       |
-| timestamp | string |         | ISO 8601 date and time at which the object was created by Discord |
+Gets a message object by ID. If the object is already cached, then the cached
+object will be returned; otherwise, an HTTP request is made.
 
-### Class Properties
-| Name           | Type     | Mutable | Description                                                   |
-| -------------- | -------- |:-------:| ------------------------------------------------------------- |
-| firstMessage   | Message  |         | The first message found in the channel via HTTP (not cached). |
-| lastMessage    | Message  |         | The last message found in the channel via HTTP (not cached).  |
-| messageCount   | number   |         | How many Messages are cached for the channel.                 |
-| messages       | function |         | Iterator for the channel's cached Messages.                   |
-| pinnedMessages | function |         | Iterator for all of the pinned messages in the channel        |
+### `Message` getFirstMessage()
+Returns the first message found in the channel, if any exist. This is not a
+cache shortcut; an HTTP request is made each time this method is called.
 
-### Methods Inherited From [[Channel]]
-| Prototype | Interface | Description                                                    |
-| -------- | ---- | -------------------------------------------------------------- |
-| delete() | HTTP | Deletes the channel. This cannot be undone for guild channels! |
+### `Message` getLastMessage()
+Returns the last message found in the channel, if any exist. This is not a
+cache shortcut; an HTTP request is made each time this method is called.
 
-### Class Methods
-| Prototype                                              | Interface | Description                                                                                      |
-| ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------ |
-| broadcastTyping()                                      | HTTP | Causes the 'User is typing...' indicator to show in the channel.                                 |
-| getMessageHistory([limit[, predicate])                 | HTTP | Returns an iterator for up to 1 to 100 (default: 50) of the most recent messages in the channel. |
-| getMessageHistoryAfter(message[, limit[, predicate]])  | HTTP | Get message history after a specific message or ID.                                              |
-| getMessageHistoryAround(message[, limit[, predicate]]) | HTTP | Get message history around a specific message or ID.                                             |
-| getMessageHistoryBefore(message[, limit[, predicate]]) | HTTP | Get message history before a specific message or ID.                                             |
-| loadMessages([limit])                                  | HTTP | Downloads 1 to 100 (default: 50) of the channel's most recent messages into the channel cache.   |
-| sendMessage(content)                                   | HTTP | Sends a message to the channel. Content is a string or table.                                    |
+### `SecondaryCache` getMessages([limit])
+- [limit]: number
 
+Returns a newly constructed cache of between 1 and 100 (default = 50) message
+objects found in the channel. While the cache will never automatically gain or
+lose objects, the objects that it contains may be updated by gateway events.
+
+### `SecondaryCache` getMessagesAfter(id[, limit])
+- id: Message ID Resolveable
+- limit: number
+
+Returns a newly constructed cache of between 1 and 100 (default = 50) message
+objects found in the channel after a specific point. While the cache will never
+automatically gain or lose objects, the objects that it contains may be updated
+by gateway events.
+
+### `SecondaryCache` getMessagesBefore(id[, limit])
+- id: Message ID Resolveable
+- limit: number
+
+Returns a newly constructed cache of between 1 and 100 (default = 50) message
+objects found in the channel before a specific point. While the cache will never
+automatically gain or lose objects, the objects that it contains may be updated
+by gateway events.
+
+### `SecondaryCache` getMessagesAround(id[, limit])
+- id: Message ID Resolveable
+- limit: number
+
+Returns a newly constructed cache of between 1 and 100 (default = 50) message
+objects found in the channel around a specific point. While the cache will never
+automatically gain or lose objects, the objects that it contains may be updated
+by gateway events.
+
+### `SecondaryCache` getPinnedMessages()
+Returns a newly constructed cache of up to 50 messages that are pinned in the
+channel. While the cache will never automatically gain or lose objects, the
+objects that it contains may be updated by gateway events.
+
+### `boolean` broadcastTyping()
+Indicates in the channel that the client's user "is typing".
+
+### @method send(content)
+- content: string|table
+
+Sends a message to the channel. If `content` is a string, then this is simply
+sent as the message content. If it is a table, more advanced formatting is
+allowed. See [[managing messages]] for more information.
+
+## Properties
+
+### `WeakCache` messages
+
+An iterable weak cache of all messages that are visible to the client. Messages
+that are not referenced elsewhere are eventually garbage collected. To access a
+message that may exist but is not cached, use `TextChannel:getMessage`.
