@@ -17,7 +17,7 @@ Visit the [[events]] page for more information.
 ## Caching and Querying Messages
 Discordia stores messages with weak references. This means that if a message is not strongly referenced somewhere, it will be cleaned up during the next garbage collection cycle. This is done so that messages can be retained while they are referenced from other locations, but volatile when memory limitations prevent messages from accumulating infinitely.
 
-Every TextChannel has a `messages` cache property associated with it. If you want to access cached messages, use the standard methods on this cache. See [[Iterables]].
+Every TextChannel has a `messages` cache property associated with it. If you want to access cached messages, use the standard methods for [[Iterable]] classes.
 
 A variety of TextChannel methods may also be used to access channel messages. See [[TextChannel]].
 
@@ -86,12 +86,13 @@ You can also use a table to format your outgoing message. Acceptable fields are 
  ```
 
 - **files** is an array of files as defined above. This can be used simultaneously with the `file` field.
+
   ```lua
   channel:send {
     files = {
-	  "lolcat.jpg",
-	  "other.txt",
-	  {"document.txt", "This is a multi-file upload."}
+      "lolcat.jpg",
+      "other.txt",
+      {"document.txt", "This is a multi-file upload."}
     }
   }
   ```
@@ -118,7 +119,7 @@ You can also use a table to format your outgoing message. Acceptable fields are 
   ```lua
   channel:send {
     content = "local foo = 'bar'",
-	code = "lua"
+    code = "lua"
   }
   ```
 

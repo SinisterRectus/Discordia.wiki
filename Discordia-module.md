@@ -7,7 +7,7 @@ The Discordia module has every module and class constructor that is intended to 
 
 ## Classes
 
-Discordia has many custom [[classes]]. Some of them are instantiated only by the library and not by users. The classes that may be safely instantiated by users are included in the Discordia module:
+Discordia has many custom classes. Some of them are instantiated only by the library and not by users. The classes that may be safely instantiated by users are included in the Discordia module:
 
 - [[Client]]
 - [[Clock]]
