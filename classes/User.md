@@ -20,7 +20,7 @@ Returns a URL that can be used to view the user's default avatar.
 
 ### `PrivateChannel` getPrivateChannel()
 Returns a private channel that can be used to communicate with the user. If the
-channel is not cached, an HTTP request is made to open one.
+channel is not cached an HTTP request is made to open one.
 
 ### `Message` send(content)
 - content: string|table
@@ -39,7 +39,7 @@ Equivalent to `User.username`.
 The name of the user. This should be between 2 and 32 characters in length.
 
 ### `string` discriminator
-The discrimator of the user. This is a 4-digit string that is used to
+The discriminator of the user. This is a 4-digit string that is used to
 discriminate the user from other users with the same username.
 
 ### `string` fullname
@@ -49,7 +49,7 @@ The user's username and discriminator concatenated by an `#`.
 The hash for the user's custom avatar, if one is set.
 
 ### `number` defaultAvatar
-The user's default avatar. See the `devaultAvatar` enumeration for a
+The user's default avatar. See the `defaultAvatar` enumeration for a
 human-readable representation.
 
 ### `string` avatarURL

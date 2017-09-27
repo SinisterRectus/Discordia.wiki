@@ -6,7 +6,7 @@ role or member in a Discord guild channel.
 ## Methods
 
 ### `boolean` delete()
-Delets the permission overwrite. This can be undone by created a new version of
+Deletes the permission overwrite. This can be undone by created a new version of
 the same overwrite.
 
 ### `Role|Member` getObject()

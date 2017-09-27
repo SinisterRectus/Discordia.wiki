@@ -23,4 +23,4 @@ Equivalent to `Date.parseSnowflake(Snowflake.id)`.
 The date and time at which this object was created by Discord, represented as
 an ISO 8601 string plus microseconds when available.
 
-Eqvuivalent to `Date.fromSnowflake(Snowflake.id):toISO()`.
+Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`.

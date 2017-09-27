@@ -92,7 +92,7 @@ Equivalent to `Member.guild:unbanUser(Member.user, reason)`
 
 ### `ArrayIterable` roles
 
-An iterable array of guild roles that the member has. This does not excplitly
+An iterable array of guild roles that the member has. This does not explicitly
 include the default everyone role. Object order is not guaranteed.
 
 ### `string` name

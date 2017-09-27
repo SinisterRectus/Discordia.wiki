@@ -11,7 +11,7 @@ available, most formats are implemented with only second precision.
 ### `number`, `number` parseISO(str)
 - str: string
 
-Converts an ISO 8601 string into a Unix time in seconds. For compatability
+Converts an ISO 8601 string into a Unix time in seconds. For compatibility
 with Discord's timestamp format, microseconds are also provided as a second
 return value.
 

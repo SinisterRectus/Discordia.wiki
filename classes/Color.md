@@ -28,12 +28,12 @@ overflow, though one component will not overflow to the next component.
 Constructs a new Color object from HSV color values. Hue is allowed to overflow
 while saturation and value are clamped to [0, 1].
 
-### `Color` fromHSL(h,, s, l)
+### `Color` fromHSL(h, s, l)
 - h: number
 - s: number
 - l: number
 
-Constructs a new Color object from HSV color values. Hue is allowed to overflow
+Constructs a new Color object from HSL color values. Hue is allowed to overflow
 while saturation and lightness are clamped to [0, 1].
 
 ## Methods

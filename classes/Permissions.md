@@ -1,88 +1,83 @@
-Wrapper for a bitfield that is more specifically used to represent Discord
-permissions. See the `permission` enumeration for acceptible permission values.
+### Permissions()
 
-### @method all
-**Returns: **`Permissions
+Wrapper for a bitfield that is more specifically used to represent Discord
+permissions. See the `permission` enumeration for acceptable permission values.
+
+## Methods
+
+### `Permissions` all()
 
 Constructs a new Permissions object that represents all has all known Discord
 permissions enabled.
 
-### @method enable
+### enable(...)
 - ...: Permissions Resolveable(s)
 
 Enables a specific permission or permissions. See the `permission` enumeration
-for acceptible permission values.
+for acceptable permission values.
 
-### @method disable
+### disable(...)
 - ...: Permissions Resolveable(s)
 
 Disables a specific permission or permissions. See the `permission` enumeration
-for acceptible permission values.
+for acceptable permission values.
 
-### @method has
+### `boolean` has(...)
 - ...: Permissions Resolveable(s)
-**Returns: **`boolean
 
 Returns whether this set has a specific permission or permissions. See the
-`permission` enumeration for acceptible permission values.
+`permission` enumeration for acceptable permission values.
 
-### @method enableAll
+### enableAll()
 
 Enables all permissions values.
 
-### @method disableAll
+### disableAll()
 
 Disables all permissions values.
 
-### @method toHex
-**Returns: **`string
+### `string` toHex()
 
 Returns the hexadecimal string that represents the permissions value.
 
-### @method toTable
-**Returns: **`table
-
+### `table` toTable()
 Returns a table that represents the permissions value, where the keys are the
 permission names and the values are `true` or `false`.
 
-### @method toArray
-**Returns: **`table
+### `table` toArray()
 
 Returns an array of the names of the permissions that this objects represents.
 
-### @method union
+### `Permissions` union(other)
 - other: Permissions
-**Returns: **`Permissions
 
 Returns a new Permissions object that contains the permissions that are in
 either `self` or `other` (bitwise OR).
 
-### @method intersection
+### `Permissions` intersection(other)
 - other: Permissions
-**Returns: **`Permissions
 
 Returns a new Permissions object that contains the permissions that are in
 both `self` and `other` (bitwise AND).
 
-### @method difference
+### `Permissions` difference(other)
 - other: Permissions
-**Returns: **`Permissions
 
 Returns a new Permissions object that contains the permissions that are not
 in `self` or `other` (bitwise XOR).
 
-### @method complement
+### `Permissions` complement(other)
 - [other]: Permissions
-**Returns: **`Permissions
 
-Returnsa new Permissions object that contains the permissions that are not in
+Returns a new Permissions object that contains the permissions that are not in
 `self`, but are in `other` (or the set of all permissions if omitted).
 
-### @method copy
-**Returns: **`Permissions
+### `Permissions` copy()
 
 Returns a new copy of the original permissions object.
 
-@property value: number
+## Properties
+
+### `number` value
 
 The raw decimal value that represents the permissions value.

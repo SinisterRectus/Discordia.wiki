@@ -99,7 +99,7 @@ Sets the guild's AFK channel.
 ### `boolean` setOwner(id)
 - id: User ID Resolveable
 
-Transfers ownership of the guild to another user. Only the current guild user
+Transfers ownership of the guild to another user. Only the current guild owner
 can do this.
 
 ### `boolean` setIcon(icon)

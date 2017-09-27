@@ -42,7 +42,7 @@ The URL that can be used to view the guild's icon, if one is set.
 The URL that can be used to view the guild's splash, if one is set.
 
 ### `User|nil` inviter
-The object of the user that created the inviter. This will not exist if the
+The object of the user that created the invite. This will not exist if the
 invite is a guild widget or a vanity invite.
 
 ### `number|nil` uses

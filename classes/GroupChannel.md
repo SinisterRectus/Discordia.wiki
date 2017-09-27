@@ -14,7 +14,7 @@ Sets the channel's name. This must be between 1 and 100 characters in length.
 ### `boolean` setIcon(icon)
 - icon: Base64 Resolveable
 
-Sets the channels's icon. To remove the icon, pass `nil`.
+Sets the channel's icon. To remove the icon, pass `nil`.
 
 ### `boolean` addRecipient(id)
 - id: User ID Resolveable
@@ -48,4 +48,4 @@ Equivalent to `User.recipients:get(User.ownerId)`.
 The hash for the channel's custom icon, if one is set.
 
 ### `string|nil` iconURL
-The URL that can be used to view the channels's icon, if one is set.
+The URL that can be used to view the channel's icon, if one is set.

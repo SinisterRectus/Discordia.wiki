@@ -62,8 +62,8 @@ allow the permissions.
 ### `boolean` disablePermissions(...)
 - ...: Permissions Resolveable(s)
 
-Disables individual permissions for this role.This does not necessarily fully
-allow the permissions.
+Disables individual permissions for this role. This does not necessarily fully
+disallow the permissions.
 
 ### `boolean` enableAllPermissions()
 Enables all permissions for this role. This does not necessarily fully
@@ -71,7 +71,7 @@ allow the permissions.
 
 ### `boolean` disableAllPermissions()
 Disables all permissions for this role. This does not necessarily fully
-allow the permissions.
+disallow the permissions.
 
 ### `Color` getColor()
 
@@ -98,7 +98,7 @@ Whether this role is managed by some integration or bot inclusion.
 
 ### `string` name
 
-The name of the role. This shoud be between 1 and 100 characters in length.
+The name of the role. This should be between 1 and 100 characters in length.
 
 ### `number` position
 
