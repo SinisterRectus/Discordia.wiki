@@ -23,7 +23,7 @@ Pins the message in the channel.
 ### `boolean` unpin()
 Unpins the message in the channel.
 
-### `boolean` removeReaction(emoji)
+### `boolean` addReaction(emoji)
 - emoji: Emoji Resolveable
 
 Adds a reaction to the message. Note that this does not return the new reaction
