@@ -92,9 +92,9 @@ according to the `==` operator. The key is returned if a match is found.
 
 ### `table `table.slice(tbl[, start, stop, step])
 - tbl: table
-- [start]: number
-- [stop]: number
-- [step]: number
+- start: number
+- stop: number
+- step: number
 
 Returns a new table that is a slice of the original, defined by the start and
 stop bounds and the step size. Default start, stop, and step values are
@@ -104,7 +104,7 @@ stop bounds and the step size. Default start, stop, and step values are
 
 ### `table` string.split(str[, delim])
 - str: string
-- [delim]: string
+- delim: string
 
 Splits a string into a table of specifically delimited sub-strings. If the
 delimiter is omitted or empty, the string is split into a table of characters.
@@ -118,8 +118,8 @@ of the original string.
 ### `string` string.pad(str, len[, align, pattern])
 - str: string
 - len: number
-- [align]: string
-- [pattern]: string
+- align: string
+- pattern: string
 
 Returns a new string that is padded up to the desired length. The alignment,
 either `left`, `right`, or `center` with `left` being the default, defines the
@@ -128,17 +128,17 @@ placement of the original string. The default pattern is a single space.
 ### `boolean` string.startswith(str, pattern[, plain])
 - str: string
 - pattern: string
-- [plain]: boolean
+- plain: boolean
 
-Returns whether a string starts swith a specified sub-string or pattern. The
+Returns whether a string starts with a specified sub-string or pattern. The
 `plain` parameter is the same as that used in Lua's `string.find`.
 
 ### `boolean` string.endswith(str, pattern[, plain])
 - str: string
 - pattern: string
-- [plain]: boolean
+- plain: boolean
 
-Returns whether a string ends swith a specified sub-string or pattern. The
+Returns whether a string ends with a specified sub-string or pattern. The
 `plain` parameter is the same as that used in Lua's `string.find`.
 
 ### `number` string.levenshtein(str1, str2)
@@ -146,12 +146,12 @@ Returns whether a string ends swith a specified sub-string or pattern. The
 - str2: string
 
 Returns the Levenshtein distance between two strings. A higher number indicates
-a greter distance.
+a greater distance.
 
 ### `string` string.random(len[, min, max])
 - len: number
-- [min]: number
-- [max]: number
+- min: number
+- max: number
 
 Returns a string of random characters with the specified length. If provided,
 the min and max bounds cannot be outside 0 to 255. Use 32 to 126 for printable
@@ -170,7 +170,7 @@ the bounds, the same number is returned.
 
 ### `number` math.round(n[, digits])
 - n: number
-- [digits]: number
+- digits: number
 
 Returns a number that is rounded to the nearest defined digit. The nearest
 integer is returned if the digit is omitted. Negative values can be used for
