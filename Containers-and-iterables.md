@@ -111,7 +111,7 @@ local role = guild.roles:find(fn) -- get by predicate
 
 #### Accessing Many Objects
 ```lua
-for id, role in pairs(guilds.roles) do
+for id, role in pairs(guild.roles) do
 	print(id, role.name) -- iterate all roles
 end
 
@@ -120,7 +120,7 @@ for role in guild.roles:iter() do
 end
 
 for role in guild.roles:findAll(fn) do
-	print(role.name, role.color) -- iterate some roles
+	print(role.name, role.color) -- iterate through some roles
 end
 
 local roles = roles:toArray() -- get an array of roles
