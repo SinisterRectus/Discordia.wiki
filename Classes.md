@@ -155,7 +155,7 @@ print(class.isSubclass(Channel, Channel)) -- true
 ```
 
 ### isInstance
-Function that returns true of the first argument (an object) is an instance of the second argument (a class). Note that inheritance is considered.
+Function that returns true if the first argument (an object) is an instance of the second argument (a class). Note that inheritance is considered.
 
 ```lua
 local channel = TextChannel(...)
