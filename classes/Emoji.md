@@ -1,4 +1,4 @@
-## **extends [[Snowflake]]*]]*
+## *extends [[Snowflake]]*
 
 Represents a custom emoji object usable in message content and reactions.
 Standard unicode emojis do not have a class; they are just strings.
