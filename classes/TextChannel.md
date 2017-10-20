@@ -61,7 +61,7 @@ objects that it contains may be updated by gateway events.
 ### `boolean` broadcastTyping()
 Indicates in the channel that the client's user "is typing".
 
-### @method send(content)
+### `Message` send(content)
 - content: string|table
 
 Sends a message to the channel. If `content` is a string, then this is simply
