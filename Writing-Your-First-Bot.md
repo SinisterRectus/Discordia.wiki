@@ -7,6 +7,7 @@ This tutorial assumes that you already know how to use the Lua programming langu
 - https://www.lua.org/about.html - More about the Lua language
 - http://lua-users.org/wiki/LuaTutorial - Introductory tutorial
 - http://lua-users.org/wiki/TutorialDirectory - Main directory for the tutorial above
+- https://www.tutorialspoint.com/lua/ - Contains all the basics and some extra
 - https://www.lua.org/pil/contents.html - *Programming In Lua* textbook. The first version is available for free online.
 - https://www.lua.org/manual/5.1/ - Lua reference manual most relevant to Luvit
 - https://luvit.io/ - Luvit's website
