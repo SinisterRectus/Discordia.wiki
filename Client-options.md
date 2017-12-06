@@ -17,7 +17,7 @@ The options table and the fields in it are all optional. Accepted fields are:
 | ----------------|-----------------|----------------------------------------------------------------------------------------|
 | routeDelay      | 300             | Minimum time in milliseconds to wait between HTTP requests per-route                   |
 | maxRetries      | 5               | The maximum number of retries to attempt after an HTTP request fails                   |
-| shardCount      | 0               | The number of shards to run on the client (0 signals to use the recommended count)     |
+| shardCount      | 0               | The total number of shards the application is using (0 signals to use the recommended count)     |
 | firstShard      | 0               | The ID of the first shard to run on the client (0 is the minimum)                      |
 | lastShard       | -1              | The ID of the last shard to run on the client (-1 signals to use `shardCount - 1`)     |
 | largeThreshold  | 100             | Limit to how many members are initially fetched per-guild on start-up                  |
