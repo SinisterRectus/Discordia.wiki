@@ -165,7 +165,7 @@ is the number of days to consider when purging messages, up to 7.
 
 ### `boolean` unbanUser(id[, reason])
 - id: User ID Resolveable
-- [reason]: string
+- reason: string
 
 Unbans a user/member from the guild with an optional reason.
 
