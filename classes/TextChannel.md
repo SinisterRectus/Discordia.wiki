@@ -20,7 +20,7 @@ Returns the last message found in the channel, if any exist. This is not a
 cache shortcut; an HTTP request is made each time this method is called.
 
 ### `SecondaryCache` getMessages([limit])
-- [limit]: number
+- limit: number
 
 Returns a newly constructed cache of between 1 and 100 (default = 50) message
 objects found in the channel. While the cache will never automatically gain or
