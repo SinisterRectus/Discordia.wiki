@@ -24,6 +24,8 @@ All Lua files have the extension `.lua`. In the same directory where you install
 
 ## Step 4: Start Creating Your first Code
 
+## Please format this correctly, I do not know how to, Thanks!
+
 
 ``These are your `dependencies` do not delete these.
 local discordia = require('discordia')
