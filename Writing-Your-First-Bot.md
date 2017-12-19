@@ -22,8 +22,33 @@ Any text editor will work, but simple ones like Notepad on Windows may not be su
 
 All Lua files have the extension `.lua`. In the same directory where you installed Luvit earlier, make a new file with the name `bot.lua` and open it with the text editor you installed above. The name can be anything, but we'll use "bot" for simplicity.
 
-## Step 4: TODO
+## Step 4: Start Creating Your first Code
 
-----
+>
+# These are your `dependencies` do not delete these.
+local discordia = require('discordia')
+local client = discordia.Client()
+
+# This signs in to your bot and checks the token and if its valid, It will print that you are logged into Your bots username
+client:on('ready', function()
+	print('Logged in as '.. client.user.username)
+end)
+
+# This is the command that will create your first message, You can change "!ping" and "Pong!"
+client:on('messageCreate', function(message)
+	if message.content == '!ping' then
+		message.channel:send('Pong!')
+	end
+end)
+
+# This is what logs in to your bot, replace "TOKEN" with your bot's token :D
+client:run('Bot TOKEN')
+> 
+
+After doing this go into your folder/area with your Bot's file and type 
+"Luvit (FILENAME).lua"
+Windows PowerShell does not load commands from the current location by default. Instead Type
+ ".\luvit (FILENAME).lua"
+
 
 Prev: [[Installing Discordia]]
