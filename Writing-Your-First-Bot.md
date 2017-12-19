@@ -29,19 +29,19 @@ All Lua files have the extension `.lua`. In the same directory where you install
 local discordia = require('discordia')
 local client = discordia.Client()
 
-# This signs in to your bot and checks the token and if its valid, It will print that you are logged into Your bots username
+This signs in to your bot and checks the token and if its valid, It will print that you are logged into Your bots username
 client:on('ready', function()
 	print('Logged in as '.. client.user.username)
 end)
 
-# This is the command that will create your first message, You can change "!ping" and "Pong!"
+This is the command that will create your first message, You can change "!ping" and "Pong!"
 client:on('messageCreate', function(message)
 	if message.content == '!ping' then
 		message.channel:send('Pong!')
 	end
 end)
 
-# This is what logs in to your bot, replace "TOKEN" with your bot's token :D
+This is what logs in to your bot, replace "TOKEN" with your bot's token :D
 client:run('Bot TOKEN')``
 
 After doing this go into your folder/area with your Bot's file and type 
