@@ -24,8 +24,8 @@ All Lua files have the extension `.lua`. In the same directory where you install
 
 ## Step 4: Start Creating Your first Code
 
->
-# These are your `dependencies` do not delete these.
+
+``These are your `dependencies` do not delete these.
 local discordia = require('discordia')
 local client = discordia.Client()
 
@@ -42,8 +42,7 @@ client:on('messageCreate', function(message)
 end)
 
 # This is what logs in to your bot, replace "TOKEN" with your bot's token :D
-client:run('Bot TOKEN')
-> 
+client:run('Bot TOKEN')``
 
 After doing this go into your folder/area with your Bot's file and type 
 "Luvit (FILENAME).lua"
