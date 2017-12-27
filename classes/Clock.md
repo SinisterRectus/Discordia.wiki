@@ -7,8 +7,8 @@ rather than an arbitrary interval.
 
 ## Methods
 
-### start(utc)
-- [utc]: boolean
+### start([utc])
+- utc: boolean
 
 Starts the main loop for the clock. If a truthy argument is passed, then UTC
 time is used; otherwise, local time is used. As the clock ticks, an event is
