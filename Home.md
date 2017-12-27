@@ -17,7 +17,7 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 
 ### Experienced
 - [[Asynchronous programming]] - TODO
-- [[Executing Lua with your bot]] - TODO
+- [[Executing Lua with your bot]]
 
 ## Topics
 - [[Discordia module]]
