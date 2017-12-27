@@ -13,7 +13,7 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 ### Beginner
 - [[Setting up a Discord application]] - TODO
 - [[Installing Discordia]]
-- [[Writing Your First Bot]] - TODO
+- [[Writing Your First Bot]]
 
 ### Experienced
 - [[Asynchronous programming]] - TODO
