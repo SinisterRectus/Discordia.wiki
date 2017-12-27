@@ -22,8 +22,8 @@ becomes
  
 To help out later, we will define a helper function that will wrap text in a markdown code block: 
 ```lua 
-local function code(str) 
-  return string.format('```%s```', str) 
+local function code(str, msg) 
+  return msg.channel:send('```' .. str .. '```') 
 end 
 ``` 
  
@@ -55,7 +55,7 @@ local function exec(arg, msg)
   if msg.author ~= msg.client.owner then return end 
  
   local fn, syntaxError = load(arg) -- load the code 
-  if not fn then return msg:reply(code(syntaxError)) -- handle syntax errors 
+  if not fn then return code(syntaxError, msg) end -- handle syntax errors 
  
 end 
 ``` 
@@ -68,10 +68,10 @@ local function exec(arg, msg)
   if msg.author ~= msg.client.owner then return end 
  
   local fn, syntaxError = load(arg) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  if not fn then return code(syntaxError, msg) end 
  
   local success, runtimeError = pcall(fn) -- run the code 
-  if not success then return msg:reply(code(runtimeError)) end -- handle runtime errors 
+  if not success then return code(runtimeError, msg) end -- handle runtime errors 
  
 end 
 ``` 
@@ -93,16 +93,13 @@ local function exec(arg, msg)
   local sandbox = setmetatable({ }, { __index = _G }) -- create a sandbox environment 
  
   local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  if not fn then return code(syntaxError, msg) 
  
   local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  if not success then return code(runtimeError, msg) end 
  
 end 
 ``` 
- 
-Discordia has a `table.copy` function. Here, it is used to make a shallow copy of the current global environment `_G`. 
- 
 Of course, you can customize your environment to include or exclude certain features. For example, you might want to excluse the `os` library: 
  
 ```lua 
@@ -115,10 +112,10 @@ local function exec(arg, msg)
   sandbox.os = { } -- remove features if necessary 
  
   local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  if not fn then return code(syntaxError, msg) end 
  
   local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  if not success then return code(runtimeError, msg) end 
  
 end 
 ``` 
@@ -135,10 +132,10 @@ local function exec(arg, msg)
   sandbox.message = msg -- add features if necessary 
  
   local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  if not fn then return code(syntaxError, msg) end 
  
   local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  if not success then return code(runtimeError, msg) end 
  
 end 
 ``` 
@@ -163,10 +160,10 @@ local function exec(arg, msg)
   end) 
  
   local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  if not fn then return code(syntaxError, msg) end
  
   local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  if not success then return code(runtimeError, msg) end 
  
 end 
 ``` 
@@ -187,10 +184,10 @@ local function exec(arg, msg)
   sandbox.message = msg 
  
   local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  if not fn then return code(syntaxError, msg) end
  
   local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  if not success then return code(runtimeError, msg) end 
  
 end 
 ``` 
@@ -247,10 +244,10 @@ local function exec(arg, msg)
   end 
  
   local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  if not fn then return code(syntaxError, msg) end
  
   local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  if not success then return code(runtimeError, msg) end 
  
 end 
 ``` 
@@ -283,12 +280,12 @@ local function exec(arg, msg)
   if not success then return msg:reply(code(runtimeError)) end 
  
   lines = table.concat(lines, '\n') -- bring all the lines together 
-  return msg:reply(code(lines)) -- and send them as a message reply 
+  return code(lines, msg) -- and send them as a message reply 
  
 end 
 ``` 
  
-### Stripping Input and Outpot 
+### Stripping Input and Output 
  
 What if you have a lot of code to input? Sometimes it's easier to put it into a code block, but Lua cannot interpret markdown code blocks. You have to strip the markdown characters from the content before running the code: 
  
@@ -320,7 +317,7 @@ local function exec(arg, msg)
   if not success then return msg:reply(code(runtimeError)) end 
  
   lines = table.concat(lines, '\n') -- bring all the lines together 
-  return msg:reply(code(lines)) -- and send them as a message reply 
+  return code(lines, msg) -- and send them as a message reply 
  
 end 
 ``` 
@@ -360,13 +357,11 @@ local function exec(arg, msg)
     lines = lines:sub(1, 1990) 
   end 
  
-  return msg:reply(code(lines)) 
+  return code(lines, msg) 
  
 end 
 ``` 
  
 ---- 
  
-You now should have enough information to set up your own Lua code executor in your Discordia bot. Hopefully this tutorial was informative. Thanks for reading. 
-File contents are unchanged.
-Added Lua exec tutorial
+You now should have enough information to set up your own Lua code executor in your Discordia bot. Hopefully this tutorial was informative. Thanks for reading.
