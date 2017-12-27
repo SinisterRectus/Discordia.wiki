@@ -8,6 +8,7 @@ this is where all Discord bots and OAuth applications are are born.
 ### Step 2: Create your first Application
 - Click **New App**
 - Enter your Application's name under **App Name**  
+
 Redirect URI, Description, and App Icon can be ignored for now and editted later. Redirect URI and Description can be ignored entirely as it is for Discord OAuth
 App Icon will be the avatar for your bot, whilst App Name will be the original username for your bot.  
 
