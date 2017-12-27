@@ -23,33 +23,39 @@ Any text editor will work, but simple ones like Notepad on Windows may not be su
 All Lua files have the extension `.lua`. In the same directory where you installed Luvit earlier, make a new file with the name `bot.lua` and open it with the text editor you installed above. The name can be anything, but we'll use "bot" for simplicity.
 
 ## Step 4: Start Creating Your first Code
-
-## Please format this correctly, I do not know how to, Thanks!
-
-
-``These are your `dependencies` do not delete these.
+**These are your `dependencies` do not delete these.**
+```lua
 local discordia = require('discordia')
 local client = discordia.Client()
+```
 
-This signs in to your bot and checks the token and if its valid, It will print that you are logged into Your bots username
+
+This will print that your token has been authenticated and the discord gateway has been connected.
+```lua
 client:on('ready', function()
+	-- client.user is the path for your bot
 	print('Logged in as '.. client.user.username)
 end)
+```
 
-This is the command that will create your first message, You can change "!ping" and "Pong!"
+
+This is the method that will create your first command.
+```lua
 client:on('messageCreate', function(message)
 	if message.content == '!ping' then
 		message.channel:send('Pong!')
 	end
 end)
+```
 
-This is what logs in to your bot, replace "TOKEN" with your bot's token :D
-client:run('Bot TOKEN')``
 
-After doing this go into your folder/area with your Bot's file and type 
-"Luvit (FILENAME).lua"
-Windows PowerShell does not load commands from the current location by default. Instead Type
- ".\luvit (FILENAME).lua"
+This is what Authenticates your bot with the Discord Gateway and discordia, replace `TOKEN` with your bot's token
+```lua
+client:run('Bot TOKEN')
+```
 
+## Step 5: Starting up your bot
+After doing this go into your folder/area with your `bot.lua` file and type  
+`luvit bot.lua`
 
 Prev: [[Installing Discordia]]
