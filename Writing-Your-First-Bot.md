@@ -58,4 +58,6 @@ client:run('Bot TOKEN')
 After doing this go into your folder/area with your `bot.lua` file and type  
 `luvit bot.lua`
 
+----
+
 Prev: [[Installing Discordia]]
