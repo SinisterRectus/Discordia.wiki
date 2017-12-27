@@ -87,8 +87,8 @@ Constructs a new Date object from a Unix time in microseconds.
 ## Methods
 
 ### `string` toISO([sep, tz])
-- [sep]: string
-- [tz]: string
+- sep: string
+- tz: string
 
 Returns an ISO 8601 string that represents the stored date and time. If `sep`
 and `tz` are both provided, then they are used as a custom separator and
