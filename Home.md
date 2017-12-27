@@ -29,7 +29,7 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 - [[Managing messages]]
 - [[Managing permissions]] - TODO
 - [[Input resolution]] - TODO
-- [[Errors and logging]] - TODO
+- [[Errors and logging]]
 - [[Extensions]]
 - [[Sharding]] - TODO
 - [[Voice]] - TODO
