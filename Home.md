@@ -12,8 +12,8 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 
 ### Beginner
 - [[Setting up a Discord application]] - TODO
-- [[Installing Discordia]]
 - [[Writing Your First Bot]]
+- [[Installing Discordia]]
 
 ### Experienced
 - [[Asynchronous programming]] - TODO
