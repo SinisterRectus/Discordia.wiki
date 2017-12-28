@@ -18,15 +18,6 @@ becomes
  
 ## Dynamic Execution 
  
-### Setting Up 
- 
-To help out later, we will define a helper function that will wrap text in a markdown code block: 
-```lua 
-local function code(str, msg) 
-  return msg.channel:send('```' .. str .. '```') 
-end 
-``` 
- 
 ### Early Filtering 
  
 Let's say you have a function that takes Lua code `arg` to execute and the corresponding message object `msg` as arguments. The first thing you want to do is filter some situations: 
@@ -34,8 +25,8 @@ Let's say you have a function that takes Lua code `arg` to execute and the corre
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end -- make sure arg exists 
-  if msg.author ~= msg.client.owner then return end -- restrict to owner only 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner 
  
 end 
 ``` 
@@ -51,11 +42,11 @@ As documented, `load` returns a function if it was successful, or a syntax error
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner
  
-  local fn, syntaxError = load(arg) -- load the code 
-  if not fn then return code(syntaxError, msg) end -- handle syntax errors 
+  local fn, syntax_err = load(arg) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
 end 
 ``` 
@@ -64,14 +55,14 @@ If a syntax error is discovered, it can be sent as a reply to the Discord messag
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner 
+
+  local fn, syntax_err = load(arg) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local fn, syntaxError = load(arg) 
-  if not fn then return code(syntaxError, msg) end 
- 
-  local success, runtimeError = pcall(fn) -- run the code 
-  if not success then return code(runtimeError, msg) end -- handle runtime errors 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors
  
 end 
 ``` 
@@ -82,21 +73,22 @@ This is actually enough information to execute Lua code, but there are probably 
  
 ### Function Environments 
  
-Without getting into excessive detail, Lua functions have an environment that contains all of the variables that the function can "see". The default environment for a function created by `load` is a sandboxed standard Lua global environment with nothing special; no Luvit or Discordia features. In order to have advanced functionality, you wil need to define a custom environment table. 
+Without getting into excessive detail, Lua functions have an environment that contains all of the variables that the function can "see". The default environment for a function created by `load` is a sandboxed standard Lua global environment with nothing special; no Luvit or Discordia features. In order to have advanced functionality, you wil need to define a custom environment table.   
+**Using table.copy requires that discordia.extentions() has been called**
  
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner
  
-  local sandbox = setmetatable({ }, { __index = _G }) -- create a sandbox environment 
+  local sandbox = table.copy(_G) -- create a sandbox environment 
+
+  local fn, syntax_err = load(arg) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox) 
-  if not fn then return code(syntaxError, msg) 
- 
-  local success, runtimeError = pcall(fn) 
-  if not success then return code(runtimeError, msg) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
  
 end 
 ``` 
@@ -105,17 +97,17 @@ Of course, you can customize your environment to include or exclude certain feat
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner 
  
-  local sandbox = setmetatable({ }, { __index = _G }) 
-  sandbox.os = { } -- remove features if necessary 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
+  sandbox.os = { } -- remove global features if necessary 
+  
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return code(syntaxError, msg) end 
- 
-  local success, runtimeError = pcall(fn) 
-  if not success then return code(runtimeError, msg) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
  
 end 
 ``` 
@@ -125,17 +117,17 @@ Or you might want to add Discordia objects:
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner 
  
-  local sandbox = setmetatable({ }, { __index = _G }) 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
   sandbox.message = msg -- add features if necessary 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return code(syntaxError, msg) end 
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local success, runtimeError = pcall(fn) 
-  if not success then return code(runtimeError, msg) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
  
 end 
 ``` 
@@ -149,21 +141,21 @@ One thing you might have noticed is that `print` will print strings to your Lua 
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner
  
-  local sandbox = setmetatable({ }, { __index = _G }) 
-  sandbox.message = msg 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
+  sandbox.message = msg -- add features if necessary 
  
-  sandbox.print = function(...) -- don't do this 
-    msg:reply(...) 
+  sandbox.print = function(...) 
+    msg:reply(...) -- don't do this, this will create a new message for every print() called in the code
   end) 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return code(syntaxError, msg) end
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local success, runtimeError = pcall(fn) 
-  if not success then return code(runtimeError, msg) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors  
  
 end 
 ``` 
@@ -175,19 +167,19 @@ To do this takes some trickery. First, you need a place to collect all the print
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner
  
   local lines = {} -- this is where our printed lines will collect 
  
-  local sandbox = setmetatable({ }, { __index = _G }) 
-  sandbox.message = msg 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
+  sandbox.message = msg -- add features if necessary 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return code(syntaxError, msg) end
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local success, runtimeError = pcall(fn) 
-  if not success then return code(runtimeError, msg) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
  
 end 
 ``` 
@@ -195,7 +187,7 @@ end
 Now you need to re-define `print` so that instead of printing to the console, it dumps its lines to the `lines` table. We can use a helper function to do this: 
  
 ```lua 
-local function printLine(...) 
+local function dumpline(...) 
   local ret = {} 
   for i = 1, select('#', ...) do 
     local arg = tostring(select(i, ...)) 
@@ -210,12 +202,12 @@ This function simulates the behavior of Lua's print function. It takes a variabl
 You can do the same thing for Luvit's pretty-print function: 
  
 ```lua 
-local pp = require('pretty-print') 
+local pretty = require('pretty-print') 
  
-local function prettyLine(...) 
+local function pretty_dumpline(...) 
   local ret = {} 
   for i = 1, select('#', ...) do 
-    local arg = pp.strip(pp.dump(select(i, ...))) 
+    local arg = pretty.strip(pretty.dump(select(i, ...))) 
     table.insert(ret, arg) 
   end 
   return table.concat(ret, '\t') 
@@ -227,27 +219,27 @@ These can now be used to populate your `lines` table when ever `print` or `p` ar
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner 
  
-  local lines = {} 
+  local lines = {} -- this is where our printed lines will collect 
  
-  local sandbox = setmetatable({ }, { __index = _G }) 
-  sandbox.message = msg 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
+  sandbox.message = msg -- add features if necessary 
  
   sandbox.print = function(...) -- intercept printed lines with this 
-    table.insert(lines, printLine(...)) 
+    table.insert(lines, dumpline(...)) 
   end 
  
   sandbox.p = function(...) -- intercept pretty-printed lines with this 
-    table.insert(lines, prettyLine(...)) 
+    table.insert(lines, pretty_dumpline(...)) 
   end 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return code(syntaxError, msg) end
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local success, runtimeError = pcall(fn) 
-  if not success then return code(runtimeError, msg) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
  
 end 
 ``` 
@@ -257,27 +249,25 @@ After the table has been filled, you need to concatenate the lines and send them
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner
  
-  local lines = {} 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
+  sandbox.message = msg -- add features if necessary 
  
-  local sandbox = setmetatable({ }, { __index = _G }) 
-  sandbox.message = msg 
- 
-  sandbox.print = function(...) 
-    table.insert(lines, printLine(...)) 
+  sandbox.print = function(...) -- intercept printed lines with this 
+    table.insert(lines, dumpline(...)) 
   end 
  
-  sandbox.p = function(...) 
-    table.insert(lines, prettyLine(...)) 
+  sandbox.p = function(...) -- intercept pretty-printed lines with this 
+    table.insert(lines, pretty_dumpline(...)) 
   end 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
  
   lines = table.concat(lines, '\n') -- bring all the lines together 
   return code(lines, msg) -- and send them as a message reply 
@@ -292,76 +282,130 @@ What if you have a lot of code to input? Sometimes it's easier to put it into a 
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner
  
-  arg = arg:gsub('```\n?', '') -- strip markdown codeblocks 
+  arg = arg:match('```l?u?a?\n(.+)```') -- strip markdown codeblocks 
  
-  local lines = {} 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
+  sandbox.message = msg -- add features if necessary 
  
-  local sandbox = setmetatable({ }, { __index = _G }) 
-  sandbox.message = msg 
- 
-  sandbox.print = function(...) 
-    table.insert(lines, printLine(...)) 
+  sandbox.print = function(...) -- intercept printed lines with this 
+    table.insert(lines, dumpline(...)) 
   end 
  
-  sandbox.p = function(...) 
-    table.insert(lines, prettyLine(...)) 
+  sandbox.p = function(...) -- intercept pretty-printed lines with this 
+    table.insert(lines, pretty_dumpline(...)) 
   end 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
  
   lines = table.concat(lines, '\n') -- bring all the lines together 
-  return code(lines, msg) -- and send them as a message reply 
+  return msg:reply({ code = true, content = lines }) -- and send them as a message reply 
  
 end 
 ``` 
  
-What if the output is greater than the default Discord message length of 2000 characters? You'll probably want to handle this, since sometimes code output can become lengthy. You can either split it into multiple messages or just truncate it like so: 
+What if the output is greater than the default Discord message length of 2000 characters? You'll probably want to handle this, since sometimes code output can become lengthy. You can either split it into multiple messages, truncate it or spit to a file which can be read: 
  
 ```lua 
 local function exec(arg, msg) 
  
-  if not arg then return end 
-  if msg.author ~= msg.client.owner then return end 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner
  
-  arg = arg:gsub('```\n?', '') -- strip markdown codeblocks 
+  arg = arg:match('```l?u?a?\n(.+)```') -- strip markdown codeblocks 
  
-  local lines = {} 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
+  sandbox.message = msg -- add features if necessary 
  
-  local sandbox = setmetatable({ }, { __index = _G }) 
-  sandbox.message = msg 
- 
-  sandbox.print = function(...) 
-    table.insert(lines, printLine(...)) 
+  sandbox.print = function(...) -- intercept printed lines with this 
+    table.insert(lines, dumpline(...)) 
   end 
  
-  sandbox.p = function(...) 
-    table.insert(lines, prettyLine(...)) 
+  sandbox.p = function(...) -- intercept pretty-printed lines with this 
+    table.insert(lines, pretty_dumpline(...)) 
   end 
  
-  local fn, syntaxError = load(arg, 'DiscordBot', 't' sandbox) 
-  if not fn then return msg:reply(code(syntaxError)) 
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
  
-  local success, runtimeError = pcall(fn) 
-  if not success then return msg:reply(code(runtimeError)) end 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
  
-  lines = table.concat(lines, '\n') 
- 
-  if #lines > 1990 then -- truncate long messages 
-    lines = lines:sub(1, 1990) 
-  end 
- 
-  return code(lines, msg) 
+  lines = table.concat(lines, '\n') -- bring all the lines together 
+
+  if #lines > 1990 then -- test if lines is too big
+    return msg:reply({ content = 'Execution Output was too large!', file = { 'large execution.txt', lines } }) -- throw it out via file
+  else
+    return msg:reply({ code = true, content = lines })-- and send them as a message reply
+  end
  
 end 
 ``` 
  
+### Full Code
+Using this requires that discordia.extentions() has been called
+```lua
+local pretty = require('pretty-print') 
+ 
+local function pretty_dumpline(...) 
+  local ret = {} 
+  for i = 1, select('#', ...) do 
+    local arg = pretty.strip(pretty.dump(select(i, ...))) 
+    table.insert(ret, arg) 
+  end 
+  return table.concat(ret, '\t') 
+end 
+
+local function dumpline(...) 
+  local ret = {} 
+  for i = 1, select('#', ...) do 
+    local arg = tostring(select(i, ...)) 
+    table.insert(ret, arg) 
+  end 
+  return table.concat(ret, '\t') 
+end 
+
+local function exec(arg, msg) 
+ 
+  if not arg then return end -- make sure code was provided
+  if msg.author ~= msg.client.owner then return end -- restrict this to only the bot owner
+ 
+  arg = arg:match('```l?u?a?\n(.+)```') -- strip markdown codeblocks 
+ 
+  local sandbox = table.copy(_G) -- create a sandbox environment  
+  sandbox.message = msg -- add features if necessary 
+ 
+  sandbox.print = function(...) -- intercept printed lines with this 
+    table.insert(lines, dumpline(...)) 
+  end 
+ 
+  sandbox.p = function(...) -- intercept pretty-printed lines with this 
+    table.insert(lines, pretty_dumpline(...)) 
+  end 
+ 
+  local fn, syntax_err = load(arg, 'Lua Execution', 't', sandbox) -- load the code as a lua function
+  if not fn then return msg:reply({ code = true, content = syntax_err }) end -- handle syntax errors 
+ 
+  local success, runtime_err = pcall(fn) -- run the code
+  if not success then return msg:reply({ code = true, content = runtime_err }) end -- handle runtime errors 
+ 
+  lines = table.concat(lines, '\n') -- bring all the lines together 
+
+  if #lines > 1990 then -- test if lines is too big
+    return msg:reply({ content = 'Execution Output was too large!', file = { 'large execution.txt', lines } }) -- throw it out via file
+  else
+    return msg:reply({ code = true, content = lines })-- and send them as a message reply
+  end
+ 
+end 
+```
+
 ---- 
  
 You now should have enough information to set up your own Lua code executor in your Discordia bot. Hopefully this tutorial was informative. Thanks for reading.
