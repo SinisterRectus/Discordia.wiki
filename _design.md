@@ -1,4 +1,6 @@
-Technical limitations and popular voting has narrowed down the voice UI style to three options. Basically, a decision has to be made between B and D. Style C may be added with or without B or D.
+Technical limitations and popular voting has narrowed down the voice UI style to three options. Basically, a decision has to be made between B and D.
+
+----
 
 ### B
 - channel:join sends join request and returns without waiting
