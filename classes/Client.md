@@ -14,8 +14,9 @@ at any time.
 
 ## Methods
 
-## run(token)
+## run(token[, presence])
 - token: string
+- presence: table
 
 Authenticates the current user via HTTPS and launches as many WSS gateway
 shards as are required or requested. By using coroutines that are automatically
