@@ -23,7 +23,7 @@ becomes
 To help out later, we will define a helper function that will wrap text in a markdown code block:
 ```lua
 local function code(str)
-return string.format('```\n%s```', str)
+    return string.format('```\n%s```', str)
 end
 ```
 
@@ -34,8 +34,8 @@ Let's say you have a function that takes Lua code `arg` to execute and the corre
 ```lua
 local function exec(arg, msg)
 
-if not arg then return end -- make sure arg exists
-if msg.author ~= msg.client.owner then return end -- restrict to owner only
+    if not arg then return end -- make sure arg exists
+    if msg.author ~= msg.client.owner then return end -- restrict to owner only
 
 end
 ```
@@ -51,27 +51,27 @@ As documented, `load` returns a function if it was successful, or a syntax error
 ```lua
 local function exec(arg, msg)
 
-if not arg then return end
-if msg.author ~= msg.client.owner then return end
+    if not arg then return end
+    if msg.author ~= msg.client.owner then return end
 
-local fn, syntaxError = load(arg) -- load the code
-if not fn then return msg:reply(code(syntaxError)) -- handle syntax errors end
+    local fn, syntaxError = load(arg) -- load the code
+    if not fn then return msg:reply(code(syntaxError)) -- handle syntax errors end
 
-end
-```
-If a syntax error is discovered, it can be sent as a reply to the Discord message. If the function is created, we can execute the code that it represents:
+    end
+    ```
+    If a syntax error is discovered, it can be sent as a reply to the Discord message. If the function is created, we can execute the code that it represents:
 
-```lua
-local function exec(arg, msg)
+    ```lua
+    local function exec(arg, msg)
 
-if not arg then return end
-if msg.author ~= msg.client.owner then return end
+    if not arg then return end
+    if msg.author ~= msg.client.owner then return end
 
-local fn, syntaxError = load(arg)
-if not fn then return msg:reply(code(syntaxError)) end
+    local fn, syntaxError = load(arg)
+    if not fn then return msg:reply(code(syntaxError)) end
 
-local success, runtimeError = pcall(fn) -- run the code
-if not success then return msg:reply(code(runtimeError)) end -- handle runtime errors
+    local success, runtimeError = pcall(fn) -- run the code
+    if not success then return msg:reply(code(runtimeError)) end -- handle runtime errors
 
 end
 ```
@@ -87,16 +87,16 @@ Without getting into excessive detail, Lua functions have an environment that co
 ```lua
 local sandbox = {}
 
-local function exec(arg, msg)
+    local function exec(arg, msg)
 
-if not arg then return end
-if msg.author ~= msg.client.owner then return end
+    if not arg then return end
+    if msg.author ~= msg.client.owner then return end
 
-local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-if not fn then return msg:reply(code(syntaxError)) end
+    local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
+    if not fn then return msg:reply(code(syntaxError)) end
 
-local success, runtimeError = pcall(fn)
-if not success then return msg:reply(code(runtimeError)) end
+    local success, runtimeError = pcall(fn)
+    if not success then return msg:reply(code(runtimeError)) end
 
 end
 ```
@@ -124,16 +124,16 @@ When executing the dynamic code, you might want to drop some Discordia objects i
 ```lua
 local function exec(arg, msg)
 
-if not arg then return end
-if msg.author ~= msg.client.owner then return end
+    if not arg then return end
+    if msg.author ~= msg.client.owner then return end
 
-sandbox.message = msg -- add features as necessary
+    sandbox.message = msg -- add features as necessary
 
-local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-if not fn then return msg:reply(code(syntaxError)) end
+    local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
+    if not fn then return msg:reply(code(syntaxError)) end
 
-local success, runtimeError = pcall(fn)
-if not success then return msg:reply(code(runtimeError)) end
+    local success, runtimeError = pcall(fn)
+    if not success then return msg:reply(code(runtimeError)) end
 
 end
 ```
@@ -147,20 +147,20 @@ One thing you might have noticed is that `print` will print strings to your Lua 
 ```lua
 local function exec(arg, msg)
 
-if not arg then return end
-if msg.author ~= msg.client.owner then return end
+    if not arg then return end
+    if msg.author ~= msg.client.owner then return end
 
-sandbox.message = msg
+    sandbox.message = msg
 
-sandbox.print = function(...) -- don't do this
-    msg:reply(...)
-end)
+    sandbox.print = function(...) -- don't do this
+        msg:reply(...)
+    end)
 
-local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
-if not fn then return msg:reply(code(syntaxError)) end
+    local fn, syntaxError = load(arg, 'DiscordBot', 't', sandbox)
+    if not fn then return msg:reply(code(syntaxError)) end
 
-local success, runtimeError = pcall(fn)
-if not success then return msg:reply(code(runtimeError)) end
+    local success, runtimeError = pcall(fn)
+    if not success then return msg:reply(code(runtimeError)) end
 
 end
 ```
