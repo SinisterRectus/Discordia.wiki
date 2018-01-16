@@ -153,7 +153,7 @@ An iterable cache of all guilds that are visible to the client. Note that the
 guilds present here correspond to which shards the client is managing. If all
 shards are managed by one client, then all guilds will be present.
 
-### `Cache` user
+### `Cache` users
 
 An iterable cache of all users that are visible to the client. Users that
 are not referenced elsewhere are eventually garbage collected. To access a user
