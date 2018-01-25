@@ -14,7 +14,7 @@ at any time.
 
 ## Methods
 
-## `void` run(token[, presence])
+### `void` run(token[, presence])
 - token: string
 - presence: table
 
