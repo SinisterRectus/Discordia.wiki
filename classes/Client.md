@@ -14,7 +14,7 @@ at any time.
 
 ## Methods
 
-## run(token[, presence])
+## `void` run(token[, presence])
 - token: string
 - presence: table
 
@@ -24,7 +24,7 @@ managed by Luvit libraries and a libuv event loop, multiple clients per process
 and multiple shards per client can operate concurrently. This should be the last
 method called after all other code and event handlers have been initialized.
 
-### stop()
+### `void` stop()
 Disconnects all shards and effectively stop their loops. This does not
 empty any data that the client may have cached.
 
@@ -100,13 +100,13 @@ Discord, with no additional parsing.
 Returns a raw data table that contains a list of connections as provided by
 Discord, with no additional parsing.
 
-### setStatus(status)
+### `void` setStatus(status)
 - status: string
 
 Sets the current users's status on all shards that are managed by this client.
 Valid statuses are `online`, `idle`, `dnd`, and `invisible`.
 
-### setGame(game)
+### `void` setGame(game)
 - game: string|table
 
 Sets the current users's game on all shards that are managed by this client. If
@@ -114,7 +114,7 @@ a string is passed, it is treated as the game name. If a table is passed, it
 must have a `name` field and may optionally have a `url` field. Pass `nil` to
 remove the game status.
 
-### setAFK(afk)
+### `void` setAFK(afk)
 - afk: boolean
 
 Set the current user's AFK status on all shards that are managed by this client.
@@ -125,6 +125,10 @@ This generally applies to user accounts and their push notifications.
 ### `number|nil` shardCount
 
 The number of shards that this client is managing.
+
+### `number|nil` totalShardCount
+
+The total number of shards that this user is on.
 
 ### `User|nil` user
 
