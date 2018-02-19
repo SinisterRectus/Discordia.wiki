@@ -137,9 +137,9 @@ call this method again to get the updated objects.
 ### `Cache` getAuditLogs([query])
 - query: table
 - query.limit: number
-- query.user_id: UserId Resolvable
+- query.user: UserId Resolvable
 - query.before: EntryId Resolvable
-- query.action_type: ActionType Resolvable
+- query.type: ActionType Resolvable
 
 Returns a newly constructed cache of audit log entry objects for the guild. The
 cache and its objects are not automatically updated via gateway events. You must
