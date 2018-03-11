@@ -23,14 +23,14 @@ Any text editor will work, but simple ones like Notepad on Windows may not be su
 All Lua files have the extension `.lua`. In the same directory where you installed Luvit earlier, make a new file with the name `bot.lua` and open it with the text editor you installed above. The name can be anything, but we'll use "bot" for simplicity.
 
 ## Step 4: Start Creating Your first Code
-**These are your `dependencies` do not delete these.**
+**These are your `dependencies`; do not delete these.** They initialize Discordia and allow you to interact with it.
 ```lua
 local discordia = require('discordia')
 local client = discordia.Client()
 ```
 
 
-This will print that your token has been authenticated and the discord gateway has been connected.
+This code prints a success message and your bot's name to the console once your bot token has been authenticated and a connection to the Discord gateway has been established.
 ```lua
 client:on('ready', function()
 	-- client.user is the path for your bot
@@ -39,7 +39,7 @@ end)
 ```
 
 
-This is the method that will create your first command.
+This is the method that will create your first command. It listens for a message event, and checks if the content of the message is "!ping". If so, it then sends "Pong!" to the channel from which the invoking message originated.
 ```lua
 client:on('messageCreate', function(message)
 	if message.content == '!ping' then
@@ -49,7 +49,7 @@ end)
 ```
 
 
-This is what Authenticates your bot with the Discord Gateway and discordia, replace `TOKEN` with your bot's token
+This is what Authenticates your bot with the Discord Gateway and Discordia; replace `TOKEN` with your bot's token. Note that all tokens MUST be prefixed with "Bot "!
 ```lua
 client:run('Bot TOKEN')
 ```
@@ -57,6 +57,8 @@ client:run('Bot TOKEN')
 ## Step 5: Starting up your bot
 After doing this go into your folder/area with your `bot.lua` file and type  
 `luvit bot.lua`
+
+If all goes to plan, your bot should start and connect to the Discord gateway.
 
 ----
 
