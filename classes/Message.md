@@ -88,8 +88,8 @@ Used by the official Discord client to detect the success of a sent message.
 The date and time at which the message was most recently edited, represented as
 an ISO 8601 string plus microseconds when available.
 
-### `string|nil` oldContent
-The content of an edited message BEFORE the edit
+### `table|nil` oldContent
+Yields a table containing keys as timestamps and value as content of the message at that time.
 
 ### `string` content
 The raw message content. This should be between 0 and 2000 characters in length.
