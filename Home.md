@@ -20,17 +20,17 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 - [[Executing Lua with your bot]]
 
 ## Topics
-- [[Discordia module]]
 - [[Classes]]
-- [[Events]]
-- [[Enumerations]]
-- [[Containers and iterables]]
 - [[Client options]]
+- [[Containers and iterables]]
+- [[Discordia module]]
+- [[Enumerations]]
+- [[Errors and logging]]
+- [[Events]]
+- [[Extensions]]
+- [[Input resolution]] - TODO
 - [[Managing messages]]
 - [[Managing permissions]] - TODO
-- [[Input resolution]] - TODO
-- [[Errors and logging]]
-- [[Extensions]]
 - [[Sharding]] - TODO
 - [[Voice]] - TODO
 
