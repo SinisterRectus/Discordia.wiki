@@ -2,7 +2,7 @@ Before you start using **Discordia**, you will need to make a new Discord bot ap
 
 ## Creating Discord Applications 
 ### Step 1: Navigate to /developers/applications
-Point your browser to the url: discordapp.com/developers/applications/me or [click here](https://discordapp.com/developers/applications/me)  
+Point your browser to the url: discordapp.com/developers/applications/ or [click here](https://discordapp.com/developers/applications/)  
 this is where all Discord bots and OAuth applications are are born.
 
 ### Step 2: Create your first Application
