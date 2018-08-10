@@ -9,7 +9,7 @@ Represents an emoji that has been used to react to a Discord text message. Both 
 | Name | Type | Description |
 |-|-|-|
 | client | [[Client]] | A shortcut to the client object to which this container is visible. |
-| parent | Container/Client | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+| parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
 ## Properties
 
 | Name | Type | Description |

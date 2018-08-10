@@ -15,10 +15,11 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 
 | Name | Type | Description |
 |-|-|-|
-| afkChannel | GuildVoiceChannel/nil | Equivalent to `Guild.voiceChannels:get(Guild.afkChannelId)`. |
+| afkChannel | [[GuildVoiceChannel]]/nil | Equivalent to `Guild.voiceChannels:get(Guild.afkChannelId)`. |
 | afkChannelId | string/nil | The Snowflake ID of the channel that is used for AFK members, if one is set. |
 | afkTimeout | number | The guild's voice AFK timeout in seconds. |
 | categories | [[Cache]] | An iterable cache of all channel categories that exist in this guild. |
+| connection | [[VoiceConnection]]/nil | The VoiceConnection for this guild if one exists. |
 | defaultRole | [[Role]] | Equivalent to `Guild.roles:get(Guild.id)`. |
 | emojis | [[Cache]] | An iterable cache of all emojis that exist in this guild. Note that standard unicode emojis are not found here; only custom emojis. |
 | explicitContentSetting | number | The guild's explicit content level setting. See the `explicitContentLevel` enumeration for a human-readable representation. |
@@ -27,19 +28,19 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | iconURL | string/nil | The URL that can be used to view the guild's icon, if one is set. |
 | joinedAt | string | The date and time at which the current user joined the guild, represented as an ISO 8601 string plus microseconds when available. |
 | large | boolean | Whether the guild has an arbitrarily large amount of members. Guilds that are "large" will not initialize with all members. |
-| me | Member/nil | Equivalent to `Guild.members:get(Guild.client.user.id)`. |
+| me | [[Member]]/nil | Equivalent to `Guild.members:get(Guild.client.user.id)`. |
 | members | [[Cache]] | An iterable cache of all members that exist in this guild and have been already loaded. If the `cacheAllMembers` client option (and the `syncGuilds` option for user-accounts) is enabled on start-up, then all members will be cached. Otherwise, offline members may not be cached. To access a member that may exist, but is not cached, use `Guild:getMember`. |
 | mfaLevel | number | The guild's multi-factor (or two-factor) verification level setting. A value of 0 indicates that MFA is not required; a value of 1 indicates that MFA is required for administrative actions. |
 | name | string | The guild's name. This should be between 2 and 100 characters in length. |
 | notificationSetting | number | The guild's default notification setting. See the `notficationSetting` enumeration for a human-readable representation. |
-| owner | Member/nil | Equivalent to `Guild.members:get(Guild.ownerId)`. |
+| owner | [[Member]]/nil | Equivalent to `Guild.members:get(Guild.ownerId)`. |
 | ownerId | string | The Snowflake ID of the guild member that owns the guild. |
 | region | string | The voice region that is used for all voice connections in the guild. |
 | roles | [[Cache]] | An iterable cache of all roles that exist in this guild. This includes the default everyone role. |
 | shardId | number | The ID of the shard on which this guild is served. If only one shard is in operation, then this will always be 0. |
 | splash | string/nil | The hash for the guild's custom splash image, if one is set. Only partnered guilds may have this. |
 | splashURL | string/nil | The URL that can be used to view the guild's custom splash image, if one is set. Only partnered guilds may have this. |
-| systemChannel | GuildTextChannel/nil | The channel where Discord's join messages will be displayed |
+| systemChannel | [[GuildTextChannel]]/nil | The channel where Discord's join messages will be displayed |
 | systemChannelId | string/nil | The channel id where Discord's join messages will be displayed |
 | textChannels | [[Cache]] | An iterable cache of all text channels that exist in this guild. |
 | totalMemberCount | number | The total number of members that belong to this guild. This should always be greater than or equal to the total number of cached members. |

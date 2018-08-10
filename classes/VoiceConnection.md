@@ -6,7 +6,7 @@ Represents a connection to a Discord voice server.
 
 | Name | Type | Description |
 |-|-|-|
-| channel | GuildVoiceChannel/nil | The corresponding GuildVoiceChannel for this connection, if one exists. |
+| channel | [[GuildVoiceChannel]]/nil | The corresponding GuildVoiceChannel for this connection, if one exists. |
 ## Methods
 
 ### close()

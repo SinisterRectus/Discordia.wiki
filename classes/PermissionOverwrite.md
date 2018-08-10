@@ -97,7 +97,7 @@ Represents an object that is used to allow or deny specific permissions for a ro
 >
 >Returns the object associated with this overwrite, either a role or member. This may make an HTTP request if the object is not cached.
 >
->Returns: Role/Member
+>Returns: [[Role]]/[[Member]]
 
 ### setAllowedPermissions(allowed)
 >| Parameter | Type |

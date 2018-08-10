@@ -17,12 +17,12 @@ The main point of entry into a Discordia application. All data relevant to Disco
 | groupChannels | [[Cache]] | An iterable cache of all group channels that are visible to the client. Only user-accounts should have these. |
 | guilds | [[Cache]] | An iterable cache of all guilds that are visible to the client. Note that the guilds present here correspond to which shards the client is managing. If all shards are managed by one client, then all guilds will be present. |
 | mfaEnabled | boolean/nil | Whether the current user's owner's account has multi-factor (or two-factor) authentication enabled. |
-| owner | User/nil | User object representing the current user's owner. |
+| owner | [[User]]/nil | User object representing the current user's owner. |
 | privateChannels | [[Cache]] | An iterable cache of all private channels that are visible to the client. The channel must exist and must be open for it to be cached here. To access a private channel that may exist but is not cached, `User:getPrivateChannel`. |
 | relationships | [[Cache]] | An iterable cache of all relationships that are visible to the client. Only user-accounts should have these. |
 | shardCount | number/nil | The number of shards that this client is managing. |
 | totalShardCount | number/nil | The total number of shards that the current user is on. |
-| user | User/nil | User object representing the current user. |
+| user | [[User]]/nil | User object representing the current user. |
 | users | [[Cache]] | An iterable cache of all users that are visible to the client. To access a user that may exist but is not cached, use `Client:getUser`. |
 | verified | boolean/nil | Whether the current user's owner's account is verified. |
 ## Methods Inherited From [[Emitter]]

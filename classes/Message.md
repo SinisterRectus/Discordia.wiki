@@ -24,8 +24,8 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 | editedTimestamp | string/nil | The date and time at which the message was most recently edited, represented as an ISO 8601 string plus microseconds when available. |
 | embed | table/nil | A raw data table that represents the first rich embed that exists in this message. See the Discord documentation for more information. |
 | embeds | table | A raw data table that contains all embeds that exist for this message. If there are none, this table will not be present. |
-| guild | Guild/nil | The guild in which this message was sent. This will not exist if the message was not sent in a guild text channel. Equivalent to `Message.channel.guild`. |
-| member | Member/nil | The member object of the message's author. This will not exist if the message is not sent in a guild text channel or if the member object is not cached. Equivalent to `Message.guild.members:get(Message.author.id)`. |
+| guild | [[Guild]]/nil | The guild in which this message was sent. This will not exist if the message was not sent in a guild text channel. Equivalent to `Message.channel.guild`. |
+| member | [[Member]]/nil | The member object of the message's author. This will not exist if the message is not sent in a guild text channel or if the member object is not cached. Equivalent to `Message.guild.members:get(Message.author.id)`. |
 | mentionedChannels | [[ArrayIterable]] | An iterable array of all known channels that are mentioned in this message. If the client does not have the channel cached, then it will not appear here. Object order is not guaranteed. |
 | mentionedEmojis | [[ArrayIterable]] | An iterable array of all known emojis that are mentioned in this message. If the client does not have the emoji cached, then it will not appear here. Object order is not guaranteed. |
 | mentionedRoles | [[ArrayIterable]] | An iterable array of known roles that are mentioned in this message, excluding the default everyone role. The message must be in a guild text channel and the roles must be cached in that channel's guild for them to appear here. Object order is not guaranteed. |

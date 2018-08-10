@@ -23,7 +23,7 @@ Represents a Discord guild member. Though one user may be a member in more than 
 | name | string | If the member has a nickname, then this will be equivalent to that nickname. Otherwise, this is equivalent to `Member.user.username`. |
 | nickname | string/nil | The member's nickname, if one is set. |
 | roles | [[ArrayIterable]] | An iterable array of guild roles that the member has. This does not explicitly include the default everyone role. Object order is not guaranteed. |
-| voiceChannel | GuildVoiceChannel/nil | The voice channel to which this member is connected in the current guild. |
+| voiceChannel | [[GuildVoiceChannel]]/nil | The voice channel to which this member is connected in the current guild. |
 ## Methods Inherited From [[UserPresence]]
 
 ### __hash()

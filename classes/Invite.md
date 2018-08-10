@@ -9,7 +9,7 @@ Represents an invitation to a Discord guild channel. Invites can be used to join
 | Name | Type | Description |
 |-|-|-|
 | client | [[Client]] | A shortcut to the client object to which this container is visible. |
-| parent | Container/Client | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+| parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
 ## Properties
 
 | Name | Type | Description |
@@ -27,7 +27,7 @@ Represents an invitation to a Discord guild channel. Invites can be used to join
 | guildName | string | The name of the guild to which this invite belongs. |
 | guildSplash | string/nil | The hash for the guild's custom splash, if one is set. |
 | guildSplashURL | string/nil | The URL that can be used to view the guild's splash, if one is set. |
-| inviter | User/nil | The object of the user that created the invite. This will not exist if the invite is a guild widget or a vanity invite. |
+| inviter | [[User]]/nil | The object of the user that created the invite. This will not exist if the invite is a guild widget or a vanity invite. |
 | maxAge | number/nil | How long, in seconds, this invite lasts before it expires. This will not exist if the invite is accessed via `Client:getInvite`. |
 | maxUses | number/nil | The maximum amount of times this invite can be used. This will not exist if the invite is accessed via `Client:getInvite`. |
 | revoked | boolean/nil | Whether the invite has been revoked. This will not exist if the invite is accessed via `Client:getInvite`. |

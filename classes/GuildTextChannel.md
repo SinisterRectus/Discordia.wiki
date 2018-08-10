@@ -8,7 +8,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 
 | Name | Type | Description |
 |-|-|-|
-| category | GuildCategoryChannel/nil | The parent channel category that may contain this channel. |
+| category | [[GuildCategoryChannel]]/nil | The parent channel category that may contain this channel. |
 | guild | [[Guild]] | The guild in which this channel exists. |
 | name | string | The name of the channel. This should be between 2 and 100 characters in length. |
 | permissionOverwrites | [[Cache]] | An iterable cache of all overwrites that exist in this channel. To access an overwrite that may exist, but is not cached, use `GuildChannel:getPermissionOverwriteFor`. |
@@ -51,7 +51,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 ### getPermissionOverwriteFor(obj)
 >| Parameter | Type |
 >|-|-|
->| obj | Role/Member|
+>| obj | [[Role]]/[[Member]]|
 >
 >Returns a permission overwrite object corresponding to the provided member or role object. If a cached overwrite is not found, an empty overwrite with zero-permissions is returned instead. Therefore, this can be used to create a new overwrite when one does not exist. Note that the member or role must exist in the same guild as the channel does.
 >

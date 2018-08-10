@@ -16,7 +16,7 @@ Represents a Discord group channel. Essentially a private channel that may have 
 | icon | string/nil | The hash for the channel's custom icon, if one is set. |
 | iconURL | string/nil | The URL that can be used to view the channel's icon, if one is set. |
 | name | string | The name of the channel. |
-| owner | User/nil | Equivalent to `GroupChannel.recipients:get(GroupChannel.ownerId)`. |
+| owner | [[User]]/nil | Equivalent to `GroupChannel.recipients:get(GroupChannel.ownerId)`. |
 | ownerId | string | The Snowflake ID of the user that owns (created) the channel. |
 | recipients | [[SecondaryCache]] | A secondary cache of users that are present in the channel. |
 ## Methods Inherited From [[TextChannel]]
