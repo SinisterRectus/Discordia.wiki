@@ -1,18 +1,98 @@
-## *extends [[Iterable]]*
+#### *extends [[Iterable]]*
 
-Iterable class that wraps another cache. Objects added to or removed from a
-secondary cache are also automatically added to or removed from the primary
-cache that it wraps.
+Iterable class that wraps another cache. Objects added to or removed from a secondary cache are also automatically added to or removed from the primary cache that it wraps.
+
+*Instances of this class should not be constructed by users.*
+
+## Methods Inherited From [[Iterable]]
+
+### __len()
+>
+>Defines the behavior of the `#` operator. Returns the total number of objects stored in the iterable.
+>
+>Returns: function
+
+### __pairs()
+>
+>Defines the behavior of the `pair` function. Returns an iterator that returns a `key, value` pair, where `key` is the result of calling `__hash` on the `value`.
+>
+>Returns: function
+
+### count(fn)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| fn | function | ✔ |
+>
+>If a predicate is provided, this returns the number of objects in the iterable that satistfy the predicate; otherwise, the total number of objects.
+>
+>Returns: number
+
+### find(fn)
+>| Parameter | Type |
+>|-|-|
+>| fn | function|
+>
+>Returns the first object that satisfies a predicate.
+>
+>Returns: *
+
+### findAll(fn)
+>| Parameter | Type |
+>|-|-|
+>| fn | function|
+>
+>Returns an iterator that returns all objects that satisfy a predicate.
+>
+>Returns: function
+
+### forEach(fn)
+>| Parameter | Type |
+>|-|-|
+>| fn | function|
+>
+>Iterates through all objects and calls a function `fn` that takes the objects as an argument.
+>
+>Returns: nil
+
+### random()
+>
+>Returns a random object that is contained in the iterable.
+>
+>Returns: *
+
+### select(...)
+>| Parameter | Type |
+>|-|-|
+>| ... | string|
+>
+>Similarly to an SQL query, this returns a sorted Lua table of rows where each row corresponds to each object in the iterable, and each value in the row is selected from the objects according to the keys provided.
+>
+>Returns: table
+
+### toArray(sortBy, fn)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| sortBy | string | ✔ |
+>| fn | function | ✔ |
+>
+>Returns a sequentially-indexed table that contains references to all objects. If a `sortBy` string is provided, then the table is sorted by that particular property. If a predicate is provided, then only objects that satisfy it will be included.
+>
+>Returns: table
 
 ## Methods
 
-### `*` get(key)
-- key: *
+### get(k)
+>| Parameter | Type |
+>|-|-|
+>| k | *|
+>
+>Returns an individual object by key, where the key should match the result of calling `__hash` on the contained objects. Unlike the default version, this method operates with O(1) complexity.
+>
+>Returns: *
 
-Returns an individual object by key, where the key should match the result of
-calling `__hash` on the contained objects. Unlike the default version, this
-method operates with O(1) complexity.
+### iter()
+>
+>Returns an iterator that returns all contained objects. The order of the objects is not guaranteed.
+>
+>Returns: function
 
-### `function` iter()
-Returns an iterator that returns all contained object. The order of the objects
-is not guaranteed.

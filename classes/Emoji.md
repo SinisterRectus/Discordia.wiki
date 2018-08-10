@@ -1,29 +1,69 @@
-## *extends [[Snowflake]]*
+#### *extends [[Snowflake]]*
 
-Represents a custom emoji object usable in message content and reactions.
-Standard unicode emojis do not have a class; they are just strings.
+Represents a custom emoji object usable in message content and reactions. Standard unicode emojis do not have a class; they are just strings.
 
+*Instances of this class should not be constructed by users.*
+
+## Properties Inherited From [[Snowflake]]
+
+| Name | Type | Description |
+|-|-|-|
+| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate. |
+| id | string | The Snowflake ID that can be used to identify the object. This is guaranteed to be unique except in cases where an object shares the ID of its parent. |
+| timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available.  Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
 ## Properties
 
-### `string` name
-The name of the emoji.
+| Name | Type | Description |
+|-|-|-|
+| animated | boolean | Whether this emoji is animated. (a .gif) |
+| guild | [[Guild]] | The guild in which the emoji exists. |
+| hash | string | An iterable array of roles that may be required to use this emoji, generally related to integration-managed emojis. Object order is not guaranteed. |
+| managed | boolean | Whether this emoji is managed by an integration such as Twitch or YouTube. |
+| mentionString | string | A string that, when included in a message content, may resolve as an emoji image in the official Discord client. |
+| name | string | The name of the emoji. |
+| requireColons | boolean | Whether this emoji requires colons to be used in the official Discord client. |
+| roles | [[ArrayIterable]] | An iterable of roles that have access to the emoji. |
+| url | string | The URL that can be used to view a full version of the emoji. |
+## Methods Inherited From [[Snowflake]]
 
-### `Guild` guild
-The guild in which the emoji exists.
+### __hash()
+>
+>Returns `Snowflake.id`
+>
+>Returns: string
 
-### `string` mentionString
-A string that, when included in a message content, may resolve as an emoji image
-in the official Discord client.
+## Methods
 
-### `string` url
-The URL that can be used to view a full version of the emoji.
+### delete()
+>
+>Permanently deletes the emoji. This cannot be undone!
+>
+>Returns: boolean
 
-### `boolean` managed
-Whether this emoji is managed by an integration such as Twitch or YouTube.
+### hasRole(id)
+>| Parameter | Type |
+>|-|-|
+>| id | Role-ID-Resolvable|
+>
+>Returns whether or not the provided role is allowed to use the emoji.
+>
+>Returns: boolean
 
-### `boolean` requireColons
-Whether this emoji requires colons to be used in the official Discord client.
+### setName(name)
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>
+>Sets the emoji's name. The name must be between 2 and 32 characters in length.
+>
+>Returns: boolean
 
-### `ArrayIterable` roles
-An iterable array of roles that may be required to use this emoji, generally
-related to integration-managed emojis. Object order is not guaranteed.
+### setRoles(roles)
+>| Parameter | Type |
+>|-|-|
+>| roles | Role-ID-Resolvables|
+>
+>Sets the roles that can use the emoji.
+>
+>Returns: boolean
+

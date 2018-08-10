@@ -1,55 +1,88 @@
-Abstract base class that defines the base methods and/or properties for a
-general purpose data structure with features that are better suited for an
-object-oriented environment.
+Abstract base class that defines the base methods and/or properties for a general purpose data structure with features that are better suited for an object-oriented environment.  Note: All sub-classes should implement their own `__init` and `iter` methods and all stored objects should have a `__hash` method.
 
-Note: All sub-classes must implement their own `__init` and `iter` methods.
-Additionally, more efficient versions of `__len`, `__pairs`, and `get` methods
-can be redefined in sub-classes.
+*Instances of this class should not be constructed by users.*
 
 ## Methods
 
-### `*` get(key)
-- key: *
+### __len()
+>
+>Defines the behavior of the `#` operator. Returns the total number of objects stored in the iterable.
+>
+>Returns: function
 
-Returns an individual object by key, where the key should match the result of
-calling `__hash` on the contained objects. Operates with up to O(n) complexity.
+### __pairs()
+>
+>Defines the behavior of the `pair` function. Returns an iterator that returns a `key, value` pair, where `key` is the result of calling `__hash` on the `value`.
+>
+>Returns: function
 
-### `*` find(fn)
-- fn: function
+### count(fn)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| fn | function | ✔ |
+>
+>If a predicate is provided, this returns the number of objects in the iterable that satistfy the predicate; otherwise, the total number of objects.
+>
+>Returns: number
 
-Returns the first object that satisfies a predicate.
+### find(fn)
+>| Parameter | Type |
+>|-|-|
+>| fn | function|
+>
+>Returns the first object that satisfies a predicate.
+>
+>Returns: *
 
-### `function` findAll(fn)
-- fn: function
-
-Returns an iterator that returns all objects that satisfy a predicate.
+### findAll(fn)
+>| Parameter | Type |
+>|-|-|
+>| fn | function|
+>
+>Returns an iterator that returns all objects that satisfy a predicate.
+>
+>Returns: function
 
 ### forEach(fn)
-- fn: function
+>| Parameter | Type |
+>|-|-|
+>| fn | function|
+>
+>Iterates through all objects and calls a function `fn` that takes the objects as an argument.
+>
+>Returns: nil
 
-Iterates through all objects and calls a function `fn` that takes the
-objects as an argument.
+### get(k)
+>| Parameter | Type |
+>|-|-|
+>| k | *|
+>
+>Returns an individual object by key, where the key should match the result of calling `__hash` on the contained objects. Operates with up to O(n) complexity.
+>
+>Returns: *
 
-### `*` random()
-Returns a random object that is contained in the iterable.
+### random()
+>
+>Returns a random object that is contained in the iterable.
+>
+>Returns: *
 
-### `number` count(fn)
-- fn: function
+### select(...)
+>| Parameter | Type |
+>|-|-|
+>| ... | string|
+>
+>Similarly to an SQL query, this returns a sorted Lua table of rows where each row corresponds to each object in the iterable, and each value in the row is selected from the objects according to the keys provided.
+>
+>Returns: table
 
-Returns the amount of objects that satisfy a predicate.
+### toArray(sortBy, fn)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| sortBy | string | ✔ |
+>| fn | function | ✔ |
+>
+>Returns a sequentially-indexed table that contains references to all objects. If a `sortBy` string is provided, then the table is sorted by that particular property. If a predicate is provided, then only objects that satisfy it will be included.
+>
+>Returns: table
 
-### `table` toArray([sortBy, fn])
-- sortBy: string
-- fn: function
-
-Returns a sequentially-indexed table that contains references to all objects.
-If a `sortBy` string is provided, then the table is sorted by that particular
-property. If a predicate is provided, then only objects that satisfy it will
-be included.
-
-### `table` select(...)
-- ...: *
-
-Similarly to an SQL query, this returns a sorted Lua table of rows where each
-row corresponds to each object in the iterable, and each value in the row is
-selected from the objects according to the arguments provided.

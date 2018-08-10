@@ -1,132 +1,158 @@
-## *extends [[UserPresence]]*
+#### *extends [[UserPresence]]*
 
-Represents a Discord guild member. Though one user may be a member in more than
-one guild, each presence is represented by a different member object associated
-with that guild.
+Represents a Discord guild member. Though one user may be a member in more than one guild, each presence is represented by a different member object associated with that guild.
+
+*Instances of this class should not be constructed by users.*
+
+## Properties Inherited From [[UserPresence]]
+
+| Name | Type | Description |
+|-|-|-|
+| activity | [[Activity]] | The Activity that this presence represents. |
+| status | string | The user's online status (online, dnd, idle, offline). |
+| user | [[User]] | The user that this presence represents. |
+## Properties
+
+| Name | Type | Description |
+|-|-|-|
+| deafened | boolean | Whether the member is voice deafened in its guild. |
+| guild | [[Guild]] | The guild in which this member exists. |
+| highestRole | [[Role]] | The highest positioned role that the member has. If the member has no explicit roles, then this is equivalent to `Member.guild.defaultRole`. |
+| joinedAt | string/nil | The date and time at which the current member joined the guild, represented as an ISO 8601 string plus microseconds when available. Member objects generated via presence updates lack this property. |
+| muted | boolean | Whether the member is voice muted in its guild. |
+| name | string | If the member has a nickname, then this will be equivalent to that nickname. Otherwise, this is equivalent to `Member.user.username`. |
+| nickname | string/nil | The member's nickname, if one is set. |
+| roles | [[ArrayIterable]] | An iterable array of guild roles that the member has. This does not explicitly include the default everyone role. Object order is not guaranteed. |
+| voiceChannel | GuildVoiceChannel/nil | The voice channel to which this member is connected in the current guild. |
+## Methods Inherited From [[UserPresence]]
+
+### __hash()
+>
+>Returns `UserPresence.user.id`
+>
+>Returns: string
 
 ## Methods
 
-### `Color` getColor()
-Returns a color object that represents the member's color as determined by
-its highest colored role. If the member has no colored roles, then the default
-color with a value of 0 is returned.
+### addRole(id)
+>| Parameter | Type |
+>|-|-|
+>| id | Role-ID-Resolvable|
+>
+>Adds a role to the member. If the member already has the role, then no action is taken. Note that the everyone role cannot be explicitly added.
+>
+>Returns: boolean
 
-### `boolean` hasPermission([channel,] perm)
-- channel: GuildChannel
-- perm: Permission Resolveable
+### ban(reason, days)
+>| Parameter | Type |
+>|-|-|
+>| reason | string|
+>| days | number|
+>
+>Equivalent to `Member.guild:banUser(Member.user, reason, days)`
+>
+>Returns: boolean
 
-Checks whether the member has a specific permission. If `channel` is omitted,
-then only guild-level permissions are checked. This is a relatively expensive
-operation. If you need to check multiple permissions at once, use the
-`getPermissions` method and check the resulting object.
+### deafen()
+>
+>Deafens the member in its guild.
+>
+>Returns: boolean
 
+### getColor()
+>
+>Returns a color object that represents the member's color as determined by its highest colored role. If the member has no colored roles, then the default color with a value of 0 is returned.
+>
+>Returns: [[Color]]
 
-### `Permissions` getPermissions([channel])
-- channel: GuildChannel
+### getPermissions(channel)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| channel | GuildChannel | ✔ |
+>
+>Returns a permissions object that represents the member's total permissions for the guild, or for a specific channel if one is provided. If you just need to check one permission, use the `hasPermission` method.
+>
+>Returns: [[Permissions]]
 
-Returns a permissions object that represents the member's total permissions for
-the guild, or for a specific channel if one is provided. If you just need to
-check one permission, use the `hasPermission` method.
+### hasPermission(channel, perm)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| channel | GuildChannel | ✔ |
+>| perm | Permissions-Resolvable |  |
+>
+>Checks whether the member has a specific permission. If `channel` is omitted, then only guild-level permissions are checked. This is a relatively expensive operation. If you need to check multiple permissions at once, use the `getPermissions` method and check the resulting object.
+>
+>Returns: boolean
 
-### `boolean` addRole(id)
-- id: Role ID Resolveable
+### hasRole(id)
+>| Parameter | Type |
+>|-|-|
+>| id | Role-ID-Resolvable|
+>
+>Checks whether the member has a specific role. This will return true for the guild's default role in addition to any explicitly assigned roles.
+>
+>Returns: boolean
 
-Adds a role to the member. If the member already has the role, then no action is
-taken. Note that the everyone role cannot be explicitly added.
+### kick(reason)
+>| Parameter | Type |
+>|-|-|
+>| reason | string|
+>
+>Equivalent to `Member.guild:kickUser(Member.user, reason)`
+>
+>Returns: boolean
 
-### `boolean` removeRole(id)
-- id: Role ID Resolveable
+### mute()
+>
+>Mutes the member in its guild.
+>
+>Returns: boolean
 
-Removes a role from the member. If the member does not have the role, then no
-action is taken. Note that the everyone role cannot be removed.
+### removeRole(id)
+>| Parameter | Type |
+>|-|-|
+>| id | Role-ID-Resolvable|
+>
+>Removes a role from the member. If the member does not have the role, then no action is taken. Note that the everyone role cannot be removed.
+>
+>Returns: boolean
 
-### `boolean` hasRole(id)
-- id: Role ID Resolveable
+### setNickname(nick)
+>| Parameter | Type |
+>|-|-|
+>| nick | string|
+>
+>Sets the member's nickname. This must be between 1 and 32 characters in length. Pass `nil` to remove the nickname.
+>
+>Returns: boolean
 
-Checks whether the member has a specific role. This will return true for the
-guild's default role in addition to any explicitly assigned roles.
+### setVoiceChannel(id)
+>| Parameter | Type |
+>|-|-|
+>| id | Channel-ID-Resolvable|
+>
+>Moves the member to a new voice channel, but only if the member has an active voice connection in the current guild. Due to complexities in voice state handling, the member's `voiceChannel` property will update asynchronously via WebSocket; not as a result of the HTTP request.
+>
+>Returns: boolean
 
-### `boolean` setNickname(nickname)
-- nickname: string
+### unban(reason)
+>| Parameter | Type |
+>|-|-|
+>| reason | string|
+>
+>Equivalent to `Member.guild:unbanUser(Member.user, reason)`
+>
+>Returns: boolean
 
-Sets the member's nickname. This must be between 1 and 32 characters in length.
-Pass `nil` to remove the nickname.
+### undeafen()
+>
+>Undeafens the member in its guild.
+>
+>Returns: boolean
 
-### `boolean` setVoiceChannel(id)
-- Channel ID Resolvable
+### unmute()
+>
+>Unmutes the member in its guild.
+>
+>Returns: boolean
 
-Moves the member to a new voice channel, but only if the member has an active
-voice connection in the current guild. Due to complexities in voice state
-handling, the member's `voiceChannel` property will update asynchronously via
-WebSocket; not as a result of the HTTP request.
-
-### `boolean` mute()
-Mutes the member in its guild.
-
-### `boolean` unmute()
-Unmutes the member in its guild.
-
-### `boolean` deafen()
-Deafens the member in its guild.
-
-### `boolean` undeafen()
-Undeafens the member in its guild.
-
-### `boolean` kick([reason])
-- reason: string
-
-Equivalent to `Member.guild:kickUser(Member.user, reason)`
-
-### `boolean` ban([reason, days])
-- reason: string
-- days: number
-
-Equivalent to `Member.guild:banUser(Member.user, reason, days)`
-
-### `boolean` unban([reason])
-- reason: string
-
-Equivalent to `Member.guild:unbanUser(Member.user, reason)`
-
-## Properties
-
-### `ArrayIterable` roles
-
-An iterable array of guild roles that the member has. This does not explicitly
-include the default everyone role. Object order is not guaranteed.
-
-### `string` name
-
-If the member has a nickname, then this will be equivalent to that nickname.
-Otherwise, this is equivalent to `Member.user.username`.
-
-### `string|nil` nickname
-
-The member's nickname, if one is set.
-
-### `string|nil` joinedAt
-
-The date and time at which the current member joined the guild, represented as
-an ISO 8601 string plus microseconds when available. Member objects generated
-via presence updates lack this property.
-
-### `GuildVoiceChannel|nil` voiceChannel
-
-The voice channel to which this member is connected in the current guild.
-
-### `boolean` muted
-
-Whether the member is voice muted in its guild.
-
-### `boolean` deafened
-
-Whether the member is voice deafened in its guild.
-
-### `Guild` guild
-
-The guild in which this member exists.
-
-### `Role` highestRole
-
-The highest positioned role that the member has. If the member has no
-explicit roles, then this is equivalent to `Member.guild.defaultRole`.

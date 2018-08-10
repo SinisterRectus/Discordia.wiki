@@ -1,24 +1,41 @@
-## *extends [[Container]]*
+#### *extends [[Container]]*
 
-Abstract base class that defines the base methods and/or properties for
-classes that represent a user's current presence information. Note that any
-method or property that exists for the User class is also available in the
-UserPresence class and its subclasses.
+Abstract base class that defines the base methods and/or properties for classes that represent a user's current presence information. Note that any method or property that exists for the User class is also available in the UserPresence class and its subclasses.
 
+*Instances of this class should not be constructed by users.*
+
+## Properties Inherited From [[Container]]
+
+| Name | Type | Description |
+|-|-|-|
+| client | [[Client]] | A shortcut to the client object to which this container is visible. |
+| parent | Container/Client | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
 ## Properties
 
-### `string|nil` gameName
-The game that the user is currently playing.
+| Name | Type | Description |
+|-|-|-|
+| activity | [[Activity]] | The Activity that this presence represents. |
+| status | string | The user's online status (online, dnd, idle, offline). |
+| user | [[User]] | The user that this presence represents. |
+## Methods Inherited From [[Container]]
 
-### `number|nil` gameType
-The type of user's game status. See the `gameType` enumeration for a
-human-readable representation.
+### __eq()
+>
+>Defines the behavior of the `==` operator. Allows containers to be directly compared according to their type and `__hash` return values.
+>
+>Returns: boolean
 
-### `string|nil` gameURL
-The URL that is set for a user's streaming game status.
+### __tostring()
+>
+>Defines the behavior of the `tostring` function. All containers follow the format `ClassName: hash`.
+>
+>Returns: string
 
-### `string` status
-The user's online status (online, dnd, idle, offline).
+## Methods
 
-### `User` user
-The user that this presence represents.
+### __hash()
+>
+>Returns `UserPresence.user.id`
+>
+>Returns: string
+

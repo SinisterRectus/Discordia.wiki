@@ -1,77 +1,105 @@
-### Emitter()
+Implements an asynchronous event emitter where callbacks can be subscribed to specific named events. When events are emitted, the callbacks are called in the order that they were originally registered.
 
-Implements an asynchronous event emitter where callbacks can be subscribed to
-specific named events. When events are emitted, the callbacks are called in the
-order that they were originally registered.
+## Constructor
+
+### Emitter()
 
 ## Methods
 
-### `function` on(name, fn)
-- name: string
-- fn: function
+### emit(name, ...)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| name | string |  |
+>| ... | * | ✔ |
+>
+>Emits the named event and a variable number of arguments to pass to the event callbacks.
+>
+>Returns: nil
 
-Subscribes a callback to be called every time the named event is emitted.
-Callbacks registered with this method will automatically be wrapped as a new
-coroutine when they are called. Returns the original callback for convenience.
+### getListenerCount(name)
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>
+>Returns the number of callbacks registered to the named event.
+>
+>Returns: number
 
-### `function` once(name, fn)
-- name: string
-- fn: function
+### getListeners(name)
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>
+>Returns an iterator for all callbacks registered to the named event.
+>
+>Returns: function
 
-Subscribes a callback to be called only the first time this event is emitted.
-Callbacks registered with this method will automatically be wrapped as a new
-coroutine when they are called. Returns the original callback for convenience.
+### on(name, fn)
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>| fn | function|
+>
+>Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
+>
+>Returns: function
 
-### `function` onSync(name, fn)
-- name: string
-- fn: function
+### onSync(name, fn)
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>| fn | function|
+>
+>Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+>
+>Returns: function
 
-Subscribes a callback to be called every time the named event is emitted.
-Callbacks registered with this method are not automatically wrapped as a
-coroutine. Returns the original callback for convenience.
+### once(name, fn)
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>| fn | function|
+>
+>Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
+>
+>Returns: function
 
-### `function` onceSync(name, fn)
-- name: string
-- fn: function
-
-Subscribes a callback to be called only the first time this event is emitted.
-Callbacks registered with this method are not automatically wrapped as a
-coroutine. Returns the original callback for convenience.
-
-### emit(name[, ...])
-- name: string
-- ...: *
-
-Emits the named event and a variable number of arguments to pass to the event
-callbacks.
-
-### `function` getListeners(name)
-- name: string
-
-Returns an iterator for all callbacks registered to the named event.
-
-### `number` getListenerCount(name)
-- name: string
-
-Returns the number of callbacks registered to the named event.
-
-### removeListener(name, fn)
-- name: string
-- fn: function
-
-Unregisters all instances of the callback from the named event.
+### onceSync(name, fn)
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>| fn | function|
+>
+>Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+>
+>Returns: function
 
 ### removeAllListeners(name)
-- name: string
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>
+>Unregisters all callbacks from the named event.
+>
+>Returns: nil
 
-Unregisters all callbacks from the named event.
+### removeListener(name)
+>| Parameter | Type |
+>|-|-|
+>| name | string|
+>
+>Unregisters all instances of the callback from the named event.
+>
+>Returns: nil
 
-### `boolean`, `...` waitFor(name[, timeout])
-- name: string
-- timeout: number
+### waitFor(name, timeout, predicate)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| name | string |  |
+>| timeout | number | ✔ |
+>| predicate | function | ✔ |
+>
+>When called inside of a coroutine, this will yield the coroutine until the named event is emitted. If a timeout (in milliseconds) is provided, the function will return after the time expires, regardless of whether the event is emitted, and `false` will be returned; otherwise, `true` is returned. If a predicate is provided, events that do not pass the predicate will be ignored.
+>
+>Returns: boolean
 
-When called inside of a coroutine, this will yield the coroutine until the
-specific named event is emitted or until a timeout (in milliseconds) expires.
-If the coroutine is resumed by the event, then `true` is returned with any event
-arguments. If the coroutine is resumed by the timeout's expiration, then `false`
-is returned without any other arguments.

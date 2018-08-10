@@ -1,0 +1,23 @@
+description
+
+*Instances of this class should not be constructed by users.*
+
+## Properties
+
+| Name | Type | Description |
+|-|-|-|
+| applicationId | string | The application id controlling this activity. |
+| details | string/nil | string for the Rich Presence details section. |
+| imageLarge | string/nil | URL for the Rich Presence large image. |
+| imageSmall | string/nil | URL for the Rich Presence small image. |
+| name | string/nil | The game that the user is currently playing. |
+| partyId | string/nil | Party id for this Rich Presence. |
+| partyMax | number/nil | Max size for the Rich Presence party. |
+| partySize | number/nil | Size of the Rich Presence party. |
+| start | number/nil | The Unix timestamp for when this activity was started. |
+| state | string/nil | string for the Rich Presence state section. |
+| stop | number/nil | The Unix timestamp for when this activity was stopped. |
+| textLarge | string/nil | string for the Rich Presence large image text. |
+| textSmall | string/nil | string for the Rich Presence small image text. |
+| type | number/nil | The type of user's game status. See the `gameType` enumeration for a human-readable representation. |
+| url | string/nil | The URL that is set for a user's streaming game status. |

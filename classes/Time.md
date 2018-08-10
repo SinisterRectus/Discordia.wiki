@@ -1,77 +1,121 @@
-Represents a length of time and provides utilities for converting
-to and from different formats with millisecond precision.
+Represents a length of time and provides utilities for converting to and from different formats with millisecond precision.
+
+## Constructor
+
+### Time()
 
 ## Static Methods
 
-### `Time` fromWeeks(t)
-- t: number
+### fromDays(t)
+>| Parameter | Type |
+>|-|-|
+>| t | number|
+>
+>Constructs a new Time object from a value interpreted as days, where a day is equal to 24 hours.
+>
+>Returns: [[Time]]
 
-Constructs a new Time object from a value interpreted as weeks, where a week
-is equal to 7 days.
+### fromHours(t)
+>| Parameter | Type |
+>|-|-|
+>| t | number|
+>
+>Constructs a new Time object from a value interpreted as hours, where an hour is equal to 60 minutes.
+>
+>Returns: [[Time]]
 
-### `Time` fromDays(t)
-- t: number
+### fromMilliseconds(t)
+>| Parameter | Type |
+>|-|-|
+>| t | number|
+>
+>Constructs a new Time object from a value interpreted as milliseconds, the base unit represented.
+>
+>Returns: [[Time]]
 
-Constructs a new Time object from a value interpreted as days, where a day is
-equal to 24 hours.
+### fromMinutes(t)
+>| Parameter | Type |
+>|-|-|
+>| t | number|
+>
+>Constructs a new Time object from a value interpreted as minutes, where a minute is equal to 60 seconds.
+>
+>Returns: [[Time]]
 
-### `Time` fromHours(t)
-- t: number
+### fromSeconds(t)
+>| Parameter | Type |
+>|-|-|
+>| t | number|
+>
+>Constructs a new Time object from a value interpreted as seconds, where a second is equal to 1000 milliseconds.
+>
+>Returns: [[Time]]
 
-Constructs a new Time object from a value interpreted as hours, where an hour is
-equal to 60 minutes.
+### fromTable(t)
+>| Parameter | Type |
+>|-|-|
+>| t | table|
+>
+>Constructs a new Time object from a table of time values where the keys are defined in the constructors above (eg: `weeks`, `days`, `hours`).
+>
+>Returns: [[Time]]
 
-### `Time` fromMinutes(t)
-- t: number
-
-Constructs a new Time object from a value interpreted as minutes, where a minute
-is equal to 60 seconds.
-
-### `Time` fromSeconds(t)
-- t: number
-
-Constructs a new Time object from a value interpreted as seconds, where a second
-is equal to 1000 milliseconds.
-
-### `Time` fromMilliseconds(t)
-- t: number
-
-Constructs a new Time object from a value interpreted as milliseconds, the base
-unit represented.
-
-### `Time` fromTable(t)
-- t: table
-
-Constructs a new Time object from a table of time values where the keys are
-defined in the constructors above (eg: `weeks`, `days`, `hours`).
+### fromWeeks(t)
+>| Parameter | Type |
+>|-|-|
+>| t | number|
+>
+>Constructs a new Time object from a value interpreted as weeks, where a week is equal to 7 days.
+>
+>Returns: [[Time]]
 
 ## Methods
 
-### `number` toWeeks()
+### toDays()
+>
+>Returns the total number of days that the time object represents.
+>
+>Returns: number
 
-Returns the total number of weeks that the time object represents.
+### toHours()
+>
+>Returns the total number of hours that the time object represents.
+>
+>Returns: number
 
-### `number` toDays()
+### toMilliseconds()
+>
+>Returns the total number of milliseconds that the time object represents.
+>
+>Returns: number
 
-Returns the total number of days that the time object represents.
+### toMinutes()
+>
+>Returns the total number of minutes that the time object represents.
+>
+>Returns: number
 
-### `number` toHours()
+### toSeconds()
+>
+>Returns the total number of seconds that the time object represents.
+>
+>Returns: number
 
-Returns the total number of hours that the time object represents.
+### toString()
+>
+>Returns a string from the normalized time values that can be used to represent the time object in a string form.
+>
+>Returns: string
 
-### `number` toMilliseconds()
+### toTable()
+>
+>Returns a table of normalized time values that can be used to represent the time object in a more human-readable form.
+>
+>Returns: number
 
-Returns the total number of minutes that the time object represents.
+### toWeeks()
+>
+>Returns the total number of weeks that the time object represents.
+>
+>Returns: number
 
-### `number` toSeconds()
-
-Returns the total number of seconds that the time object represents.
-
-### `number` toMilliseconds()
-
-Returns the total number of milliseconds that the time object represents.
-
-### `table` toTable()
-
-Returns a table of normalized time values that can be used to represent the
-time object in a more human-readable form.

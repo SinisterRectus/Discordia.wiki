@@ -1,83 +1,111 @@
+Wrapper for 24-bit colors packed as a decimal value. See the static constructors for more information.
+
+## Constructor
+
 ### Color(value)
-- value: number
-
-Wrapper for 24-bit colors packed as a decimal value. See the static constructors
-for more information.
-
-## Static Methods
-
-### `Color` fromHex(hex)
-- hex: string
-
-Constructs a new Color object from a hexadecimal string. The string may or may
-not be prefixed by `#`; all other characters are interpreted as a hex string.
-
-### `Color` fromRGB(r, g, b)
-- r: number
-- g: number
-- b: number
-
-Constructs a new Color object from RGB color values. Values are allowed to
-overflow, though one component will not overflow to the next component.
-
-### `Color` fromHSV(h, s, v)
-- h: number
-- s: number
-- v: number
-
-Constructs a new Color object from HSV color values. Hue is allowed to overflow
-while saturation and value are clamped to [0, 1].
-
-### `Color` fromHSL(h, s, l)
-- h: number
-- s: number
-- l: number
-
-Constructs a new Color object from HSL color values. Hue is allowed to overflow
-while saturation and lightness are clamped to [0, 1].
-
-## Methods
-
-### `string` toHex
-Returns the hexadecimal string that represents the color value.
-
-### `number`, `number`, `number` toRGB
-Returns the red, green, and blue values that are packed into the color value.
-
-### `number`, `number`, `number` toHSV
-Returns the hue, saturation, and value that represents the color value.
-
-### `number`, `number`, `number` toHSL
-Returns the hue, saturation, and lightness that represents the color value.
-
-### `r` setRed(r)
-- r: number
-
-Sets the color's red-level.
-
-### `g` setGreen(g)
-- g: number
-
-Sets the color's green-level.
-
-### `b` setBlue(b)
-- b: number
-
-Sets the color's blue level.
-
-### `Color` copy()
-Returns a new copy of the original color object.
+>| Parameter | Type |
+>|-|-|
+>| value | number|
 
 ## Properties
 
-### `number` value
-The raw decimal value that represents the color value.
+| Name | Type | Description |
+|-|-|-|
+| b | number | The value that represents the color's blue-level. |
+| g | number | The value that represents the color's green-level. |
+| r | number | The value that represents the color's red-level. |
+| value | number | The raw decimal value that represents the color value. |
+## Static Methods
 
-### `number` r
-The value that represents the color's red-level.
+### fromHSL(h, s, l)
+>| Parameter | Type |
+>|-|-|
+>| h | number|
+>| s | number|
+>| l | number|
+>
+>Constructs a new Color object from HSL values. Hue is allowed to overflow while saturation and lightness are clamped to [0, 1].
+>
+>Returns: [[Color]]
 
-### `number` g
-The value that represents the color's green-level.
+### fromHSV(h, s, v)
+>| Parameter | Type |
+>|-|-|
+>| h | number|
+>| s | number|
+>| v | number|
+>
+>Constructs a new Color object from HSV values. Hue is allowed to overflow while saturation and value are clamped to [0, 1].
+>
+>Returns: [[Color]]
 
-### `number` b
-The value that represents the color's blue-level.
+### fromHex(hex)
+>| Parameter | Type |
+>|-|-|
+>| hex | string|
+>
+>Constructs a new Color object from a hexadecimal string. The string may or may not be prefixed by `#`; all other characters are interpreted as a hex string.
+>
+>Returns: [[Color]]
+
+### fromRGB(r, g, b)
+>| Parameter | Type |
+>|-|-|
+>| r | number|
+>| g | number|
+>| b | number|
+>
+>Constructs a new Color object from RGB values. Values are allowed to overflow though one component will not overflow to the next component.
+>
+>Returns: [[Color]]
+
+## Methods
+
+### setBlue()
+>
+>Sets the color's blue-level.
+>
+>Returns: nil
+
+### setGreen()
+>
+>Sets the color's green-level.
+>
+>Returns: nil
+
+### setRed()
+>
+>Sets the color's red-level.
+>
+>Returns: nil
+
+### toHSL()
+>
+>Returns a new copy of the original color object.
+>
+>Returns: [[Color]]
+
+### toHSL()
+>
+>Returns the hue, saturation, and lightness that represents the color value.
+>
+>Returns: number
+
+### toHSV()
+>
+>Returns the hue, saturation, and value that represents the color value.
+>
+>Returns: number
+
+### toHex()
+>
+>Returns a 6-digit hexadecimal string that represents the color value.
+>
+>Returns: string
+
+### toRGB()
+>
+>Returns the red, green, and blue values that are packed into the color value.
+>
+>Returns: number
+

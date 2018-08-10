@@ -1,8 +1,6 @@
 **Discordia** is an asynchronous Discord API library written in Lua for the Luvit runtime. Here, you can find tutorials and API references for the library. You can find more general information about Discordia in the repository's [readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit at https://luvit.io/.
 
-Reading the documentation here should answer most of your questions. If you are still having trouble, visit our [Discord channel](https://discord.gg/0SBTUU1wZTWVpm07).
-
-**Note:** With the recent release of Discordia 2.0, this documentation is being mostly re-written. Please have patience while we continue to fix, update, and expand what is provided here.
+Reading the documentation here should answer most of your questions. If you are still having trouble, visit our [Discord channel](https://discord.gg/NKM3XmF).
 
 ## Discord Documentation
 
@@ -36,7 +34,7 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 
 ## Class API
 
-The following is a list of all classes with which users can expect to interact. Don't forget to read the documentation for parent classes! For example, some properties or methods for `GuildTextChannel` may be defined and documented in the `TextChannel` class.
+The following is a list of all classes with which users can expect to interact. These pages are automatically generated from docstrings that are found in the Discordia source code. If you wish to edit anything here, please make sure that the changes are made in the source.
 
 Client
 - [[Client]]
@@ -62,6 +60,8 @@ Abstract Containers
 - [[UserPresence]]
 
 Containers
+- [[Activity]]
+- [[AuditLogEntry]]
 - [[Ban]]
 - [[Emoji]]
 - [[GroupChannel]]
@@ -80,6 +80,9 @@ Containers
 - [[User]]
 - [[Webhook]]
 
+Voice
+- [[VoiceConnection]]
+
 Abstract Iterables
 - [[Iterable]]
 
@@ -88,4 +91,5 @@ Iterables
 - [[Cache]]
 - [[FilteredIterable]]
 - [[SecondaryCache]]
+- [[TableIterable]]
 - [[WeakCache]]

@@ -1,71 +1,63 @@
-## *extends [[Container]]*
+#### *extends [[Container]]*
 
-Represents an invitation to a Discord guild channel. Invites can be used to join
-a guild, though they are not always permanent.
+Represents an invitation to a Discord guild channel. Invites can be used to join a guild, though they are not always permanent.
+
+*Instances of this class should not be constructed by users.*
+
+## Properties Inherited From [[Container]]
+
+| Name | Type | Description |
+|-|-|-|
+| client | [[Client]] | A shortcut to the client object to which this container is visible. |
+| parent | Container/Client | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+## Properties
+
+| Name | Type | Description |
+|-|-|-|
+| approximateMemberCount | number/nil | The approximate count of all members. |
+| approximatePresenceCount | number/nil | The approximate count of online members. |
+| channelId | string | The Snowflake ID of the channel to which this belongs. |
+| channelName | string | The name of the channel to which this invite belongs. |
+| channelType | number | The type of the channel to which this invite belongs. Use the `channelType` enumeration for a human-readable representation. |
+| code | string | The invite's code which can be used to identify the invite. |
+| createdAt | string | The date and time at which the invite was created, represented as an ISO 8601 string plus microseconds when available. This will not exist if the invite is accessed via `Client:getInvite`. |
+| guildIcon | string/nil | The hash for the guild's custom icon, if one is set. |
+| guildIconURL | string/nil | The URL that can be used to view the guild's icon, if one is set. |
+| guildId | string | The Snowflake ID of the guild to which this invite belongs. |
+| guildName | string | The name of the guild to which this invite belongs. |
+| guildSplash | string/nil | The hash for the guild's custom splash, if one is set. |
+| guildSplashURL | string/nil | The URL that can be used to view the guild's splash, if one is set. |
+| inviter | User/nil | The object of the user that created the invite. This will not exist if the invite is a guild widget or a vanity invite. |
+| maxAge | number/nil | How long, in seconds, this invite lasts before it expires. This will not exist if the invite is accessed via `Client:getInvite`. |
+| maxUses | number/nil | The maximum amount of times this invite can be used. This will not exist if the invite is accessed via `Client:getInvite`. |
+| revoked | boolean/nil | Whether the invite has been revoked. This will not exist if the invite is accessed via `Client:getInvite`. |
+| temporary | boolean/nil | Whether the invite grants temporary membership. This will not exist if the invite is accessed via `Client:getInvite`. |
+| uses | number/nil | How many times this invite has been used. This will not exist if the invite is accessed via `Client:getInvite`. |
+## Methods Inherited From [[Container]]
+
+### __eq()
+>
+>Defines the behavior of the `==` operator. Allows containers to be directly compared according to their type and `__hash` return values.
+>
+>Returns: boolean
+
+### __tostring()
+>
+>Defines the behavior of the `tostring` function. All containers follow the format `ClassName: hash`.
+>
+>Returns: string
 
 ## Methods
 
-### `delete` delete()
-Permanently deletes the invite. This cannot be undone!
+### __hash()
+>
+>Returns `Invite.code`
+>
+>Returns: string
 
-## Properties
+### delete()
+>
+>Permanently deletes the invite. This cannot be undone!
+>
+>Returns: boolean
 
-### `string` code
-The invite's code which can be used to identify the invite.
-
-### `string` guildId
-The Snowflake ID of the guild to which this invite belongs.
-
-### `string` guildName
-The name of the guild to which this invite belongs.
-
-### `string` channelId
-The Snowflake ID of the channel to which this belongs.
-
-### `string` channelName
-The name of the channel to which this invite belongs.
-
-### `number` channelType
-The type of the channel to which this invite belongs. Use the `channelType`
-enumeration for a human-readable representation.
-
-### `string|nil` guildIcon
-The hash for the guild's custom icon, if one is set.
-
-### `string|nil` guildSplash
-The hash for the guild's custom splash, if one is set.
-
-### `string|nil` guildIconURL
-The URL that can be used to view the guild's icon, if one is set.
-
-### `string|nil` guildSplashURL
-The URL that can be used to view the guild's splash, if one is set.
-
-### `User|nil` inviter
-The object of the user that created the invite. This will not exist if the
-invite is a guild widget or a vanity invite.
-
-### `number|nil` uses
-How many times this invite has been used. This will not exist if the invite is
-accessed via `Client:getInvite`.
-
-### `number|nil` maxUses
-The maximum amount of times this invite can be used. This will not exist if the
-invite is accessed via `Client:getInvite`.
-
-### `number|nil` maxAge
-How long, in seconds, this invite lasts before it expires. This will not exist
-if the invite is accessed via `Client:getInvite`.
-
-### `boolean|nil` temporary
-Whether the invite grants temporary membership. This will not exist if the
-invite is accessed via `Client:getInvite`.
-
-### `string|nil` createdAt
-The date and time at which the invite was created, represented as an ISO 8601
-string plus microseconds when available. This will not exist if the invite is
-accessed via `Client:getInvite`.
-
-### `boolean|nil` revoked
-Whether the invite has been revoked. This will not exist if the invite is
-accessed via `Client:getInvite`.
