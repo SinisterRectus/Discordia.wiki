@@ -58,11 +58,11 @@ local function exec(arg, msg)
     if not fn then return msg:reply(code(syntaxError)) -- handle syntax errors end
 
     end
-    ```
-    If a syntax error is discovered, it can be sent as a reply to the Discord message. If the function is created, we can execute the code that it represents:
+```
+If a syntax error is discovered, it can be sent as a reply to the Discord message. If the function is created, we can execute the code that it represents:
 
-    ```lua
-    local function exec(arg, msg)
+```lua
+local function exec(arg, msg)
 
     if not arg then return end
     if msg.author ~= msg.client.owner then return end
