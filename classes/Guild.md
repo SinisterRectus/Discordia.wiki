@@ -28,6 +28,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | iconURL | string/nil | The URL that can be used to view the guild's icon, if one is set. |
 | joinedAt | string | The date and time at which the current user joined the guild, represented as an ISO 8601 string plus microseconds when available. |
 | large | boolean | Whether the guild has an arbitrarily large amount of members. Guilds that are "large" will not initialize with all members. |
+| lazy | boolean | Whether the guild has follows rules for the lazy-loading of client data. |
 | me | [[Member]]/nil | Equivalent to `Guild.members:get(Guild.client.user.id)`. |
 | members | [[Cache]] | An iterable cache of all members that exist in this guild and have been already loaded. If the `cacheAllMembers` client option (and the `syncGuilds` option for user-accounts) is enabled on start-up, then all members will be cached. Otherwise, offline members may not be cached. To access a member that may exist, but is not cached, use `Guild:getMember`. |
 | mfaLevel | number | The guild's multi-factor (or two-factor) verification level setting. A value of 0 indicates that MFA is not required; a value of 1 indicates that MFA is required for administrative actions. |
@@ -129,6 +130,15 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >
 >Returns: [[Cache]]
 
+### getBan(id)
+>| Parameter | Type |
+>|-|-|
+>| id | User-ID-Resolvable|
+>
+>This will return a Ban object for a giver user if that user is banned from the guild; otherwise, `nil` is returned.
+>
+>Returns: [[Ban]]
+
 ### getBans()
 >
 >Returns a newly constructed cache of all ban objects for the guild. The cache is not automatically updated via gateway events, but the internally referenced user objects may be updated. You must call this method again to guarantee that the objects are up to date.
@@ -168,15 +178,6 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >
 >Returns: [[Member]]
 
-### getMember(id)
->| Parameter | Type |
->|-|-|
->| id | User-ID-Resolvable|
->
->Gets a role object by ID.
->
->Returns: [[Member]]
-
 ### getPruneCount(days)
 >| Parameter | Type | Optional |
 >|-|-|:-:|
@@ -185,6 +186,15 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >Returns the number of members that would be pruned from the guild if a prune were to be executed.
 >
 >Returns: number
+
+### getRole(id)
+>| Parameter | Type |
+>|-|-|
+>| id | Role-ID-Resolvable|
+>
+>Gets a role object by ID.
+>
+>Returns: [[Role]]
 
 ### getWebhooks()
 >

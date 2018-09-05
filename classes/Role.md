@@ -16,7 +16,7 @@ Represents a Discord guild role, which is used to assign priority, permissions, 
 | Name | Type | Description |
 |-|-|-|
 | color | number | Represents the display color of the role as a decimal value. |
-| emojis | type | An iterable of all emojis this Role has access to and can use. |
+| emojis | [[FilteredIterable]] | A filtered iterable of guild emojis that have this role. If you want to check whether a specific emoji has this role, it would be better to get the emoji object elsewhere and use `Emoji:hasRole` rather than check whether the emoji exists here. |
 | guild | [[Guild]] | The guild in which this role exists. |
 | hoisted | boolean | Whether members with this role should be shown separated from other members in the guild member list. |
 | managed | boolean | Whether this role is managed by some integration or bot inclusion. |

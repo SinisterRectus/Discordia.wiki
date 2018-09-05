@@ -1,4 +1,4 @@
-description
+Represents a Discord user's presence data, either plain game or streaming presence or a rich presence.
 
 *Instances of this class should not be constructed by users.*
 
