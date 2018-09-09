@@ -77,7 +77,7 @@ Represents a connection to a Discord voice server.
 >
 >Returns: nil
 
-### stopStreap()
+### stopStream()
 >
 >Irreversibly stops the audio stream for this connection, if one is active. Like most Discordia methods, this must be called inside of a coroutine, as it will yield until the stream is actually stopped, usually on the next tick.
 >
