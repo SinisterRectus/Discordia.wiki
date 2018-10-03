@@ -259,7 +259,7 @@ The main point of entry into a Discordia application. All data relevant to Disco
 >|-|-|
 >| status | string|
 >
->Sets the current users's status on all shards that are managed by this client. Valid statuses are `online`, `idle`, `dnd`, and `invisible`.
+>Sets the current users's status on all shards that are managed by this client. See the `status` enumeration for acceptable status values.
 >
 >Returns: nil
 

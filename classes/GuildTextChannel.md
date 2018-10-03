@@ -24,6 +24,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 |-|-|-|
 | members | [[FilteredIterable]] | A filtered iterable of guild members that have permission to read this channel. If you want to check whether a specific member has permission to read this channel, it would be better to get the member object elsewhere and use `Member:hasPermission` rather than check whether the member exists here. |
 | nsfw | boolean | Whether this channel is marked as NSFW (not safe for work). |
+| rateLimit | number | Slowmode rate limit per guild member. |
 | topic | string/nil | The channel's topic. This should be between 1 and 1024 characters. |
 ## Methods Inherited From [[GuildChannel]]
 
@@ -223,6 +224,15 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 >Returns a newly constructed cache of all webhook objects for the channel. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
 >
 >Returns: [[Cache]]
+
+### setRateLimit(limit)
+>| Parameter | Type |
+>|-|-|
+>| limit | number|
+>
+>Sets the channel's slowmode rate limit in seconds. This must be between 0 and 120. Passing 0 or `nil` will clear the limit.
+>
+>Returns: boolean
 
 ### setTopic(topic)
 >| Parameter | Type |

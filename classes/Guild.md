@@ -28,7 +28,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | iconURL | string/nil | The URL that can be used to view the guild's icon, if one is set. |
 | joinedAt | string | The date and time at which the current user joined the guild, represented as an ISO 8601 string plus microseconds when available. |
 | large | boolean | Whether the guild has an arbitrarily large amount of members. Guilds that are "large" will not initialize with all members. |
-| lazy | boolean | Whether the guild has follows rules for the lazy-loading of client data. |
+| lazy | boolean | Whether the guild follows rules for the lazy-loading of client data. |
 | me | [[Member]]/nil | Equivalent to `Guild.members:get(Guild.client.user.id)`. |
 | members | [[Cache]] | An iterable cache of all members that exist in this guild and have been already loaded. If the `cacheAllMembers` client option (and the `syncGuilds` option for user-accounts) is enabled on start-up, then all members will be cached. Otherwise, offline members may not be cached. To access a member that may exist, but is not cached, use `Guild:getMember`. |
 | mfaLevel | number | The guild's multi-factor (or two-factor) verification level setting. A value of 0 indicates that MFA is not required; a value of 1 indicates that MFA is required for administrative actions. |
