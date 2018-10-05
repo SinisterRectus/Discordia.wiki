@@ -2,44 +2,38 @@
 
 Represents an entry made into a guild's audit log.
 
+## Properties
+| Name | Type | Description |
+|-|-|-|
+| changes | table/nil | A table of audit log change objects. The key represents the property of the changed target and the value contains a table of `new` and possibly `old`, representing the property's new and old value. |
+| options | table/nil | A table of optional audit log information. |
+| actionType | number | The action type the audit log entry represents. Use the `actionType` enumeration for a human-readable representation. |
+| targetId | string/nil | The [[Snowflake]] ID of the affected object. |
+| reason | string/nil | The reason provided by the user for the change. |
+| guild | [[Guild]] | The guild to which this audit log entry belongs to. |
 ## Methods
 
-### `*` getTarget()
-Gets the target object of the affected entity. The returned object can be:
- - [[Guild]]
- - [[GuildChannel]]
- - [[User]]
- - [[Member]]
- - [[Role]]
- - [[Webhook]]
- - [[Emoji]]
- - nil
+### getTarget()
+>
+>Gets the target object of the affected entity. The target can be one of the following: [[Guild]], [[GuildChannel]], [[User]], [[Member]], [[Role]], [[Webhook]], [[Emoji]], nil 
+>
+>Returns: *
 
-### `table`, `table` getBeforeAfter()
-Returns two table's of the target's properties before the change, and after the change.
+### getBeforeAfter()
+>
+>Returns two tables that contain the target's properties before and after the change respectively.
+>
+>Returns: table, table
 
-### `User` getUser()
-Gets the user who performed the changes.
+### getUser()
+>
+>Gets the user who performed the changes.
+>
+>Returns: [[User]]
 
-### `Member` getMember()
-Gets the member object of the user who performed the changes.
+### getMember()
+>
+>Returns the member object of the user who performed the changes. Functionally equivalent to `AuditLogEntry.guild.members:get(AuditLogEntry:getUser().id)`
+>
+Returns: [[Member]]
 
-## Properties
-
-### `table | nil` changes
-A table of audit log change objects. The key represents the property of the changed target and the value contains a table of `new` and possibly `old`, representing the property's new and old value.
-
-### `table | nil` options
-A table of optional audit log information.
-
-### `number` actionType
-The action type. Use the `actionType `enumeration for a human-readable representation.
-
-### `string | nil` targetId
-The Snowflake ID of the affected entity. Will be `nil` for certain targets.
-
-### `string | nil` reason
-The reason provided by the user for the change.
-
-### `Guild` guild
-The guild in which this audit log entry was found.
