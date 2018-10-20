@@ -55,9 +55,9 @@ local function exec(arg, msg)
     if msg.author ~= msg.client.owner then return end
 
     local fn, syntaxError = load(arg) -- load the code
-    if not fn then return msg:reply(code(syntaxError)) -- handle syntax errors end
+    if not fn then return msg:reply(code(syntaxError)) end -- handle syntax errors
 
-    end
+end
 ```
 If a syntax error is discovered, it can be sent as a reply to the Discord message. If the function is created, we can execute the code that it represents:
 
