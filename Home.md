@@ -26,11 +26,11 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 - [[Errors and logging]]
 - [[Events]]
 - [[Extensions]]
-- [[Input resolution]] - TODO
+- [[Input resolution]]
 - [[Managing messages]]
 - [[Managing permissions]] - TODO
 - [[Sharding]] - TODO
-- [[Voice]] - TODO
+- [[Voice]]
 
 ## Class API
 

@@ -37,7 +37,7 @@ The FFmpeg executable does not need to be "loaded", but it must be in either you
 After you run your bot, you can attempt to connect to voice channels. This is done by calling `join` on a [[GuildVoiceChannel]]:
 ```lua
 client:on('ready', function()
-  local channel = client:getVoiceChannel('123456')
+  local channel = client:getChannel('123456')
   local connection = channel:join()
   connection:close()
 end)
@@ -59,7 +59,7 @@ If you have FFmpeg installed, you can stream the any audio or video file that FF
 
 ```lua
 client:on('ready', function()
-  local channel = client:getVoiceChannel('123456')
+  local channel = client:getChannel('123456')
   local connection = channel:join()
   connection:playFFmpeg('music.mp3')
 end)
@@ -69,7 +69,7 @@ File loading behavior is the same as above, where the filename can be used if it
 
 ```lua
 client:on('ready', function()
-  local channel = client:getVoiceChannel('123456')
+  local channel = client:getChannel('123456')
   local connection = channel:join()
   connection:playFFmpeg('music.mp3', 3000)
 end)
@@ -79,7 +79,7 @@ end)
 
 ```lua
 client:on('ready', function()
-  local channel = client:getVoiceChannel('123456')
+  local channel = client:getChannel('123456')
   local connection = channel:join()
   coroutine.wrap(function()
     connection:playFFmpeg('music.mp3')
@@ -96,7 +96,7 @@ Using the `playPCM` method, you can stream raw PCM data. The first argument must
 If the source is a Lua string, the string is treated as a 1-indexed, little-endian, byte array interpreted as 48 kHz, interleaved 2-channel, 16-bit PCM. Thus, if you have a WAVE that is already in this format, you can do the following:
 ```lua
 client:on('ready', function()
-  local channel = client:getVoiceChannel('123456')
+  local channel = client:getChannel('123456')
   local connection = channel:join()
   local file = io.open('music.wav', 'rb')
   file:seek('set', 44) -- skip the header
@@ -121,7 +121,7 @@ local function sine(freq, amp)
 end
 
 client:on('ready', function()
-  local channel = client:getVoiceChannel('123456')
+  local channel = client:getChannel('123456')
   local connection = channel:join()
   local generator = sine(440, 1) -- freq in Hz, amplitude 0 to 1
   connection:playPCM(generator, 3000) -- duration in ms
