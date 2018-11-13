@@ -11,8 +11,6 @@ Due to Luvit/LuaJIT's lack of native 64-bit integers, integers are resolved as s
 - LuaJIT int64_t or uint64_t via `tostring(int):match('%d*')`
 - [[Date]] via `Date:toSnowflake()`
 
-Lua number or string that can be converted to a number with the built-in `tonumber` function. For Snowflake IDs, strings should be used.
-
 ### User ID
 - [[User]] object via `User.id`
 - [[Member]] object via `Member.user.id`
