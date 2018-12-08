@@ -84,13 +84,22 @@ The enumerations are designed to be compatible with the Discord API. They are no
 | pendingIncoming | 3     |
 | pendingOutgoing | 4     |
 
-### gameType
+### activityType
 
 | name      | value |
 |-----------|-------|
 | default   | 0     |
 | streaming | 1     |
 | listening | 2     |
+
+### status
+
+| name         | value     |
+|--------------|-----------|
+| online       | online    |
+| idle         | idle      |
+| doNotDisturb | dnd       |
+| invisible    | invisible |
 
 ### verificationLevel
 
