@@ -41,8 +41,8 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | shardId | number | The ID of the shard on which this guild is served. If only one shard is in operation, then this will always be 0. |
 | splash | string/nil | The hash for the guild's custom splash image, if one is set. Only partnered guilds may have this. |
 | splashURL | string/nil | The URL that can be used to view the guild's custom splash image, if one is set. Only partnered guilds may have this. |
-| systemChannel | [[GuildTextChannel]]/nil | The channel where Discord's join messages will be displayed |
-| systemChannelId | string/nil | The channel id where Discord's join messages will be displayed |
+| systemChannel | [[GuildTextChannel]]/nil | The channel where Discord's join messages will be displayed. |
+| systemChannelId | string/nil | The channel id where Discord's join messages will be displayed. |
 | textChannels | [[Cache]] | An iterable cache of all text channels that exist in this guild. |
 | totalMemberCount | number | The total number of members that belong to this guild. This should always be greater than or equal to the total number of cached members. |
 | unavailable | boolean | Whether the guild is unavailable. If the guild is unavailable, then no property is guaranteed to exist except for this one and the guild's ID. |
@@ -117,7 +117,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 
 ### delete()
 >
->Permanently deletes the guild. This cannot be undone!
+>Permanently deletes the guild. The current user must owner the server. This cannot be undone!
 >
 >Returns: boolean
 
@@ -141,7 +141,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 
 ### getBans()
 >
->Returns a newly constructed cache of all ban objects for the guild. The cache is not automatically updated via gateway events, but the internally referenced user objects may be updated. You must call this method again to guarantee that the objects are up to date.
+>Returns a newly constructed cache of all ban objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
 >
 >Returns: [[Cache]]
 
@@ -229,7 +229,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >|-|-|:-:|
 >| days | number | ✔ |
 >
->Prunes (removes) inactive, roleless members from the guild.
+>Prunes (removes) inactive, roleless members from the guild who have not been online in the last provided days.
 >
 >Returns: number
 
@@ -325,7 +325,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >|-|-|
 >| id | Channel-Id-Resolvable|
 >
->Transfers ownership of the guild to another user. Only the current guild owner can do this.
+>Sets the guild's join message channel.
 >
 >Returns: boolean
 

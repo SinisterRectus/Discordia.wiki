@@ -17,14 +17,14 @@ Represents a channel category in a Discord guild, used to organize individual te
 
 | Name | Type | Description |
 |-|-|-|
-| textChannels | [[FilteredIterable]] | Returns all textChannels in the Category |
-| voiceChannels | [[FilteredIterable]] | Returns all voiceChannels in the Category |
+| textChannels | [[FilteredIterable]] | Iterable of all textChannels in the Category. |
+| voiceChannels | [[FilteredIterable]] | Iterable of all voiceChannels in the Category. |
 ## Methods Inherited From [[GuildChannel]]
 
 ### createInvite(payload)
->| Parameter | Type |
->|-|-|
->| payload | table|
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| payload | table | ✔ |
 >
 >Creates an invite to the channel. Optional payload fields are: - max_age:number time in seconds until expiration, default = 86400 (24 hours) - max_uses:number total number of uses allowed, default = 0 (unlimited) - temporary:boolean whether the invite grants temporary membership, default = false - unique:boolean whether a unique code should be guaranteed, default = false
 >
@@ -94,7 +94,7 @@ Represents a channel category in a Discord guild, used to organize individual te
 >|-|-|
 >| name | string|
 >
->Creates a new GuildTextChannel with this category as it's parent. `Guild:createTextChannel(name)`
+>Creates a new GuildTextChannel with this category as it's parent. Similar to `Guild:createTextChannel(name)`
 >
 >Returns: [[GuildTextChannel]]
 

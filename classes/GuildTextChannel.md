@@ -29,9 +29,9 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 ## Methods Inherited From [[GuildChannel]]
 
 ### createInvite(payload)
->| Parameter | Type |
->|-|-|
->| payload | table|
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| payload | table | ✔ |
 >
 >Creates an invite to the channel. Optional payload fields are: - max_age:number time in seconds until expiration, default = 86400 (24 hours) - max_uses:number total number of uses allowed, default = 0 (unlimited) - temporary:boolean whether the invite grants temporary membership, default = false - unique:boolean whether a unique code should be guaranteed, default = false
 >
@@ -138,7 +138,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 >| id | Message-ID-Resolvable |  |
 >| limit | number | ✔ |
 >
->Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel after a specific point. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+>Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel after a specific id. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
 >
 >Returns: [[SecondaryCache]]
 
@@ -158,7 +158,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 >| id | Message-ID-Resolvable |  |
 >| limit | number | ✔ |
 >
->Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel before a specific point. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+>Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel before a specific id. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
 >
 >Returns: [[SecondaryCache]]
 
@@ -194,7 +194,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 >|-|-|
 >| messages | Message-ID-Resolvables|
 >
->Bulk deletes multiple messages, from 2 to 100, from the channel.
+>Bulk deletes multiple messages, from 2 to 100, from the channel. Messages over 2 weeks old cannot be deleted and will discord will return an error.
 >
 >Returns: boolean
 

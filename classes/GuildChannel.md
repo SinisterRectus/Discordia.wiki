@@ -1,6 +1,6 @@
 #### *extends [[Channel]]*
 
-Abstract base class that defines the base methods and/or properties for all Discord guild channels.
+Abstract base class that defines the base methods and properties for all Discord guild channels.
 
 *Instances of this class should not be constructed by users.*
 
@@ -22,9 +22,9 @@ Abstract base class that defines the base methods and/or properties for all Disc
 ## Methods
 
 ### createInvite(payload)
->| Parameter | Type |
->|-|-|
->| payload | table|
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| payload | table | ✔ |
 >
 >Creates an invite to the channel. Optional payload fields are: - max_age:number time in seconds until expiration, default = 86400 (24 hours) - max_uses:number total number of uses allowed, default = 0 (unlimited) - temporary:boolean whether the invite grants temporary membership, default = false - unique:boolean whether a unique code should be guaranteed, default = false
 >

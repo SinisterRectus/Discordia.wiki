@@ -20,7 +20,7 @@ Represents an invitation to a Discord guild channel. Invites can be used to join
 | channelName | string | The name of the channel to which this invite belongs. |
 | channelType | number | The type of the channel to which this invite belongs. Use the `channelType` enumeration for a human-readable representation. |
 | code | string | The invite's code which can be used to identify the invite. |
-| createdAt | string | The date and time at which the invite was created, represented as an ISO 8601 string plus microseconds when available. This will not exist if the invite is accessed via `Client:getInvite`. |
+| createdAt | string/nil | The date and time at which the invite was created, represented as an ISO 8601 string plus microseconds when available. This will not exist if the invite is accessed via `Client:getInvite`. |
 | guildIcon | string/nil | The hash for the guild's custom icon, if one is set. |
 | guildIconURL | string/nil | The URL that can be used to view the guild's icon, if one is set. |
 | guildId | string | The Snowflake ID of the guild to which this invite belongs. |

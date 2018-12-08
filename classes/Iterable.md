@@ -1,4 +1,4 @@
-Abstract base class that defines the base methods and/or properties for a general purpose data structure with features that are better suited for an object-oriented environment.  Note: All sub-classes should implement their own `__init` and `iter` methods and all stored objects should have a `__hash` method.
+Abstract base class that defines the base methods and properties for a general purpose data structure with features that are better suited for an object-oriented environment.  Note: All sub-classes should implement their own `__init` and `iter` methods and all stored objects should have a `__hash` method.
 
 *Instances of this class should not be constructed by users.*
 

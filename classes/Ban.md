@@ -41,7 +41,7 @@ Represents a Discord guild ban. Essentially a combination of the banned user and
 
 ### delete()
 >
->Deletes the ban object, essentially unbanning the corresponding user. Equivalent to `Ban.guild:unbanUser(Ban.user)`.
+>Deletes the ban object, unbanning the corresponding user. Equivalent to `Ban.guild:unbanUser(Ban.user)`.
 >
 >Returns: boolean
 

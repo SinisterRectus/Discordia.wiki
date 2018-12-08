@@ -1,4 +1,4 @@
-Abstract base class that defines the base methods and/or properties for all Discord objects and structures. Container classes are constructed internally with information received from Discord and should never be manually constructed.
+Abstract base class that defines the base methods and properties for all Discord objects and structures. Container classes are constructed internally with information received from Discord and should never be manually constructed.
 
 *Instances of this class should not be constructed by users.*
 

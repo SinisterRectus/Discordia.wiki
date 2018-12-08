@@ -1,6 +1,6 @@
 #### *extends [[Snowflake]]*
 
-Abstract base class that defines the base methods and/or properties for all Discord channel types.
+Abstract base class that defines the base methods and properties for all Discord channel types.
 
 *Instances of this class should not be constructed by users.*
 

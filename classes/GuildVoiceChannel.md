@@ -18,15 +18,15 @@ Represents a voice channel in a Discord guild, where guild members can connect a
 | Name | Type | Description |
 |-|-|-|
 | bitrate | number | The channel's bitrate in bits per second (bps). This should be between 8000 and 96000 (or 128000 for partnered servers). |
-| connectedMembers | [[TableIterable]] | The channel's user limit. This should between 0 and 99 (where 0 is unlimited). |
+| connectedMembers | [[TableIterable]] | An iterable of all users connected to the channel. |
 | connection | [[VoiceConnection]]/nil | The VoiceConnection for this channel if one exists. |
 | userLimit | number | The amount of users allowed to be in this channel. Users with `moveMembers` permission ignore this limit. |
 ## Methods Inherited From [[GuildChannel]]
 
 ### createInvite(payload)
->| Parameter | Type |
->|-|-|
->| payload | table|
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| payload | table | ✔ |
 >
 >Creates an invite to the channel. Optional payload fields are: - max_age:number time in seconds until expiration, default = 86400 (24 hours) - max_uses:number total number of uses allowed, default = 0 (unlimited) - temporary:boolean whether the invite grants temporary membership, default = false - unique:boolean whether a unique code should be guaranteed, default = false
 >

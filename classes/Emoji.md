@@ -15,14 +15,14 @@ Represents a custom emoji object usable in message content and reactions. Standa
 
 | Name | Type | Description |
 |-|-|-|
-| animated | boolean | Whether this emoji is animated. (a .gif) |
+| animated | boolean | Whether this emoji is animated. |
 | guild | [[Guild]] | The guild in which the emoji exists. |
-| hash | string | An iterable array of roles that may be required to use this emoji, generally related to integration-managed emojis. Object order is not guaranteed. |
+| hash | string | String with the format `name:id`, used in HTTP requests. This is different from `Emoji:__hash`, which returns only the Snowflake ID. |
 | managed | boolean | Whether this emoji is managed by an integration such as Twitch or YouTube. |
 | mentionString | string | A string that, when included in a message content, may resolve as an emoji image in the official Discord client. |
 | name | string | The name of the emoji. |
 | requireColons | boolean | Whether this emoji requires colons to be used in the official Discord client. |
-| roles | [[ArrayIterable]] | An iterable of roles that have access to the emoji. |
+| roles | [[ArrayIterable]] | An iterable array of roles that may be required to use this emoji, generally related to integration-managed emojis. Object order is not guaranteed. |
 | url | string | The URL that can be used to view a full version of the emoji. |
 ## Methods Inherited From [[Snowflake]]
 

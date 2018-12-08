@@ -57,7 +57,7 @@ Represents a Discord guild role, which is used to assign priority, permissions, 
 ### disablePermissions(...)
 >| Parameter | Type |
 >|-|-|
->| ... | Permissions-Resolvables|
+>| ... | Permission-Resolvables|
 >
 >Disables individual permissions for this role. This does not necessarily fully disallow the permissions.
 >
@@ -78,7 +78,7 @@ Represents a Discord guild role, which is used to assign priority, permissions, 
 ### enablePermissions(...)
 >| Parameter | Type |
 >|-|-|
->| ... | Permissions-Resolvables|
+>| ... | Permission-Resolvables|
 >
 >Enables individual permissions for this role. This does not necessarily fully allow the permissions.
 >

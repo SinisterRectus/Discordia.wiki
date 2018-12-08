@@ -62,7 +62,7 @@ Represents an object that is used to allow or deny specific permissions for a ro
 
 ### delete()
 >
->Deletes the permission overwrite. This can be undone by created a new version of the same overwrite.
+>Deletes the permission overwrite. This can be undone by creating a new version of the same overwrite.
 >
 >Returns: boolean
 

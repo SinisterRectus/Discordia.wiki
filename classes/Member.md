@@ -1,6 +1,6 @@
 #### *extends [[UserPresence]]*
 
-Represents a Discord guild member. Though one user may be a member in more than one guild, each presence is represented by a different member object associated with that guild.
+Represents a Discord guild member. Though one user may be a member in more than one guild, each presence is represented by a different member object associated with that guild. Note that any method or property that exists for the User class is also available in the Member class.
 
 *Instances of this class should not be constructed by users.*
 

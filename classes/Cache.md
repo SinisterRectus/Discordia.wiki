@@ -1,6 +1,6 @@
 #### *extends [[Iterable]]*
 
-description
+Iterable class that holds references to Discordia Class objects in no particular order.
 
 *Instances of this class should not be constructed by users.*
 

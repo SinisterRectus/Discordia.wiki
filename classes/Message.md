@@ -27,10 +27,10 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 | guild | [[Guild]]/nil | The guild in which this message was sent. This will not exist if the message was not sent in a guild text channel. Equivalent to `Message.channel.guild`. |
 | link | string | URL that can be used to jump-to the message in the Discord client. |
 | member | [[Member]]/nil | The member object of the message's author. This will not exist if the message is not sent in a guild text channel or if the member object is not cached. Equivalent to `Message.guild.members:get(Message.author.id)`. |
-| mentionedChannels | [[ArrayIterable]] | An iterable array of all known channels that are mentioned in this message. If the client does not have the channel cached, then it will not appear here. Object order is not guaranteed. |
-| mentionedEmojis | [[ArrayIterable]] | An iterable array of all known emojis that are mentioned in this message. If the client does not have the emoji cached, then it will not appear here. Object order is not guaranteed. |
-| mentionedRoles | [[ArrayIterable]] | An iterable array of known roles that are mentioned in this message, excluding the default everyone role. The message must be in a guild text channel and the roles must be cached in that channel's guild for them to appear here. Object order is not guaranteed. |
-| mentionedUsers | [[ArrayIterable]] | An iterable array of all users that are mentioned in this message.  Object order is not guaranteed. |
+| mentionedChannels | [[ArrayIterable]] | An iterable array of all known channels that are mentioned in this message. If the client does not have the channel cached, then it will not appear here. |
+| mentionedEmojis | [[ArrayIterable]] | An iterable array of all known emojis that are mentioned in this message. If the client does not have the emoji cached, then it will not appear here. |
+| mentionedRoles | [[ArrayIterable]] | An iterable array of known roles that are mentioned in this message, excluding the default everyone role. The message must be in a guild text channel and the roles must be cached in that channel's guild for them to appear here. |
+| mentionedUsers | [[ArrayIterable]] | An iterable array of all users that are mentioned in this message. |
 | mentionsEveryone | boolean | Whether this message mentions @everyone or @here. |
 | nonce | string/number/boolean/nil | Used by the official Discord client to detect the success of a sent message. |
 | oldContent | string/table | Yields a table containing keys as timestamps and value as content of the message at that time. |
@@ -81,7 +81,7 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 >| emoji | Emoji-Resolvable |  |
 >| id | User-ID-Resolvable | ✔ |
 >
->Removes a reaction from the message. Note that this does not return the old reaction object; wait for the `reactionAdd` event instead. If no user is indicated, then this will remove the current user's reaction.
+>Removes a reaction from the message. Note that this does not return the old reaction object; wait for the `reactionRemove` event instead. If no user is indicated, then this will remove the current user's reaction.
 >
 >Returns: boolean
 

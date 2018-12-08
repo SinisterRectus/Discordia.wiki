@@ -1,6 +1,6 @@
 #### *extends [[Channel]]*
 
-Abstract base class that defines the base methods and/or properties for all Discord text channels.
+Abstract base class that defines the base methods and properties for all Discord text channels.
 
 *Instances of this class should not be constructed by users.*
 
@@ -59,7 +59,7 @@ Abstract base class that defines the base methods and/or properties for all Disc
 >| id | Message-ID-Resolvable |  |
 >| limit | number | ✔ |
 >
->Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel after a specific point. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+>Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel after a specific id. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
 >
 >Returns: [[SecondaryCache]]
 
@@ -79,7 +79,7 @@ Abstract base class that defines the base methods and/or properties for all Disc
 >| id | Message-ID-Resolvable |  |
 >| limit | number | ✔ |
 >
->Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel before a specific point. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+>Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel before a specific id. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
 >
 >Returns: [[SecondaryCache]]
 

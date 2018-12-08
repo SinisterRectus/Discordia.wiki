@@ -9,6 +9,14 @@ Wrapper for a bitfield that is more specifically used to represent Discord permi
 | Name | Type | Description |
 |-|-|-|
 | value | number | The raw decimal value that represents the permissions value. |
+## Static Methods
+
+### all()
+>
+>Returns a Permissions object with all permissions.
+>
+>Returns: [[Permissions]]
+
 ## Methods
 
 ### __eq()
