@@ -22,6 +22,10 @@ Due to Luvit/LuaJIT's lack of native 64-bit integers, integers are resolved as s
 - [[Message]] object via `Message.id`
 - Integer
 
+### Channel ID
+- [[Channel]] object via `Channel.id`
+- Integer
+
 ### Role ID
 - [[Role]] object via `Role.id`
 - Integer
@@ -32,6 +36,10 @@ Due to Luvit/LuaJIT's lack of native 64-bit integers, integers are resolved as s
 
 ### Guild ID
 - [[Guild]] object via `Guild.id`
+- Integer
+
+### Entry ID
+- [[AuditLogEntry]] object via `Entry.id`
 - Integer
 
 ### Message IDs
