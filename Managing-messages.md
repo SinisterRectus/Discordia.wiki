@@ -57,7 +57,7 @@ You can also use a table to format your outgoing message. Acceptable fields are 
   }
   ```
 
-- **embed** is a Lua table that produces a rich-formatted message. It must match the object outlined by the (official Discord docs)[https://discordapp.com/developers/docs/resources/channel#embed-object], including snake_case formatting. A `content` field is not required if `embed` is sent.
+- **embed** is a Lua table that produces a rich-formatted message. It must match the object outlined by the [official Discord docs](https://discordapp.com/developers/docs/resources/channel#embed-object), including snake_case formatting. A `content` field is not required if `embed` is sent.
   ```lua
   message.channel:send {
     embed = {
