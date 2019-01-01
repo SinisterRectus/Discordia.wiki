@@ -79,11 +79,12 @@ You can also use a table to format your outgoing message. Acceptable fields are 
     file = "lolcat.jpg",
   }
   ```
+
   ```lua
   channel:send {
     file = {"document.txt", "This is a text document."}
   }
- ```
+  ```
 
 - **files** is an array of files as defined above. This can be used simultaneously with the `file` field.
 
