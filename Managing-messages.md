@@ -130,8 +130,8 @@ Discordia applications can edit the content and embeds of their own messages wit
 ```lua
 message:setContent("Goodbye!")
 message:setEmbed {
-  description = "edited"
-  color = discordia.Color("#FFFFFF")
+  description = "edited",
+  color = discordia.Color("#FFFFFF").value
 }
 ```
 
