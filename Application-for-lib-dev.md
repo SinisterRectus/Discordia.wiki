@@ -1,1 +1,0 @@
-anyone other than sinister
