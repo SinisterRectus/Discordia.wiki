@@ -2,15 +2,15 @@ Before you start using **Discordia**, you will need to make a new Discord bot ap
 
 ## Creating Discord Applications 
 ### Step 1: Navigate to /developers/applications
-Point your browser to the url: discordapp.com/developers/applications/ or [click here](https://discordapp.com/developers/applications/)  
-this is where all Discord bots and OAuth applications are are born.
+Visit [the Discord applications page.](https://discordapp.com/developers/applications/) This is where all Discord bots and OAuth applications are are born.
 
 ### Step 2: Create your first Application
 - Click **Create an Application**
 - Enter your Application's name under **Name**  
 
-Description, and App Icon can be ignored for now and editted later. Description can be ignored entirely as it is for Discord OAuth
-App Icon will be the avatar for your bot, whilst Name will be the original username for your bot.  
+The description, and app icon can be ignored for now and edited later.
+
+The app icon will be the avatar for your bot, whilst Name will be the username for your bot.  
 
 Then hit the Big Blurple **Save Changes** Button at the bottom.  
 This will build your application and bring you to its page.  
@@ -40,14 +40,14 @@ Click **Copy** and your link will be copied to your clipboard. This will be the 
 **Adding bot to A Discord Server requires that you have `MANAGE_SERVER` or `ADMINISTRATOR` permissions or hold owner in the guild**
 
 ## Discord Developer Mode
-Discord Developer Mode allows you to right click and retrieve useful information about specific things.  
-This feature can be accessed via: `User Settings > Appearance > ADVANCED > Developer Mode`
+Discord Developer Mode allows you to right click and retrieve useful information about specific things, such as the ID of a message or user.  
+This feature can be accessed in the user settings via: `User Settings > Appearance > ADVANCED > Developer Mode`
 
 This allows you to get:
-- User ids
-- Guild ids
-- Channel and Category ids
-- Message ids
+- User IDs
+- Guild IDs
+- Channel and Category IDs
+- Message IDs
 
 ----
 
