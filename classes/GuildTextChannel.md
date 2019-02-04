@@ -194,7 +194,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 >|-|-|
 >| messages | Message-ID-Resolvables|
 >
->Bulk deletes multiple messages, from 2 to 100, from the channel. Messages over 2 weeks old cannot be deleted and will discord will return an error.
+>Bulk deletes multiple messages, from 2 to 100, from the channel. Messages over 2 weeks old cannot be deleted and will return an error.
 >
 >Returns: boolean
 
