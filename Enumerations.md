@@ -73,7 +73,10 @@ The enumerations are designed to be compatible with the Discord API. They are no
 | channelIconchange | 5     |
 | pinnedMessage     | 6     |
 | memberJoin        | 7     |
-
+| premiumGuildSubscription | 8 |
+| premiumGuildSubscriptionTier1 | 9 |
+| premiumGuildSubscriptionTier2 | 10 |
+| premiumGuildSubscriptionTier3 | 11 |
 ### relationshipType
 
 | name            | value |
