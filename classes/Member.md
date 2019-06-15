@@ -24,6 +24,7 @@ Represents a Discord guild member. Though one user may be a member in more than 
 | nickname | string/nil | The member's nickname, if one is set. |
 | roles | [[ArrayIterable]] | An iterable array of guild roles that the member has. This does not explicitly include the default everyone role. Object order is not guaranteed. |
 | voiceChannel | [[GuildVoiceChannel]]/nil | The voice channel to which this member is connected in the current guild. |
+| premiumSince | string/nil | The date and time at which the current member has boosted the guild, represented as an ISO 8601 string plus microseconds when available, will return nil if the member is not a booster.
 ## Methods Inherited From [[UserPresence]]
 
 ### __hash()
