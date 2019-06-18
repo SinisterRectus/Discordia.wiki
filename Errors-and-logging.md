@@ -46,6 +46,7 @@ local logger = discordia.Logger(logLevel, dateTime[, fileName])
 - logLevel: number
 - dateTime: string
 - fileName: string
+
 See above for human readable logLevels
 
 ### Methods
