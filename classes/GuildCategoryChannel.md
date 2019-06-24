@@ -13,6 +13,7 @@ Represents a channel category in a Discord guild, used to organize individual te
 | name | string | The name of the channel. This should be between 2 and 100 characters in length. |
 | permissionOverwrites | [[Cache]] | An iterable cache of all overwrites that exist in this channel. To access an overwrite that may exist, but is not cached, use `GuildChannel:getPermissionOverwriteFor`. |
 | position | number | The position of the channel, where 0 is the highest. |
+| private | boolean | Whether the "everyone" role has permission to view this channel. In the Discord channel, private text channels are indicated with a lock icon and private voice channels are not visible. |
 ## Properties
 
 | Name | Type | Description |
@@ -26,7 +27,7 @@ Represents a channel category in a Discord guild, used to organize individual te
 >|-|-|:-:|
 >| payload | table | ✔ |
 >
->Creates an invite to the channel. Optional payload fields are: - max_age:number time in seconds until expiration, default = 86400 (24 hours) - max_uses:number total number of uses allowed, default = 0 (unlimited) - temporary:boolean whether the invite grants temporary membership, default = false - unique:boolean whether a unique code should be guaranteed, default = false
+>Creates an invite to the channel. Optional payload fields are: max_age: number time in seconds until expiration, default = 86400 (24 hours), max_uses: number total number of uses allowed, default = 0 (unlimited), temporary: boolean whether the invite grants temporary membership, default = false, unique: boolean whether a unique code should be guaranteed, default = false
 >
 >Returns: [[Invite]]
 

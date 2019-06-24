@@ -8,7 +8,7 @@ Represents an entry made into a guild's audit log.
 
 | Name | Type | Description |
 |-|-|-|
-| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate. |
+| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate.  Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
 | id | string | The Snowflake ID that can be used to identify the object. This is guaranteed to be unique except in cases where an object shares the ID of its parent. |
 | timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available.  Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
 ## Properties
@@ -21,6 +21,7 @@ Represents an entry made into a guild's audit log.
 | options | table/nil | A table of optional audit log information. |
 | reason | string/nil | The reason provided by the user for the change. |
 | targetId | string/nil | The Snowflake ID of the affected entity. Will be `nil` for certain targets. |
+| userId | string | The Snowflake ID of the user who commited the action. |
 ## Methods Inherited From [[Snowflake]]
 
 ### __hash()
@@ -29,23 +30,29 @@ Represents an entry made into a guild's audit log.
 >
 >Returns: string
 
+### getDate()
+>
+>Returns a unique Date object that represents when the object was created by Discord.  Equivalent to `Date.fromSnowflake(Snowflake.id)`
+>
+>Returns: [[Date]]
+
 ## Methods
 
 ### getBeforeAfter()
 >
 >Returns two tables of the target's properties before the change, and after the change.
 >
->Returns: table
+>Returns: table, table
 
 ### getMember()
 >
 >Gets the member object of the user who performed the changes.
 >
->Returns: [[Member]]
+>Returns: [[Member]]/nil
 
 ### getTarget()
 >
->Gets the target object of the affected entity. The returned object can be:  - [[Guild]]  - [[GuildChannel]]  - [[User]]  - [[Member]]  - [[Role]]  - [[Webhook]]  - [[Emoji]]  - nil
+>Gets the target object of the affected entity. The returned object can be: [[Guild]], [[GuildChannel]], [[User]], [[Member]], [[Role]], [[Webhook]], [[Emoji]], nil
 >
 >Returns: *
 

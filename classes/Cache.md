@@ -14,7 +14,7 @@ Iterable class that holds references to Discordia Class objects in no particular
 
 ### __pairs()
 >
->Defines the behavior of the `pair` function. Returns an iterator that returns a `key, value` pair, where `key` is the result of calling `__hash` on the `value`.
+>Defines the behavior of the `pairs` function. Returns an iterator that returns a `key, value` pair, where `key` is the result of calling `__hash` on the `value`.
 >
 >Returns: function
 
@@ -53,6 +53,15 @@ Iterable class that holds references to Discordia Class objects in no particular
 >Iterates through all objects and calls a function `fn` that takes the objects as an argument.
 >
 >Returns: nil
+
+### pick(...)
+>| Parameter | Type |
+>|-|-|
+>| ... | string/function|
+>
+>This returns an iterator that, when called, returns the values from each encountered object, picked by the provided keys. If a key is a string, the objects are indexed with the string. If a key is a function, the function is called with the object passed as its first argument.
+>
+>Returns: function
 
 ### random()
 >

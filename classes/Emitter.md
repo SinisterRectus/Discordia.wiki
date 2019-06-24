@@ -77,16 +77,17 @@ Implements an asynchronous event emitter where callbacks can be subscribed to sp
 ### removeAllListeners(name)
 >| Parameter | Type |
 >|-|-|
->| name | string|
+>| name | string/nil|
 >
->Unregisters all callbacks from the named event.
+>Unregisters all callbacks for the emitter. If a name is passed, then only callbacks for that specific event are unregistered.
 >
 >Returns: nil
 
-### removeListener(name)
+### removeListener(name, fn)
 >| Parameter | Type |
 >|-|-|
 >| name | string|
+>| fn | function|
 >
 >Unregisters all instances of the callback from the named event.
 >
@@ -101,5 +102,5 @@ Implements an asynchronous event emitter where callbacks can be subscribed to sp
 >
 >When called inside of a coroutine, this will yield the coroutine until the named event is emitted. If a timeout (in milliseconds) is provided, the function will return after the time expires, regardless of whether the event is emitted, and `false` will be returned; otherwise, `true` is returned. If a predicate is provided, events that do not pass the predicate will be ignored.
 >
->Returns: boolean
+>Returns: boolean, ...
 

@@ -13,6 +13,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 | name | string | The name of the channel. This should be between 2 and 100 characters in length. |
 | permissionOverwrites | [[Cache]] | An iterable cache of all overwrites that exist in this channel. To access an overwrite that may exist, but is not cached, use `GuildChannel:getPermissionOverwriteFor`. |
 | position | number | The position of the channel, where 0 is the highest. |
+| private | boolean | Whether the "everyone" role has permission to view this channel. In the Discord channel, private text channels are indicated with a lock icon and private voice channels are not visible. |
 ## Properties Inherited From [[TextChannel]]
 
 | Name | Type | Description |
@@ -22,6 +23,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 
 | Name | Type | Description |
 |-|-|-|
+| isNews | boolean | Whether this channel is a news channel of type 5. |
 | members | [[FilteredIterable]] | A filtered iterable of guild members that have permission to read this channel. If you want to check whether a specific member has permission to read this channel, it would be better to get the member object elsewhere and use `Member:hasPermission` rather than check whether the member exists here. |
 | nsfw | boolean | Whether this channel is marked as NSFW (not safe for work). |
 | rateLimit | number | Slowmode rate limit per guild member. |
@@ -33,7 +35,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 >|-|-|:-:|
 >| payload | table | ✔ |
 >
->Creates an invite to the channel. Optional payload fields are: - max_age:number time in seconds until expiration, default = 86400 (24 hours) - max_uses:number total number of uses allowed, default = 0 (unlimited) - temporary:boolean whether the invite grants temporary membership, default = false - unique:boolean whether a unique code should be guaranteed, default = false
+>Creates an invite to the channel. Optional payload fields are: max_age: number time in seconds until expiration, default = 86400 (24 hours), max_uses: number total number of uses allowed, default = 0 (unlimited), temporary: boolean whether the invite grants temporary membership, default = false, unique: boolean whether a unique code should be guaranteed, default = false
 >
 >Returns: [[Invite]]
 

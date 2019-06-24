@@ -14,9 +14,12 @@ Abstract base class that defines the base methods and/or properties for classes 
 
 | Name | Type | Description |
 |-|-|-|
-| activity | [[Activity]] | The Activity that this presence represents. |
-| status | string | The user's online status (online, dnd, idle, offline). |
+| activity | [[Activity]]/nil | The Activity that this presence represents. |
+| desktopStatus | string | The user's desktop status (online, dnd, idle, offline). |
+| mobileStatus | string | The user's mobile status (online, dnd, idle, offline). |
+| status | string | The user's overall status (online, dnd, idle, offline). |
 | user | [[User]] | The user that this presence represents. |
+| webStatus | string | The user's web status (online, dnd, idle, offline). |
 ## Methods Inherited From [[Container]]
 
 ### __eq()

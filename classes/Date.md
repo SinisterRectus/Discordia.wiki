@@ -28,37 +28,37 @@ Represents a single moment in time and provides utilities for converting to and 
 >
 >Returns: [[Date]]
 
-### fromMicroseconds(t)
+### fromMicroseconds(us)
 >| Parameter | Type |
 >|-|-|
->| t | number|
+>| us | number|
 >
 >Constructs a new Date object from a Unix time in microseconds.
 >
 >Returns: [[Date]]
 
-### fromMilliseconds(t)
+### fromMilliseconds(ms)
 >| Parameter | Type |
 >|-|-|
->| t | number|
+>| ms | number|
 >
 >Constructs a new Date object from a Unix time in milliseconds.
 >
 >Returns: [[Date]]
 
-### fromSeconds(t)
+### fromSeconds(s)
 >| Parameter | Type |
 >|-|-|
->| t | number|
+>| s | number|
 >
 >Constructs a new Date object from a Unix time in seconds.
 >
 >Returns: [[Date]]
 
-### fromSnowflake(str)
+### fromSnowflake(id)
 >| Parameter | Type |
 >|-|-|
->| str | string|
+>| id | string|
 >
 >Constructs a new Date object from a Discord/Twitter Snowflake ID. Equivalent to `Date(Date.parseSnowflake(id))`.
 >
@@ -98,36 +98,42 @@ Represents a single moment in time and provides utilities for converting to and 
 >
 >Converts an ISO 8601 string into a Unix time in seconds. For compatibility with Discord's timestamp format, microseconds are also provided as a second return value.
 >
->Returns: number
+>Returns: number, number
 
-### parseSnowflake(str)
+### parseSnowflake(id)
 >| Parameter | Type |
 >|-|-|
->| str | string|
+>| id | string|
 >
 >Converts a Discord Snowflake ID into a Unix time in seconds. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate.
 >
 >Returns: number
 
-### parseTable(str)
+### parseTable(tbl)
 >| Parameter | Type |
 >|-|-|
->| str | string|
+>| tbl | table|
 >
 >Interprets a Lua date table as a local time and converts it to a Unix time in seconds. Equivalent to `os.time(tbl)`.
 >
 >Returns: number
 
-### parseTableUTC(str)
+### parseTableUTC(tbl)
 >| Parameter | Type |
 >|-|-|
->| str | string|
+>| tbl | table|
 >
 >Interprets a Lua date table as a UTC time and converts it to a Unix time in seconds. Equivalent to `os.time(tbl)` with a correction for UTC.
 >
 >Returns: number
 
 ## Methods
+
+### toHeader()
+>
+>Returns an RFC 2822 string that represents the stored date and time.
+>
+>Returns: string
 
 ### toISO(sep, tz)
 >| Parameter | Type | Optional |
@@ -155,7 +161,7 @@ Represents a single moment in time and provides utilities for converting to and 
 >
 >Returns the seconds and microseconds that are stored in the date object.
 >
->Returns: number
+>Returns: number, number
 
 ### toSeconds()
 >
@@ -165,19 +171,16 @@ Represents a single moment in time and provides utilities for converting to and 
 
 ### toSnowflake()
 >
->Returns an RFC 2822 string that represents the stored date and time.
->
->Returns: string
-
-### toSnowflake()
->
 >Returns a synthetic Discord Snowflake ID based on the stored date and time. Note that `Date.fromSnowflake(id):toSnowflake()` may not return the original Snowflake.
 >
 >Returns: string
 
-### toString()
+### toString(fmt)
+>| Parameter | Type | Optional |
+>|-|-|:-:|
+>| fmt | string | ✔ |
 >
->Returns a string from this Date object in human-readable form.
+>Returns a string from this Date object via Lua's `os.date`. If no format string is provided, the default is '%a %b %d %Y %T GMT%z (%Z)'.
 >
 >Returns: string
 

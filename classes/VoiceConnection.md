@@ -41,7 +41,7 @@ Represents a connection to a Discord voice server.
 >
 >Plays audio over the established connection using an FFmpeg process, assuming FFmpeg is properly configured. If a duration (in milliseconds) is provided, the audio stream will automatically stop after that time has elapsed; otherwise, it will play until the source is exhausted. The returned number is the time elapsed while streaming and the returned string is a message detailing the reason why the stream stopped. For more information about using FFmpeg, see the [[voice]] page.
 >
->Returns: number,
+>Returns: number, string
 
 ### playPCM(source, duration)
 >| Parameter | Type | Optional |
@@ -51,7 +51,7 @@ Represents a connection to a Discord voice server.
 >
 >Plays PCM data over the established connection. If a duration (in milliseconds) is provided, the audio stream will automatically stop after that time has elapsed; otherwise, it will play until the source is exhausted. The returned number is the time elapsed while streaming and the returned string is a message detailing the reason why the stream stopped. For more information about acceptable sources, see the [[voice]] page.
 >
->Returns: number,
+>Returns: number, string
 
 ### resumeStream()
 >

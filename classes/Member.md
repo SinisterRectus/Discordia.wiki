@@ -8,9 +8,12 @@ Represents a Discord guild member. Though one user may be a member in more than 
 
 | Name | Type | Description |
 |-|-|-|
-| activity | [[Activity]] | The Activity that this presence represents. |
-| status | string | The user's online status (online, dnd, idle, offline). |
+| activity | [[Activity]]/nil | The Activity that this presence represents. |
+| desktopStatus | string | The user's desktop status (online, dnd, idle, offline). |
+| mobileStatus | string | The user's mobile status (online, dnd, idle, offline). |
+| status | string | The user's overall status (online, dnd, idle, offline). |
 | user | [[User]] | The user that this presence represents. |
+| webStatus | string | The user's web status (online, dnd, idle, offline). |
 ## Properties
 
 | Name | Type | Description |
@@ -22,9 +25,9 @@ Represents a Discord guild member. Though one user may be a member in more than 
 | muted | boolean | Whether the member is voice muted in its guild. |
 | name | string | If the member has a nickname, then this will be equivalent to that nickname. Otherwise, this is equivalent to `Member.user.username`. |
 | nickname | string/nil | The member's nickname, if one is set. |
+| premiumSince | string/nil | The date and time at which the current member boosted the guild, represented as an ISO 8601 string plus microseconds when available. |
 | roles | [[ArrayIterable]] | An iterable array of guild roles that the member has. This does not explicitly include the default everyone role. Object order is not guaranteed. |
 | voiceChannel | [[GuildVoiceChannel]]/nil | The voice channel to which this member is connected in the current guild. |
-| premiumSince | string/nil | The date and time at which the current member has boosted the guild, represented as an ISO 8601 string plus microseconds when available, will return nil if the member is not a booster.
 ## Methods Inherited From [[UserPresence]]
 
 ### __hash()

@@ -61,6 +61,12 @@ Wrapper for 24-bit colors packed as a decimal value. See the static constructors
 
 ## Methods
 
+### copy()
+>
+>Returns a new copy of the original color object.
+>
+>Returns: [[Color]]
+
 ### setBlue()
 >
 >Sets the color's blue-level.
@@ -81,21 +87,15 @@ Wrapper for 24-bit colors packed as a decimal value. See the static constructors
 
 ### toHSL()
 >
->Returns a new copy of the original color object.
->
->Returns: [[Color]]
-
-### toHSL()
->
 >Returns the hue, saturation, and lightness that represents the color value.
 >
->Returns: number
+>Returns: number, number, number
 
 ### toHSV()
 >
 >Returns the hue, saturation, and value that represents the color value.
 >
->Returns: number
+>Returns: number, number, number
 
 ### toHex()
 >
@@ -107,5 +107,5 @@ Wrapper for 24-bit colors packed as a decimal value. See the static constructors
 >
 >Returns the red, green, and blue values that are packed into the color value.
 >
->Returns: number
+>Returns: number, number, number
 

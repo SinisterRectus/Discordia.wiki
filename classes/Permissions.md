@@ -17,6 +17,15 @@ Wrapper for a bitfield that is more specifically used to represent Discord permi
 >
 >Returns: [[Permissions]]
 
+### fromMany(...)
+>| Parameter | Type |
+>|-|-|
+>| ... | Permission-Resolvables|
+>
+>Returns a Permissions object with all of the defined permissions.
+>
+>Returns: [[Permissions]]
+
 ## Methods
 
 ### __eq()
@@ -49,7 +58,7 @@ Wrapper for a bitfield that is more specifically used to represent Discord permi
 ### disable(...)
 >| Parameter | Type |
 >|-|-|
->| ... | Permissions-Resolvable|
+>| ... | Permission-Resolvables|
 >
 >Disables a specific permission or permissions. See the `permission` enumeration for acceptable permission values.
 >
@@ -64,7 +73,7 @@ Wrapper for a bitfield that is more specifically used to represent Discord permi
 ### enable(...)
 >| Parameter | Type |
 >|-|-|
->| ... | Permissions-Resolvable|
+>| ... | Permission-Resolvables|
 >
 >Enables a specific permission or permissions. See the `permission` enumeration for acceptable permission values.
 >
@@ -79,7 +88,7 @@ Wrapper for a bitfield that is more specifically used to represent Discord permi
 ### has(...)
 >| Parameter | Type |
 >|-|-|
->| ... | Permissions-Resolvable|
+>| ... | Permission-Resolvables|
 >
 >Returns whether this set has a specific permission or permissions. See the `permission` enumeration for acceptable permission values.
 >

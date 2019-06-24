@@ -8,7 +8,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 
 | Name | Type | Description |
 |-|-|-|
-| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate. |
+| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate.  Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
 | id | string | The Snowflake ID that can be used to identify the object. This is guaranteed to be unique except in cases where an object shares the ID of its parent. |
 | timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available.  Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
 ## Properties
@@ -18,17 +18,22 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | afkChannel | [[GuildVoiceChannel]]/nil | Equivalent to `Guild.voiceChannels:get(Guild.afkChannelId)`. |
 | afkChannelId | string/nil | The Snowflake ID of the channel that is used for AFK members, if one is set. |
 | afkTimeout | number | The guild's voice AFK timeout in seconds. |
+| banner | string/nil | The hash for the guild's custom banner, if one is set. |
+| bannerURL | string/nil | The URL that can be used to view the guild's banner, if one is set. |
 | categories | [[Cache]] | An iterable cache of all channel categories that exist in this guild. |
 | connection | [[VoiceConnection]]/nil | The VoiceConnection for this guild if one exists. |
 | defaultRole | [[Role]] | Equivalent to `Guild.roles:get(Guild.id)`. |
+| description | string/nil | The guild's custom description, if one exists. |
 | emojis | [[Cache]] | An iterable cache of all emojis that exist in this guild. Note that standard unicode emojis are not found here; only custom emojis. |
 | explicitContentSetting | number | The guild's explicit content level setting. See the `explicitContentLevel` enumeration for a human-readable representation. |
 | features | table | Raw table of VIP features that are enabled for the guild. |
 | icon | string/nil | The hash for the guild's custom icon, if one is set. |
 | iconURL | string/nil | The URL that can be used to view the guild's icon, if one is set. |
 | joinedAt | string | The date and time at which the current user joined the guild, represented as an ISO 8601 string plus microseconds when available. |
-| large | boolean | Whether the guild has an arbitrarily large amount of members. Guilds that are "large" will not initialize with all members. |
+| large | boolean | Whether the guild has an arbitrarily large amount of members. Guilds that are "large" will not initialize with all members cached. |
 | lazy | boolean | Whether the guild follows rules for the lazy-loading of client data. |
+| maxMembers | number/nil | The guild's maximum member count, if available. |
+| maxPresences | number/nil | The guild's maximum presence count, if available. |
 | me | [[Member]]/nil | Equivalent to `Guild.members:get(Guild.client.user.id)`. |
 | members | [[Cache]] | An iterable cache of all members that exist in this guild and have been already loaded. If the `cacheAllMembers` client option (and the `syncGuilds` option for user-accounts) is enabled on start-up, then all members will be cached. Otherwise, offline members may not be cached. To access a member that may exist, but is not cached, use `Guild:getMember`. |
 | mfaLevel | number | The guild's multi-factor (or two-factor) verification level setting. A value of 0 indicates that MFA is not required; a value of 1 indicates that MFA is required for administrative actions. |
@@ -36,8 +41,8 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | notificationSetting | number | The guild's default notification setting. See the `notficationSetting` enumeration for a human-readable representation. |
 | owner | [[Member]]/nil | Equivalent to `Guild.members:get(Guild.ownerId)`. |
 | ownerId | string | The Snowflake ID of the guild member that owns the guild. |
-| premiumTier | number | The current premium tier of the guild. |
-| premiumSubscriptionCount | number | The amount of members that have boosted the guild. |
+| premiumSubscriptionCount | number | The number of users that have upgraded the guild with nitro server boosting. |
+| premiumTier | number | The guild's premier tier affected by nitro server boosts. See the `premiumTier` enumeration for a human-readable representation |
 | region | string | The voice region that is used for all voice connections in the guild. |
 | roles | [[Cache]] | An iterable cache of all roles that exist in this guild. This includes the default everyone role. |
 | shardId | number | The ID of the shard on which this guild is served. If only one shard is in operation, then this will always be 0. |
@@ -48,6 +53,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | textChannels | [[Cache]] | An iterable cache of all text channels that exist in this guild. |
 | totalMemberCount | number | The total number of members that belong to this guild. This should always be greater than or equal to the total number of cached members. |
 | unavailable | boolean | Whether the guild is unavailable. If the guild is unavailable, then no property is guaranteed to exist except for this one and the guild's ID. |
+| vanityCode | string/nil | The guild's vanity invite URL code, if one exists. |
 | verificationLevel | number | The guild's verification level setting. See the `verificationLevel` enumeration for a human-readable representation. |
 | voiceChannels | [[Cache]] | An iterable cache of all voice channels that exist in this guild. |
 ## Methods Inherited From [[Snowflake]]
@@ -57,6 +63,12 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >Returns `Snowflake.id`
 >
 >Returns: string
+
+### getDate()
+>
+>Returns a unique Date object that represents when the object was created by Discord.  Equivalent to `Date.fromSnowflake(Snowflake.id)`
+>
+>Returns: [[Date]]
 
 ## Methods
 
@@ -128,7 +140,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >|-|-|:-:|
 >| query | table | ✔ |
 >
->Returns a newly constructed cache of audit log entry objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.  - query.limit: number - query.user: UserId Resolvable - query.before: EntryId Resolvable - query.type: ActionType Resolvable
+>Returns a newly constructed cache of audit log entry objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.  If included, the query parameters include: query.limit: number, query.user: UserId Resolvable query.before: EntryId Resolvable, query.type: ActionType Resolvable
 >
 >Returns: [[Cache]]
 
@@ -226,12 +238,13 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >
 >Returns: table
 
-### pruneMembers(days)
+### pruneMembers(days, count)
 >| Parameter | Type | Optional |
 >|-|-|:-:|
 >| days | number | ✔ |
+>| count | boolean | ✔ |
 >
->Prunes (removes) inactive, roleless members from the guild who have not been online in the last provided days.
+>Prunes (removes) inactive, roleless members from the guild who have not been online in the last provided days. If the `count` boolean is provided, the number of pruned members is returned; otherwise, `0` is returned.
 >
 >Returns: number
 
@@ -258,6 +271,15 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 >Sets the guild's AFK timeout in seconds.
 >
 >Returns: number
+
+### setBanner(banner)
+>| Parameter | Type |
+>|-|-|
+>| banner | Base64-Resolvable|
+>
+>Sets the guild's banner. To remove the banner, pass `nil`.
+>
+>Returns: boolean
 
 ### setExplicitContentSetting(explicit_content_filter)
 >| Parameter | Type |

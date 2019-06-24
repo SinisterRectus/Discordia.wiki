@@ -1,6 +1,6 @@
 #### *extends [[Emitter]]*
 
-The main point of entry into a Discordia application. All data relevant to Discord are accessible through a client instance or its child objects after a connection to Discord is established with the `run` method. In other words, client data should not be expected and most client methods should not be called until after the `ready` event is received. Base emitter methods may be called at any time. See [[client options]].
+The main point of entry into a Discordia application. All data relevant to Discord is accessible through a client instance or its child objects after a connection to Discord is established with the `run` method. In other words, client data should not be expected and most client methods should not be called until after the `ready` event is received. Base emitter methods may be called at any time. See [[client options]].
 
 ## Constructor
 
@@ -16,7 +16,7 @@ The main point of entry into a Discordia application. All data relevant to Disco
 | email | string/nil | The current user's owner's account's email address (user-accounts only). |
 | groupChannels | [[Cache]] | An iterable cache of all group channels that are visible to the client. Only user-accounts should have these. |
 | guilds | [[Cache]] | An iterable cache of all guilds that are visible to the client. Note that the guilds present here correspond to which shards the client is managing. If all shards are managed by one client, then all guilds will be present. |
-| mfaEnabled | boolean/nil | Whether the current user's owner's account has multi-factor (or two-factor) authentication enabled. |
+| mfaEnabled | boolean/nil | Whether the current user's owner's account has multi-factor (or two-factor) authentication enabled. This is equivalent to `verified` |
 | owner | [[User]]/nil | User object representing the current user's owner. |
 | privateChannels | [[Cache]] | An iterable cache of all private channels that are visible to the client. The channel must exist and must be open for it to be cached here. To access a private channel that may exist but is not cached, `User:getPrivateChannel`. |
 | relationships | [[Cache]] | An iterable cache of all relationships that are visible to the client. Only user-accounts should have these. |
@@ -98,16 +98,17 @@ The main point of entry into a Discordia application. All data relevant to Disco
 ### removeAllListeners(name)
 >| Parameter | Type |
 >|-|-|
->| name | string|
+>| name | string/nil|
 >
->Unregisters all callbacks from the named event.
+>Unregisters all callbacks for the emitter. If a name is passed, then only callbacks for that specific event are unregistered.
 >
 >Returns: nil
 
-### removeListener(name)
+### removeListener(name, fn)
 >| Parameter | Type |
 >|-|-|
 >| name | string|
+>| fn | function|
 >
 >Unregisters all instances of the callback from the named event.
 >
@@ -122,7 +123,7 @@ The main point of entry into a Discordia application. All data relevant to Disco
 >
 >When called inside of a coroutine, this will yield the coroutine until the named event is emitted. If a timeout (in milliseconds) is provided, the function will return after the time expires, regardless of whether the event is emitted, and `false` will be returned; otherwise, `true` is returned. If a predicate is provided, events that do not pass the predicate will be ignored.
 >
->Returns: boolean
+>Returns: boolean, ...
 
 ## Methods
 
@@ -141,6 +142,12 @@ The main point of entry into a Discordia application. All data relevant to Disco
 >
 >Returns: boolean
 
+### getApplicationInformation()
+>
+>Returns a raw data table that contains information about the current OAuth2 application, with no formatting beyond what is provided by the Discord API.
+>
+>Returns: table
+
 ### getChannel(id)
 >| Parameter | Type |
 >|-|-|
@@ -152,7 +159,7 @@ The main point of entry into a Discordia application. All data relevant to Disco
 
 ### getConnections()
 >
->Returns a raw data table that contains a list of connections as provided by Discord, with no additional parsing. This is unrelated to voice connections.
+>Returns a raw data table that contains a list of connections as provided by Discord, with no formatting beyond what is provided by the Discord API. This is unrelated to voice connections.
 >
 >Returns: table
 
@@ -213,7 +220,7 @@ The main point of entry into a Discordia application. All data relevant to Disco
 
 ### listVoiceRegions()
 >
->Returns a raw data table that contains a list of voice regions as provided by Discord, with no additional parsing.
+>Returns a raw data table that contains a list of voice regions as provided by Discord, with no formatting beyond what is provided by the Discord API.
 >
 >Returns: table
 
@@ -223,7 +230,7 @@ The main point of entry into a Discordia application. All data relevant to Disco
 >| token | string |  |
 >| presence | table | ✔ |
 >
->Authenticates the current user via HTTPS and launches as many WSS gateway shards as are required or requested. By using coroutines that are automatically managed by Luvit libraries and a libuv event loop, multiple clients per process and multiple shards per client can operate concurrently. This should be the last method called after all other code and event handlers have been initialized.
+>Authenticates the current user via HTTPS and launches as many WSS gateway shards as are required or requested. By using coroutines that are automatically managed by Luvit libraries and a libuv event loop, multiple clients per process and multiple shards per client can operate concurrently. This should be the last method called after all other code and event handlers have been initialized. If a presence table is provided, it will act as if the user called `setStatus` and `setGame` after `run`.
 >
 >Returns: nil
 
