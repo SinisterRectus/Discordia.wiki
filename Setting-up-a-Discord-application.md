@@ -24,8 +24,8 @@ This will prompt you about the repercussions of creating a bot account, after re
 You will see that your Bot Section has changed quite a bit with information about the user.
 
 ### Getting and using your Token
-You will see `Click to Reveal Token` in your Bot Information Section, your Token is sensitive information and should NEVER be shared. Be aware that the second section of your token is a base64 encoded timestamp of when it was created, so refreshing the page will regenerate the second section of your token.  
-If your token does get into somebody's hands who shouldn't have it click the: **Regenerate** button, this will invalidate all prior tokens.
+You will see `Click to Reveal Token` in your Bot Information Section, your Token is sensitive information and should NEVER be shared. Be aware that the second section of your token is a base64 encoded timestamp of when it was created, so refreshing the page will change the second section of your token.  
+If your token does get into somebody's hands who shouldn't have it click the **Regenerate** button, this will invalidate all prior tokens.
 
 ### Using your Token
 Once inside your bot file you will call `client:run('Bot TOKEN')`, replacing `TOKEN` with the token received above.
