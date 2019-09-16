@@ -49,7 +49,7 @@ end)
 ```
 
 
-This is what Authenticates your bot with the Discord Gateway and Discordia; replace `TOKEN` with your bot's token. **Note that all tokens MUST be prefixed with "Bot "!**
+This is what Authenticates your bot with the Discord Gateway and Discordia; replace `TOKEN` with your bot's token. **Note that all tokens MUST be prefixed with "Bot "! (including the space)**
 ```lua
 client:run('Bot TOKEN')
 ```
