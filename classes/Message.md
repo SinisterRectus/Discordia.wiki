@@ -4,13 +4,16 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited From [[Snowflake]]
+## Properties Inherited [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
-| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate.  Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
+| client | [[Client]] | A shortcut to the client object to which this container is visible. |
+| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate. Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
 | id | string | The Snowflake ID that can be used to identify the object. This is guaranteed to be unique except in cases where an object shares the ID of its parent. |
-| timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available.  Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
+| parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+| timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available. Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
+
 ## Properties
 
 | Name | Type | Description |
@@ -39,89 +42,133 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 | tts | boolean | Whether this message is a text-to-speech message. |
 | type | number | The message type. Use the `messageType` enumeration for a human-readable representation. |
 | webhookId | string/nil | The ID of the webhook that generated this message, if applicable. |
+
 ## Methods Inherited From [[Snowflake]]
 
+### __eq()
+
+Defines the behavior of the `==` operator. Allows containers to be directly compared according to their type and `__hash` return values.
+
+**Returns:** boolean
+
+----
+
 ### __hash()
->
->Returns `Snowflake.id`
->
->Returns: string
+
+Returns `Snowflake.id`
+
+**Returns:** string
+
+----
+
+### __tostring()
+
+Defines the behavior of the `tostring` function. All containers follow the format `ClassName: hash`.
+
+**Returns:** string
+
+----
 
 ### getDate()
->
->Returns a unique Date object that represents when the object was created by Discord.  Equivalent to `Date.fromSnowflake(Snowflake.id)`
->
->Returns: [[Date]]
+
+Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
+
+**Returns:** [[Date]]
+
+----
 
 ## Methods
 
 ### addReaction(emoji)
->| Parameter | Type |
->|-|-|
->| emoji | Emoji-Resolvable|
->
->Adds a reaction to the message. Note that this does not return the new reaction object; wait for the `reactionAdd` event instead.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| emoji | Emoji-Resolvable |
+
+Adds a reaction to the message. Note that this does not return the new reaction object; wait for the `reactionAdd` event instead.
+
+**Returns:** boolean
+
+----
 
 ### clearReactions()
->
->Removes all reactions from the message.
->
->Returns: boolean
+
+Removes all reactions from the message.
+
+**Returns:** boolean
+
+----
 
 ### delete()
->
->Permanently deletes the message. This cannot be undone!
->
->Returns: boolean
+
+Permanently deletes the message. This cannot be undone!
+
+**Returns:** boolean
+
+----
 
 ### pin()
->
->Pins the message in the channel.
->
->Returns: boolean
+
+Pins the message in the channel.
+
+**Returns:** boolean
+
+----
 
 ### removeReaction(emoji, id)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| emoji | Emoji-Resolvable |  |
->| id | User-ID-Resolvable | ✔ |
->
->Removes a reaction from the message. Note that this does not return the old reaction object; wait for the `reactionRemove` event instead. If no user is indicated, then this will remove the current user's reaction.
->
->Returns: boolean
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| emoji | Emoji-Resolvable |  |
+| id | User-ID-Resolvable | ✔ |
+
+Removes a reaction from the message. Note that this does not return the old reaction object; wait for the `reactionRemove` event instead. If no user is indicated, then this will remove the current user's reaction.
+
+**Returns:** boolean
+
+----
 
 ### reply(content)
->| Parameter | Type |
->|-|-|
->| content | string/table|
->
->Equivalent to `Message.channel:send(content)`.
->
->Returns: [[Message]]
+
+| Parameter | Type |
+|-|-|
+| content | string/table |
+
+Equivalent to `Message.channel:send(content)`.
+
+**Returns:** [[Message]]
+
+----
 
 ### setContent(content)
->| Parameter | Type |
->|-|-|
->| content | string|
->
->Sets the message's content. The message must be authored by the current user (ie: you cannot change the content of messages sent by other users). The content must be from 1 to 2000 characters in length.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| content | string |
+
+Sets the message's content. The message must be authored by the current user (ie: you cannot change the content of messages sent by other users). The content must be from 1 to 2000 characters in length.
+
+**Returns:** boolean
+
+----
 
 ### setEmbed(embed)
->| Parameter | Type |
->|-|-|
->| embed | table|
->
->Sets the message's embed. The message must be authored by the current user. (ie: you cannot change the embed of messages sent by other users).
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| embed | table |
+
+Sets the message's embed. The message must be authored by the current user. (ie: you cannot change the embed of messages sent by other users).
+
+**Returns:** boolean
+
+----
 
 ### unpin()
->
->Unpins the message in the channel.
->
->Returns: boolean
+
+Unpins the message in the channel.
+
+**Returns:** boolean
+
+----
 

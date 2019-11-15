@@ -4,13 +4,16 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited From [[Snowflake]]
+## Properties Inherited [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
-| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate.  Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
+| client | [[Client]] | A shortcut to the client object to which this container is visible. |
+| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate. Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
 | id | string | The Snowflake ID that can be used to identify the object. This is guaranteed to be unique except in cases where an object shares the ID of its parent. |
-| timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available.  Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
+| parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+| timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available. Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
+
 ## Properties
 
 | Name | Type | Description |
@@ -56,325 +59,446 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | vanityCode | string/nil | The guild's vanity invite URL code, if one exists. |
 | verificationLevel | number | The guild's verification level setting. See the `verificationLevel` enumeration for a human-readable representation. |
 | voiceChannels | [[Cache]] | An iterable cache of all voice channels that exist in this guild. |
+
 ## Methods Inherited From [[Snowflake]]
 
+### __eq()
+
+Defines the behavior of the `==` operator. Allows containers to be directly compared according to their type and `__hash` return values.
+
+**Returns:** boolean
+
+----
+
 ### __hash()
->
->Returns `Snowflake.id`
->
->Returns: string
+
+Returns `Snowflake.id`
+
+**Returns:** string
+
+----
+
+### __tostring()
+
+Defines the behavior of the `tostring` function. All containers follow the format `ClassName: hash`.
+
+**Returns:** string
+
+----
 
 ### getDate()
->
->Returns a unique Date object that represents when the object was created by Discord.  Equivalent to `Date.fromSnowflake(Snowflake.id)`
->
->Returns: [[Date]]
+
+Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
+
+**Returns:** [[Date]]
+
+----
 
 ## Methods
 
 ### banUser(id, reason, days)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| id | User-ID-Resolvable |  |
->| reason | string | ✔ |
->| days | number | ✔ |
->
->Bans a user/member from the guild with an optional reason. The `days` parameter is the number of days to consider when purging messages, up to 7.
->
->Returns: boolean
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| id | User-ID-Resolvable |  |
+| reason | string | ✔ |
+| days | number | ✔ |
+
+Bans a user/member from the guild with an optional reason. The `days` parameter is the number of days to consider when purging messages, up to 7.
+
+**Returns:** boolean
+
+----
 
 ### createCategory(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Creates a channel category in this guild. The name must be between 2 and 100 characters in length.
->
->Returns: [[GuildCategoryChannel]]
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Creates a channel category in this guild. The name must be between 2 and 100 characters in length.
+
+**Returns:** [[GuildCategoryChannel]]
+
+----
 
 ### createEmoji(name, image)
->| Parameter | Type |
->|-|-|
->| name | string|
->| image | Base64-Resolvable|
->
->Creates a new emoji in this guild. The name must be between 2 and 32 characters in length. The image must not be over 256kb, any higher will return a 400 Bad Request
->
->Returns: [[Emoji]]
+
+| Parameter | Type |
+|-|-|
+| name | string |
+| image | Base64-Resolvable |
+
+Creates a new emoji in this guild. The name must be between 2 and 32 characters in length. The image must not be over 256kb, any higher will return a 400 Bad Request
+
+**Returns:** [[Emoji]]
+
+----
 
 ### createRole(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Creates a new role in this guild. The name must be between 1 and 100 characters in length.
->
->Returns: [[Role]]
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Creates a new role in this guild. The name must be between 1 and 100 characters in length.
+
+**Returns:** [[Role]]
+
+----
 
 ### createTextChannel(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Creates a new text channel in this guild. The name must be between 2 and 100 characters in length.
->
->Returns: [[GuildTextChannel]]
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Creates a new text channel in this guild. The name must be between 2 and 100 characters in length.
+
+**Returns:** [[GuildTextChannel]]
+
+----
 
 ### createVoiceChannel(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Creates a new voice channel in this guild. The name must be between 2 and 100 characters in length.
->
->Returns: [[GuildVoiceChannel]]
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Creates a new voice channel in this guild. The name must be between 2 and 100 characters in length.
+
+**Returns:** [[GuildVoiceChannel]]
+
+----
 
 ### delete()
->
->Permanently deletes the guild. The current user must owner the server. This cannot be undone!
->
->Returns: boolean
+
+Permanently deletes the guild. The current user must owner the server. This cannot be undone!
+
+**Returns:** boolean
+
+----
 
 ### getAuditLogs(query)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| query | table | ✔ |
->
->Returns a newly constructed cache of audit log entry objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.  If included, the query parameters include: query.limit: number, query.user: UserId Resolvable query.before: EntryId Resolvable, query.type: ActionType Resolvable
->
->Returns: [[Cache]]
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| query | table | ✔ |
+
+Returns a newly constructed cache of audit log entry objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects. If included, the query parameters include: query.limit: number, query.user: UserId Resolvable query.before: EntryId Resolvable, query.type: ActionType Resolvable
+
+**Returns:** [[Cache]]
+
+----
 
 ### getBan(id)
->| Parameter | Type |
->|-|-|
->| id | User-ID-Resolvable|
->
->This will return a Ban object for a giver user if that user is banned from the guild; otherwise, `nil` is returned.
->
->Returns: [[Ban]]
+
+| Parameter | Type |
+|-|-|
+| id | User-ID-Resolvable |
+
+This will return a Ban object for a giver user if that user is banned from the guild; otherwise, `nil` is returned.
+
+**Returns:** [[Ban]]
+
+----
 
 ### getBans()
->
->Returns a newly constructed cache of all ban objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
->
->Returns: [[Cache]]
+
+Returns a newly constructed cache of all ban objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
+
+**Returns:** [[Cache]]
+
+----
 
 ### getChannel(id)
->| Parameter | Type |
->|-|-|
->| id | Channel-ID-Resolvable|
->
->Gets a text, voice, or category channel object by ID.
->
->Returns: [[GuildChannel]]
+
+| Parameter | Type |
+|-|-|
+| id | Channel-ID-Resolvable |
+
+Gets a text, voice, or category channel object by ID.
+
+**Returns:** [[GuildChannel]]
+
+----
 
 ### getEmoji(id)
->| Parameter | Type |
->|-|-|
->| id | Emoji-ID-Resolvable|
->
->Gets a emoji object by ID.
->
->Returns: [[Emoji]]
+
+| Parameter | Type |
+|-|-|
+| id | Emoji-ID-Resolvable |
+
+Gets a emoji object by ID.
+
+**Returns:** [[Emoji]]
+
+----
 
 ### getInvites()
->
->Returns a newly constructed cache of all invite objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
->
->Returns: [[Cache]]
+
+Returns a newly constructed cache of all invite objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
+
+**Returns:** [[Cache]]
+
+----
 
 ### getMember(id)
->| Parameter | Type |
->|-|-|
->| id | User-ID-Resolvable|
->
->Gets a member object by ID. If the object is already cached, then the cached object will be returned; otherwise, an HTTP request is made.
->
->Returns: [[Member]]
+
+| Parameter | Type |
+|-|-|
+| id | User-ID-Resolvable |
+
+Gets a member object by ID. If the object is already cached, then the cached object will be returned; otherwise, an HTTP request is made.
+
+**Returns:** [[Member]]
+
+----
 
 ### getPruneCount(days)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| days | number | ✔ |
->
->Returns the number of members that would be pruned from the guild if a prune were to be executed.
->
->Returns: number
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| days | number | ✔ |
+
+Returns the number of members that would be pruned from the guild if a prune were to be executed.
+
+**Returns:** number
+
+----
 
 ### getRole(id)
->| Parameter | Type |
->|-|-|
->| id | Role-ID-Resolvable|
->
->Gets a role object by ID.
->
->Returns: [[Role]]
+
+| Parameter | Type |
+|-|-|
+| id | Role-ID-Resolvable |
+
+Gets a role object by ID.
+
+**Returns:** [[Role]]
+
+----
 
 ### getWebhooks()
->
->Returns a newly constructed cache of all webhook objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
->
->Returns: [[Cache]]
+
+Returns a newly constructed cache of all webhook objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
+
+**Returns:** [[Cache]]
+
+----
 
 ### kickUser(id, reason)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| id | User-ID-Resolvable |  |
->| reason | string | ✔ |
->
->Kicks a user/member from the guild with an optional reason.
->
->Returns: boolean
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| id | User-ID-Resolvable |  |
+| reason | string | ✔ |
+
+Kicks a user/member from the guild with an optional reason.
+
+**Returns:** boolean
+
+----
 
 ### leave()
->
->Removes the current user from the guild.
->
->Returns: boolean
+
+Removes the current user from the guild.
+
+**Returns:** boolean
+
+----
 
 ### listVoiceRegions()
->
->Returns a raw data table that contains a list of available voice regions for this guild, as provided by Discord, with no additional parsing.
->
->Returns: table
+
+Returns a raw data table that contains a list of available voice regions for this guild, as provided by Discord, with no additional parsing.
+
+**Returns:** table
+
+----
 
 ### pruneMembers(days, count)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| days | number | ✔ |
->| count | boolean | ✔ |
->
->Prunes (removes) inactive, roleless members from the guild who have not been online in the last provided days. If the `count` boolean is provided, the number of pruned members is returned; otherwise, `0` is returned.
->
->Returns: number
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| days | number | ✔ |
+| count | boolean | ✔ |
+
+Prunes (removes) inactive, roleless members from the guild who have not been online in the last provided days. If the `count` boolean is provided, the number of pruned members is returned; otherwise, `0` is returned.
+
+**Returns:** number
+
+----
 
 ### requestMembers()
->
->Asynchronously loads all members for this guild. You do not need to call this if the `cacheAllMembers` client option (and the `syncGuilds` option for user-accounts) is enabled on start-up.
->
->Returns: boolean
+
+Asynchronously loads all members for this guild. You do not need to call this if the `cacheAllMembers` client option (and the `syncGuilds` option for user-accounts) is enabled on start-up.
+
+**Returns:** boolean
+
+----
 
 ### setAFKChannel(id)
->| Parameter | Type |
->|-|-|
->| id | Channel-ID-Resolvable|
->
->Sets the guild's AFK channel.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| id | Channel-ID-Resolvable |
+
+Sets the guild's AFK channel.
+
+**Returns:** boolean
+
+----
 
 ### setAFKTimeout(afk_timeout)
->| Parameter | Type |
->|-|-|
->| afk_timeout | number|
->
->Sets the guild's AFK timeout in seconds.
->
->Returns: number
+
+| Parameter | Type |
+|-|-|
+| afk_timeout | number |
+
+Sets the guild's AFK timeout in seconds.
+
+**Returns:** number
+
+----
 
 ### setBanner(banner)
->| Parameter | Type |
->|-|-|
->| banner | Base64-Resolvable|
->
->Sets the guild's banner. To remove the banner, pass `nil`.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| banner | Base64-Resolvable |
+
+Sets the guild's banner. To remove the banner, pass `nil`.
+
+**Returns:** boolean
+
+----
 
 ### setExplicitContentSetting(explicit_content_filter)
->| Parameter | Type |
->|-|-|
->| explicit_content_filter | number|
->
->Sets the guild's explicit content level setting. See the `explicitContentLevel` enumeration for acceptable values.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| explicit_content_filter | number |
+
+Sets the guild's explicit content level setting. See the `explicitContentLevel` enumeration for acceptable values.
+
+**Returns:** boolean
+
+----
 
 ### setIcon(icon)
->| Parameter | Type |
->|-|-|
->| icon | Base64-Resolvable|
->
->Sets the guild's icon. To remove the icon, pass `nil`.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| icon | Base64-Resolvable |
+
+Sets the guild's icon. To remove the icon, pass `nil`.
+
+**Returns:** boolean
+
+----
 
 ### setName(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Sets the guilds name. This must be between 2 and 100 characters in length.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Sets the guilds name. This must be between 2 and 100 characters in length.
+
+**Returns:** boolean
+
+----
 
 ### setNotificationSetting(default_message_notifications)
->| Parameter | Type |
->|-|-|
->| default_message_notifications | number|
->
->Sets the guild's default notification setting. See the `notficationSetting` enumeration for acceptable values.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| default_message_notifications | number |
+
+Sets the guild's default notification setting. See the `notficationSetting` enumeration for acceptable values.
+
+**Returns:** boolean
+
+----
 
 ### setOwner(id)
->| Parameter | Type |
->|-|-|
->| id | User-ID-Resolvable|
->
->Transfers ownership of the guild to another user. Only the current guild owner can do this.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| id | User-ID-Resolvable |
+
+Transfers ownership of the guild to another user. Only the current guild owner can do this.
+
+**Returns:** boolean
+
+----
 
 ### setRegion(region)
->| Parameter | Type |
->|-|-|
->| region | string|
->
->Sets the guild's voice region (eg: `us-east`). See `listVoiceRegions` for a list of acceptable regions.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| region | string |
+
+Sets the guild's voice region (eg: `us-east`). See `listVoiceRegions` for a list of acceptable regions.
+
+**Returns:** boolean
+
+----
 
 ### setSplash(splash)
->| Parameter | Type |
->|-|-|
->| splash | Base64-Resolvable|
->
->Sets the guild's splash. To remove the splash, pass `nil`.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| splash | Base64-Resolvable |
+
+Sets the guild's splash. To remove the splash, pass `nil`.
+
+**Returns:** boolean
+
+----
 
 ### setSystemChannel(id)
->| Parameter | Type |
->|-|-|
->| id | Channel-Id-Resolvable|
->
->Sets the guild's join message channel.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| id | Channel-Id-Resolvable |
+
+Sets the guild's join message channel.
+
+**Returns:** boolean
+
+----
 
 ### setVerificationLevel(verification_level)
->| Parameter | Type |
->|-|-|
->| verification_level | number|
->
->Sets the guild's verification level setting. See the `verificationLevel` enumeration for acceptable values.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| verification_level | number |
+
+Sets the guild's verification level setting. See the `verificationLevel` enumeration for acceptable values.
+
+**Returns:** boolean
+
+----
 
 ### sync()
->
->Asynchronously loads certain data and enables the receiving of certain events for this guild. You do not need to call this if the `syncGuilds` client option is enabled on start-up.  Note: This is only for user accounts. Bot accounts never need to sync guilds!
->
->Returns: boolean
+
+Asynchronously loads certain data and enables the receiving of certain events for this guild. You do not need to call this if the `syncGuilds` client option is enabled on start-up. Note: This is only for user accounts. Bot accounts never need to sync guilds!
+
+**Returns:** boolean
+
+----
 
 ### unbanUser(id, reason)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| id | User-ID-Resolvable |  |
->| reason | string | ✔ |
->
->Unbans a user/member from the guild with an optional reason.
->
->Returns: boolean
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| id | User-ID-Resolvable |  |
+| reason | string | ✔ |
+
+Unbans a user/member from the guild with an optional reason.
+
+**Returns:** boolean
+
+----
 

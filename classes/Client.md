@@ -5,9 +5,10 @@ The main point of entry into a Discordia application. All data relevant to Disco
 ## Constructor
 
 ### Client(options)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| options | table | ✔ |
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| options | table | ✔ |
 
 ## Properties
 
@@ -25,263 +26,346 @@ The main point of entry into a Discordia application. All data relevant to Disco
 | user | [[User]]/nil | User object representing the current user. |
 | users | [[Cache]] | An iterable cache of all users that are visible to the client. To access a user that may exist but is not cached, use `Client:getUser`. |
 | verified | boolean/nil | Whether the current user's owner's account is verified. |
+
 ## Methods Inherited From [[Emitter]]
 
 ### emit(name, ...)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| name | string |  |
->| ... | * | ✔ |
->
->Emits the named event and a variable number of arguments to pass to the event callbacks.
->
->Returns: nil
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| name | string |  |
+| ... | * | ✔ |
+
+Emits the named event and a variable number of arguments to pass to the event callbacks.
+
+**Returns:** nil
+
+----
 
 ### getListenerCount(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Returns the number of callbacks registered to the named event.
->
->Returns: number
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Returns the number of callbacks registered to the named event.
+
+**Returns:** number
+
+----
 
 ### getListeners(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Returns an iterator for all callbacks registered to the named event.
->
->Returns: function
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Returns an iterator for all callbacks registered to the named event.
+
+**Returns:** function
+
+----
 
 ### on(name, fn)
->| Parameter | Type |
->|-|-|
->| name | string|
->| fn | function|
->
->Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
->
->Returns: function
+
+| Parameter | Type |
+|-|-|
+| name | string |
+| fn | function |
+
+Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
+
+**Returns:** function
+
+----
 
 ### onSync(name, fn)
->| Parameter | Type |
->|-|-|
->| name | string|
->| fn | function|
->
->Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
->
->Returns: function
+
+| Parameter | Type |
+|-|-|
+| name | string |
+| fn | function |
+
+Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+
+**Returns:** function
+
+----
 
 ### once(name, fn)
->| Parameter | Type |
->|-|-|
->| name | string|
->| fn | function|
->
->Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
->
->Returns: function
+
+| Parameter | Type |
+|-|-|
+| name | string |
+| fn | function |
+
+Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
+
+**Returns:** function
+
+----
 
 ### onceSync(name, fn)
->| Parameter | Type |
->|-|-|
->| name | string|
->| fn | function|
->
->Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
->
->Returns: function
+
+| Parameter | Type |
+|-|-|
+| name | string |
+| fn | function |
+
+Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+
+**Returns:** function
+
+----
 
 ### removeAllListeners(name)
->| Parameter | Type |
->|-|-|
->| name | string/nil|
->
->Unregisters all callbacks for the emitter. If a name is passed, then only callbacks for that specific event are unregistered.
->
->Returns: nil
+
+| Parameter | Type |
+|-|-|
+| name | string/nil |
+
+Unregisters all callbacks for the emitter. If a name is passed, then only callbacks for that specific event are unregistered.
+
+**Returns:** nil
+
+----
 
 ### removeListener(name, fn)
->| Parameter | Type |
->|-|-|
->| name | string|
->| fn | function|
->
->Unregisters all instances of the callback from the named event.
->
->Returns: nil
+
+| Parameter | Type |
+|-|-|
+| name | string |
+| fn | function |
+
+Unregisters all instances of the callback from the named event.
+
+**Returns:** nil
+
+----
 
 ### waitFor(name, timeout, predicate)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| name | string |  |
->| timeout | number | ✔ |
->| predicate | function | ✔ |
->
->When called inside of a coroutine, this will yield the coroutine until the named event is emitted. If a timeout (in milliseconds) is provided, the function will return after the time expires, regardless of whether the event is emitted, and `false` will be returned; otherwise, `true` is returned. If a predicate is provided, events that do not pass the predicate will be ignored.
->
->Returns: boolean, ...
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| name | string |  |
+| timeout | number | ✔ |
+| predicate | function | ✔ |
+
+When called inside of a coroutine, this will yield the coroutine until the named event is emitted. If a timeout (in milliseconds) is provided, the function will return after the time expires, regardless of whether the event is emitted, and `false` will be returned; otherwise, `true` is returned. If a predicate is provided, events that do not pass the predicate will be ignored.
+
+**Returns:** boolean, ...
+
+----
 
 ## Methods
 
 ### createGroupChannel()
->
->Creates a new group channel. This method is only available for user accounts.
->
->Returns: [[GroupChannel]]
+
+Creates a new group channel. This method is only available for user accounts.
+
+**Returns:** [[GroupChannel]]
+
+----
 
 ### createGuild(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Creates a new guild. The name must be between 2 and 100 characters in length. This method may not work if the current user is in too many guilds. Note that this does not return the created guild object; wait for the corresponding `guildCreate` event if you need the object.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Creates a new guild. The name must be between 2 and 100 characters in length. This method may not work if the current user is in too many guilds. Note that this does not return the created guild object; wait for the corresponding `guildCreate` event if you need the object.
+
+**Returns:** boolean
+
+----
 
 ### getApplicationInformation()
->
->Returns a raw data table that contains information about the current OAuth2 application, with no formatting beyond what is provided by the Discord API.
->
->Returns: table
+
+Returns a raw data table that contains information about the current OAuth2 application, with no formatting beyond what is provided by the Discord API.
+
+**Returns:** table
+
+----
 
 ### getChannel(id)
->| Parameter | Type |
->|-|-|
->| id | Channel-ID-Resolvable|
->
->Gets a channel object by ID. For guild channels, the current user must be in the channel's guild and the client must be running the appropriate shard that serves the channel's guild.  For private channels, the channel must have been previously opened and cached. If the channel is not cached, `User:getPrivateChannel` should be used instead.
->
->Returns: [[Channel]]
+
+| Parameter | Type |
+|-|-|
+| id | Channel-ID-Resolvable |
+
+Gets a channel object by ID. For guild channels, the current user must be in the channel's guild and the client must be running the appropriate shard that serves the channel's guild. For private channels, the channel must have been previously opened and cached. If the channel is not cached, `User:getPrivateChannel` should be used instead.
+
+**Returns:** [[Channel]]
+
+----
 
 ### getConnections()
->
->Returns a raw data table that contains a list of connections as provided by Discord, with no formatting beyond what is provided by the Discord API. This is unrelated to voice connections.
->
->Returns: table
+
+Returns a raw data table that contains a list of connections as provided by Discord, with no formatting beyond what is provided by the Discord API. This is unrelated to voice connections.
+
+**Returns:** table
+
+----
 
 ### getEmoji(id)
->| Parameter | Type |
->|-|-|
->| id | Emoji-ID-Resolvable|
->
->Gets an emoji object by ID. The current user must be in the emoji's guild and the client must be running the appropriate shard that serves the emoji's guild.
->
->Returns: [[Emoji]]
+
+| Parameter | Type |
+|-|-|
+| id | Emoji-ID-Resolvable |
+
+Gets an emoji object by ID. The current user must be in the emoji's guild and the client must be running the appropriate shard that serves the emoji's guild.
+
+**Returns:** [[Emoji]]
+
+----
 
 ### getGuild(id)
->| Parameter | Type |
->|-|-|
->| id | Guild-ID-Resolvable|
->
->Gets a guild object by ID. The current user must be in the guild and the client must be running the appropriate shard that serves this guild. This method never makes an HTTP request to obtain a guild.
->
->Returns: [[Guild]]
+
+| Parameter | Type |
+|-|-|
+| id | Guild-ID-Resolvable |
+
+Gets a guild object by ID. The current user must be in the guild and the client must be running the appropriate shard that serves this guild. This method never makes an HTTP request to obtain a guild.
+
+**Returns:** [[Guild]]
+
+----
 
 ### getInvite(code, counts)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| code | string |  |
->| counts | boolean | ✔ |
->
->Gets an invite object by code. This always makes an HTTP request to obtain a static object that is not cached and is not updated by gateway events.
->
->Returns: [[Invite]]
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| code | string |  |
+| counts | boolean | ✔ |
+
+Gets an invite object by code. This always makes an HTTP request to obtain a static object that is not cached and is not updated by gateway events.
+
+**Returns:** [[Invite]]
+
+----
 
 ### getRole(id)
->| Parameter | Type |
->|-|-|
->| id | Role-ID-Resolvable|
->
->Gets a role object by ID. The current user must be in the role's guild and the client must be running the appropriate shard that serves the role's guild.
->
->Returns: [[Role]]
+
+| Parameter | Type |
+|-|-|
+| id | Role-ID-Resolvable |
+
+Gets a role object by ID. The current user must be in the role's guild and the client must be running the appropriate shard that serves the role's guild.
+
+**Returns:** [[Role]]
+
+----
 
 ### getUser(id)
->| Parameter | Type |
->|-|-|
->| id | User-ID-Resolvable|
->
->Gets a user object by ID. If the object is already cached, then the cached object will be returned; otherwise, an HTTP request is made. Under circumstances which should be rare, the user object may be an old version, not updated by gateway events.
->
->Returns: [[User]]
+
+| Parameter | Type |
+|-|-|
+| id | User-ID-Resolvable |
+
+Gets a user object by ID. If the object is already cached, then the cached object will be returned; otherwise, an HTTP request is made. Under circumstances which should be rare, the user object may be an old version, not updated by gateway events.
+
+**Returns:** [[User]]
+
+----
 
 ### getWebhook(id)
->| Parameter | Type |
->|-|-|
->| id | string|
->
->Gets a webhook object by ID. This always makes an HTTP request to obtain a static object that is not cached and is not updated by gateway events.
->
->Returns: [[Webhook]]
+
+| Parameter | Type |
+|-|-|
+| id | string |
+
+Gets a webhook object by ID. This always makes an HTTP request to obtain a static object that is not cached and is not updated by gateway events.
+
+**Returns:** [[Webhook]]
+
+----
 
 ### listVoiceRegions()
->
->Returns a raw data table that contains a list of voice regions as provided by Discord, with no formatting beyond what is provided by the Discord API.
->
->Returns: table
+
+Returns a raw data table that contains a list of voice regions as provided by Discord, with no formatting beyond what is provided by the Discord API.
+
+**Returns:** table
+
+----
 
 ### run(token, presence)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| token | string |  |
->| presence | table | ✔ |
->
->Authenticates the current user via HTTPS and launches as many WSS gateway shards as are required or requested. By using coroutines that are automatically managed by Luvit libraries and a libuv event loop, multiple clients per process and multiple shards per client can operate concurrently. This should be the last method called after all other code and event handlers have been initialized. If a presence table is provided, it will act as if the user called `setStatus` and `setGame` after `run`.
->
->Returns: nil
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| token | string |  |
+| presence | table | ✔ |
+
+Authenticates the current user via HTTPS and launches as many WSS gateway shards as are required or requested. By using coroutines that are automatically managed by Luvit libraries and a libuv event loop, multiple clients per process and multiple shards per client can operate concurrently. This should be the last method called after all other code and event handlers have been initialized. If a presence table is provided, it will act as if the user called `setStatus` and `setGame` after `run`.
+
+**Returns:** nil
+
+----
 
 ### setAFK(afk)
->| Parameter | Type |
->|-|-|
->| afk | boolean|
->
->Set the current user's AFK status on all shards that are managed by this client. This generally applies to user accounts and their push notifications.
->
->Returns: nil
+
+| Parameter | Type |
+|-|-|
+| afk | boolean |
+
+Set the current user's AFK status on all shards that are managed by this client. This generally applies to user accounts and their push notifications.
+
+**Returns:** nil
+
+----
 
 ### setAvatar(avatar)
->| Parameter | Type |
->|-|-|
->| avatar | Base64-Resolveable|
->
->Sets the client's avatar. To remove the avatar, pass an empty string or nil. This does not change the application image.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| avatar | Base64-Resolveable |
+
+Sets the client's avatar. To remove the avatar, pass an empty string or nil. This does not change the application image.
+
+**Returns:** boolean
+
+----
 
 ### setGame(game)
->| Parameter | Type |
->|-|-|
->| game | string/table|
->
->Sets the current users's game on all shards that are managed by this client. If a string is passed, it is treated as the game name. If a table is passed, it must have a `name` field and may optionally have a `url` or `type` field. Pass `nil` to remove the game status.
->
->Returns: nil
+
+| Parameter | Type |
+|-|-|
+| game | string/table |
+
+Sets the current users's game on all shards that are managed by this client. If a string is passed, it is treated as the game name. If a table is passed, it must have a `name` field and may optionally have a `url` or `type` field. Pass `nil` to remove the game status.
+
+**Returns:** nil
+
+----
 
 ### setStatus(status)
->| Parameter | Type |
->|-|-|
->| status | string|
->
->Sets the current users's status on all shards that are managed by this client. See the `status` enumeration for acceptable status values.
->
->Returns: nil
+
+| Parameter | Type |
+|-|-|
+| status | string |
+
+Sets the current users's status on all shards that are managed by this client. See the `status` enumeration for acceptable status values.
+
+**Returns:** nil
+
+----
 
 ### setUsername(username)
->| Parameter | Type |
->|-|-|
->| username | string|
->
->Sets the client's username. This must be between 2 and 32 characters in length. This does not change the application name.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| username | string |
+
+Sets the client's username. This must be between 2 and 32 characters in length. This does not change the application name.
+
+**Returns:** boolean
+
+----
 
 ### stop()
->
->Disconnects all shards and effectively stop their loops. This does not empty any data that the client may have cached.
->
->Returns: nil
+
+Disconnects all shards and effectively stop their loops. This does not empty any data that the client may have cached.
+
+**Returns:** nil
+
+----
 

@@ -9,35 +9,46 @@ Used to measure an elapsed period of time. If a truthy value is passed as an arg
 | Name | Type | Description |
 |-|-|-|
 | milliseconds | number | The total number of elapsed milliseconds. If the stopwatch is running, this will naturally be different each time that it is accessed. |
+
 ## Methods
 
 ### __tostring()
->
->Defines the behavior of the `tostring` function. Returns a string that represents the elapsed milliseconds for convenience of introspection.
->
->Returns: string
+
+Defines the behavior of the `tostring` function. Returns a string that represents the elapsed milliseconds for convenience of introspection.
+
+**Returns:** string
+
+----
 
 ### getTime()
->
->Returns a new Time object that represents the currently elapsed time. This is useful for "catching" the current time and comparing its many forms as required.
->
->Returns: [[Time]]
+
+Returns a new Time object that represents the currently elapsed time. This is useful for "catching" the current time and comparing its many forms as required.
+
+**Returns:** [[Time]]
+
+----
 
 ### reset()
->
->Effectively resets the stopwatch.
->
->Returns: nil
+
+Effectively resets the stopwatch.
+
+**Returns:** nil
+
+----
 
 ### start()
->
->Effectively starts the stopwatch.
->
->Returns: nil
+
+Effectively starts the stopwatch.
+
+**Returns:** nil
+
+----
 
 ### stop()
->
->Effectively stops the stopwatch.
->
->Returns: nil
+
+Effectively stops the stopwatch.
+
+**Returns:** nil
+
+----
 

@@ -4,12 +4,13 @@ Represents an invitation to a Discord guild channel. Invites can be used to join
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited From [[Container]]
+## Properties Inherited [[Container]]
 
 | Name | Type | Description |
 |-|-|-|
 | client | [[Client]] | A shortcut to the client object to which this container is visible. |
 | parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+
 ## Properties
 
 | Name | Type | Description |
@@ -37,31 +38,40 @@ Represents an invitation to a Discord guild channel. Invites can be used to join
 | revoked | boolean/nil | Whether the invite has been revoked. This will not exist if the invite is accessed via `Client:getInvite`. |
 | temporary | boolean/nil | Whether the invite grants temporary membership. This will not exist if the invite is accessed via `Client:getInvite`. |
 | uses | number/nil | How many times this invite has been used. This will not exist if the invite is accessed via `Client:getInvite`. |
+
 ## Methods Inherited From [[Container]]
 
 ### __eq()
->
->Defines the behavior of the `==` operator. Allows containers to be directly compared according to their type and `__hash` return values.
->
->Returns: boolean
+
+Defines the behavior of the `==` operator. Allows containers to be directly compared according to their type and `__hash` return values.
+
+**Returns:** boolean
+
+----
 
 ### __tostring()
->
->Defines the behavior of the `tostring` function. All containers follow the format `ClassName: hash`.
->
->Returns: string
+
+Defines the behavior of the `tostring` function. All containers follow the format `ClassName: hash`.
+
+**Returns:** string
+
+----
 
 ## Methods
 
 ### __hash()
->
->Returns `Invite.code`
->
->Returns: string
+
+Returns `Invite.code`
+
+**Returns:** string
+
+----
 
 ### delete()
->
->Permanently deletes the invite. This cannot be undone!
->
->Returns: boolean
+
+Permanently deletes the invite. This cannot be undone!
+
+**Returns:** boolean
+
+----
 

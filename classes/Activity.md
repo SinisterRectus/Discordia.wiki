@@ -21,3 +21,4 @@ Represents a Discord user's presence data, either plain game or streaming presen
 | textSmall | string/nil | string for the Rich Presence small image text. |
 | type | number/nil | The type of user's game status. See the `gameType` enumeration for a human-readable representation. |
 | url | string/nil | The URL that is set for a user's streaming game status. |
+

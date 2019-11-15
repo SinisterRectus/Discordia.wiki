@@ -4,13 +4,16 @@ Represents a Discord guild role, which is used to assign priority, permissions, 
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited From [[Snowflake]]
+## Properties Inherited [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
-| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate.  Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
+| client | [[Client]] | A shortcut to the client object to which this container is visible. |
+| createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate. Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
 | id | string | The Snowflake ID that can be used to identify the object. This is guaranteed to be unique except in cases where an object shares the ID of its parent. |
-| timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available.  Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
+| parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+| timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available. Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
+
 ## Properties
 
 | Name | Type | Description |
@@ -26,136 +29,196 @@ Represents a Discord guild role, which is used to assign priority, permissions, 
 | name | string | The name of the role. This should be between 1 and 100 characters in length. |
 | permissions | number | Represents the total permissions of the role as a decimal value. |
 | position | number | The position of the role, where 0 is the lowest. |
+
 ## Methods Inherited From [[Snowflake]]
 
+### __eq()
+
+Defines the behavior of the `==` operator. Allows containers to be directly compared according to their type and `__hash` return values.
+
+**Returns:** boolean
+
+----
+
 ### __hash()
->
->Returns `Snowflake.id`
->
->Returns: string
+
+Returns `Snowflake.id`
+
+**Returns:** string
+
+----
+
+### __tostring()
+
+Defines the behavior of the `tostring` function. All containers follow the format `ClassName: hash`.
+
+**Returns:** string
+
+----
 
 ### getDate()
->
->Returns a unique Date object that represents when the object was created by Discord.  Equivalent to `Date.fromSnowflake(Snowflake.id)`
->
->Returns: [[Date]]
+
+Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
+
+**Returns:** [[Date]]
+
+----
 
 ## Methods
 
 ### delete()
->
->Permanently deletes the role. This cannot be undone!
->
->Returns: boolean
+
+Permanently deletes the role. This cannot be undone!
+
+**Returns:** boolean
+
+----
 
 ### disableAllPermissions()
->
->Disables all permissions for this role. This does not necessarily fully disallow the permissions.
->
->Returns: boolean
+
+Disables all permissions for this role. This does not necessarily fully disallow the permissions.
+
+**Returns:** boolean
+
+----
 
 ### disableMentioning()
->
->Disallows anyone to mention this role in text messages.
->
->Returns: boolean
+
+Disallows anyone to mention this role in text messages.
+
+**Returns:** boolean
+
+----
 
 ### disablePermissions(...)
->| Parameter | Type |
->|-|-|
->| ... | Permission-Resolvables|
->
->Disables individual permissions for this role. This does not necessarily fully disallow the permissions.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| ... | Permission-Resolvables |
+
+Disables individual permissions for this role. This does not necessarily fully disallow the permissions.
+
+**Returns:** boolean
+
+----
 
 ### enableAllPermissions()
->
->Enables all permissions for this role. This does not necessarily fully allow the permissions.
->
->Returns: boolean
+
+Enables all permissions for this role. This does not necessarily fully allow the permissions.
+
+**Returns:** boolean
+
+----
 
 ### enableMentioning()
->
->Allows anyone to mention this role in text messages.
->
->Returns: boolean
+
+Allows anyone to mention this role in text messages.
+
+**Returns:** boolean
+
+----
 
 ### enablePermissions(...)
->| Parameter | Type |
->|-|-|
->| ... | Permission-Resolvables|
->
->Enables individual permissions for this role. This does not necessarily fully allow the permissions.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| ... | Permission-Resolvables |
+
+Enables individual permissions for this role. This does not necessarily fully allow the permissions.
+
+**Returns:** boolean
+
+----
 
 ### getColor()
->
->Returns a color object that represents the role's display color.
->
->Returns: [[Color]]
+
+Returns a color object that represents the role's display color.
+
+**Returns:** [[Color]]
+
+----
 
 ### getPermissions()
->
->Returns a permissions object that represents the permissions that this role has enabled.
->
->Returns: [[Permissions]]
+
+Returns a permissions object that represents the permissions that this role has enabled.
+
+**Returns:** [[Permissions]]
+
+----
 
 ### hoist()
->
->Causes members with this role to display above unhoisted roles in the member list.
->
->Returns: boolean
+
+Causes members with this role to display above unhoisted roles in the member list.
+
+**Returns:** boolean
+
+----
 
 ### moveDown(n)
->| Parameter | Type |
->|-|-|
->| n | number|
->
->Moves a role down its list. The parameter `n` indicates how many spaces the role should be moved, clamped to the lowest position, with a default of 1 if it is omitted. This will also normalize the positions of all roles. Note that the default everyone role cannot be moved.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| n | number |
+
+Moves a role down its list. The parameter `n` indicates how many spaces the role should be moved, clamped to the lowest position, with a default of 1 if it is omitted. This will also normalize the positions of all roles. Note that the default everyone role cannot be moved.
+
+**Returns:** boolean
+
+----
 
 ### moveUp(n)
->| Parameter | Type |
->|-|-|
->| n | number|
->
->Moves a role up its list. The parameter `n` indicates how many spaces the role should be moved, clamped to the highest position, with a default of 1 if it is omitted. This will also normalize the positions of all roles. Note that the default everyone role cannot be moved.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| n | number |
+
+Moves a role up its list. The parameter `n` indicates how many spaces the role should be moved, clamped to the highest position, with a default of 1 if it is omitted. This will also normalize the positions of all roles. Note that the default everyone role cannot be moved.
+
+**Returns:** boolean
+
+----
 
 ### setColor(color)
->| Parameter | Type |
->|-|-|
->| color | Color-Resolvable|
->
->Sets the role's display color.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| color | Color-Resolvable |
+
+Sets the role's display color.
+
+**Returns:** boolean
+
+----
 
 ### setName(name)
->| Parameter | Type |
->|-|-|
->| name | string|
->
->Sets the role's name. The name must be between 1 and 100 characters in length.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| name | string |
+
+Sets the role's name. The name must be between 1 and 100 characters in length.
+
+**Returns:** boolean
+
+----
 
 ### setPermissions(permissions)
->| Parameter | Type |
->|-|-|
->| permissions | Permissions-Resolvable|
->
->Sets the permissions that this role explicitly allows.
->
->Returns: boolean
+
+| Parameter | Type |
+|-|-|
+| permissions | Permissions-Resolvable |
+
+Sets the permissions that this role explicitly allows.
+
+**Returns:** boolean
+
+----
 
 ### unhoist()
->
->Causes member with this role to display amongst other unhoisted members.
->
->Returns: boolean
+
+Causes member with this role to display amongst other unhoisted members.
+
+**Returns:** boolean
+
+----
 

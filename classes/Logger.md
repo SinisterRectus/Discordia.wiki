@@ -3,22 +3,26 @@ Used to log formatted messages to stdout (the console) or to a file. The `dateTi
 ## Constructor
 
 ### Logger(level, dateTime, file)
->| Parameter | Type | Optional |
->|-|-|:-:|
->| level | number |  |
->| dateTime | string |  |
->| file | string | ✔ |
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| level | number |  |
+| dateTime | string |  |
+| file | string | ✔ |
 
 ## Methods
 
 ### log(level, msg, ...)
->| Parameter | Type |
->|-|-|
->| level | number|
->| msg | string|
->| ... | *|
->
->If the provided level is less than or equal to the log level set on initialization, this logs a message to stdout as defined by Luvit's `process` module and to a file if one was provided on initialization. The `msg, ...` pair is formatted according to `string.format` and returned if the message is logged.
->
->Returns: string
+
+| Parameter | Type |
+|-|-|
+| level | number |
+| msg | string |
+| ... | * |
+
+If the provided level is less than or equal to the log level set on initialization, this logs a message to stdout as defined by Luvit's `process` module and to a file if one was provided on initialization. The `msg, ...` pair is formatted according to `string.format` and returned if the message is logged.
+
+**Returns:** string
+
+----
 
