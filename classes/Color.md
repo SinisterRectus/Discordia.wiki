@@ -29,6 +29,8 @@ Wrapper for 24-bit colors packed as a decimal value. See the static constructors
 
 Constructs a new Color object from HSL values. Hue is allowed to overflow while saturation and lightness are clamped to [0, 1].
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Color]]
 
 ----
@@ -43,6 +45,8 @@ Constructs a new Color object from HSL values. Hue is allowed to overflow while 
 
 Constructs a new Color object from HSV values. Hue is allowed to overflow while saturation and value are clamped to [0, 1].
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Color]]
 
 ----
@@ -54,6 +58,8 @@ Constructs a new Color object from HSV values. Hue is allowed to overflow while 
 | hex | string |
 
 Constructs a new Color object from a hexadecimal string. The string may or may not be prefixed by `#`; all other characters are interpreted as a hex string.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Color]]
 
@@ -69,6 +75,8 @@ Constructs a new Color object from a hexadecimal string. The string may or may n
 
 Constructs a new Color object from RGB values. Values are allowed to overflow though one component will not overflow to the next component.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Color]]
 
 ----
@@ -79,6 +87,8 @@ Constructs a new Color object from RGB values. Values are allowed to overflow th
 
 Returns a new copy of the original color object.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Color]]
 
 ----
@@ -86,6 +96,8 @@ Returns a new copy of the original color object.
 ### setBlue()
 
 Sets the color's blue-level.
+
+*This method only operates on data in memory.*
 
 **Returns:** nil
 
@@ -95,6 +107,8 @@ Sets the color's blue-level.
 
 Sets the color's green-level.
 
+*This method only operates on data in memory.*
+
 **Returns:** nil
 
 ----
@@ -102,6 +116,8 @@ Sets the color's green-level.
 ### setRed()
 
 Sets the color's red-level.
+
+*This method only operates on data in memory.*
 
 **Returns:** nil
 
@@ -111,6 +127,8 @@ Sets the color's red-level.
 
 Returns the hue, saturation, and lightness that represents the color value.
 
+*This method only operates on data in memory.*
+
 **Returns:** number, number, number
 
 ----
@@ -118,6 +136,8 @@ Returns the hue, saturation, and lightness that represents the color value.
 ### toHSV()
 
 Returns the hue, saturation, and value that represents the color value.
+
+*This method only operates on data in memory.*
 
 **Returns:** number, number, number
 
@@ -127,6 +147,8 @@ Returns the hue, saturation, and value that represents the color value.
 
 Returns a 6-digit hexadecimal string that represents the color value.
 
+*This method only operates on data in memory.*
+
 **Returns:** string
 
 ----
@@ -134,6 +156,8 @@ Returns a 6-digit hexadecimal string that represents the color value.
 ### toRGB()
 
 Returns the red, green, and blue values that are packed into the color value.
+
+*This method only operates on data in memory.*
 
 **Returns:** number, number, number
 

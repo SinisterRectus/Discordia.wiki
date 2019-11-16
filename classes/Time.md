@@ -14,6 +14,8 @@ Represents a length of time and provides utilities for converting to and from di
 
 Constructs a new Time object from a value interpreted as days, where a day is equal to 24 hours.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Time]]
 
 ----
@@ -25,6 +27,8 @@ Constructs a new Time object from a value interpreted as days, where a day is eq
 | t | number |
 
 Constructs a new Time object from a value interpreted as hours, where an hour is equal to 60 minutes.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Time]]
 
@@ -38,6 +42,8 @@ Constructs a new Time object from a value interpreted as hours, where an hour is
 
 Constructs a new Time object from a value interpreted as milliseconds, the base unit represented.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Time]]
 
 ----
@@ -49,6 +55,8 @@ Constructs a new Time object from a value interpreted as milliseconds, the base 
 | t | number |
 
 Constructs a new Time object from a value interpreted as minutes, where a minute is equal to 60 seconds.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Time]]
 
@@ -62,6 +70,8 @@ Constructs a new Time object from a value interpreted as minutes, where a minute
 
 Constructs a new Time object from a value interpreted as seconds, where a second is equal to 1000 milliseconds.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Time]]
 
 ----
@@ -73,6 +83,8 @@ Constructs a new Time object from a value interpreted as seconds, where a second
 | t | table |
 
 Constructs a new Time object from a table of time values where the keys are defined in the constructors above (eg: `weeks`, `days`, `hours`).
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Time]]
 
@@ -86,6 +98,8 @@ Constructs a new Time object from a table of time values where the keys are defi
 
 Constructs a new Time object from a value interpreted as weeks, where a week is equal to 7 days.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Time]]
 
 ----
@@ -96,6 +110,8 @@ Constructs a new Time object from a value interpreted as weeks, where a week is 
 
 Returns the total number of days that the time object represents.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -103,6 +119,8 @@ Returns the total number of days that the time object represents.
 ### toHours()
 
 Returns the total number of hours that the time object represents.
+
+*This method only operates on data in memory.*
 
 **Returns:** number
 
@@ -112,6 +130,8 @@ Returns the total number of hours that the time object represents.
 
 Returns the total number of milliseconds that the time object represents.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -119,6 +139,8 @@ Returns the total number of milliseconds that the time object represents.
 ### toMinutes()
 
 Returns the total number of minutes that the time object represents.
+
+*This method only operates on data in memory.*
 
 **Returns:** number
 
@@ -128,6 +150,8 @@ Returns the total number of minutes that the time object represents.
 
 Returns the total number of seconds that the time object represents.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -135,6 +159,8 @@ Returns the total number of seconds that the time object represents.
 ### toString()
 
 Returns a string from the normalized time values that can be used to represent the time object in a string form.
+
+*This method only operates on data in memory.*
 
 **Returns:** string
 
@@ -144,6 +170,8 @@ Returns a string from the normalized time values that can be used to represent t
 
 Returns a table of normalized time values that can be used to represent the time object in a more human-readable form.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -151,6 +179,8 @@ Returns a table of normalized time values that can be used to represent the time
 ### toWeeks()
 
 Returns the total number of weeks that the time object represents.
+
+*This method only operates on data in memory.*
 
 **Returns:** number
 

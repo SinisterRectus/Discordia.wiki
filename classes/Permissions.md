@@ -16,6 +16,8 @@ Wrapper for a bitfield that is more specifically used to represent Discord permi
 
 Returns a Permissions object with all permissions.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Permissions]]
 
 ----
@@ -28,6 +30,8 @@ Returns a Permissions object with all permissions.
 
 Returns a Permissions object with all of the defined permissions.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Permissions]]
 
 ----
@@ -38,6 +42,8 @@ Returns a Permissions object with all of the defined permissions.
 
 Defines the behavior of the `==` operator. Allows permissions to be directly compared according to their value.
 
+*This method only operates on data in memory.*
+
 **Returns:** boolean
 
 ----
@@ -45,6 +51,8 @@ Defines the behavior of the `==` operator. Allows permissions to be directly com
 ### __tostring()
 
 Defines the behavior of the `tostring` function. Returns a readable list of permissions stored for convenience of introspection.
+
+*This method only operates on data in memory.*
 
 **Returns:** string
 
@@ -58,6 +66,8 @@ Defines the behavior of the `tostring` function. Returns a readable list of perm
 
 Returns a new Permissions object that contains the permissions that are not in `self`, but are in `other` (or the set of all permissions if omitted).
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Permissions]]
 
 ----
@@ -65,6 +75,8 @@ Returns a new Permissions object that contains the permissions that are not in `
 ### copy()
 
 Returns a new copy of the original permissions object.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Permissions]]
 
@@ -78,6 +90,8 @@ Returns a new copy of the original permissions object.
 
 Disables a specific permission or permissions. See the `permission` enumeration for acceptable permission values.
 
+*This method only operates on data in memory.*
+
 **Returns:** nil
 
 ----
@@ -85,6 +99,8 @@ Disables a specific permission or permissions. See the `permission` enumeration 
 ### disableAll()
 
 Disables all permissions values.
+
+*This method only operates on data in memory.*
 
 **Returns:** nil
 
@@ -98,6 +114,8 @@ Disables all permissions values.
 
 Enables a specific permission or permissions. See the `permission` enumeration for acceptable permission values.
 
+*This method only operates on data in memory.*
+
 **Returns:** nil
 
 ----
@@ -105,6 +123,8 @@ Enables a specific permission or permissions. See the `permission` enumeration f
 ### enableAll()
 
 Enables all permissions values.
+
+*This method only operates on data in memory.*
 
 **Returns:** nil
 
@@ -118,6 +138,8 @@ Enables all permissions values.
 
 Returns whether this set has a specific permission or permissions. See the `permission` enumeration for acceptable permission values.
 
+*This method only operates on data in memory.*
+
 **Returns:** boolean
 
 ----
@@ -129,6 +151,8 @@ Returns whether this set has a specific permission or permissions. See the `perm
 | other | [[Permissions]] |
 
 Returns a new Permissions object that contains the permissions that are in both `self` and `other` (bitwise AND).
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Permissions]]
 
@@ -142,6 +166,8 @@ Returns a new Permissions object that contains the permissions that are in both 
 
 Returns a new Permissions object that contains the permissions that are not in `self` or `other` (bitwise XOR).
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Permissions]]
 
 ----
@@ -149,6 +175,8 @@ Returns a new Permissions object that contains the permissions that are not in `
 ### toArray()
 
 Returns an array of the names of the permissions that this objects represents.
+
+*This method only operates on data in memory.*
 
 **Returns:** table
 
@@ -158,6 +186,8 @@ Returns an array of the names of the permissions that this objects represents.
 
 Returns the hexadecimal string that represents the permissions value.
 
+*This method only operates on data in memory.*
+
 **Returns:** string
 
 ----
@@ -165,6 +195,8 @@ Returns the hexadecimal string that represents the permissions value.
 ### toTable()
 
 Returns a table that represents the permissions value, where the keys are the permission names and the values are `true` or `false`.
+
+*This method only operates on data in memory.*
 
 **Returns:** table
 
@@ -177,6 +209,8 @@ Returns a table that represents the permissions value, where the keys are the pe
 | other | [[Permissions]] |
 
 Returns a new Permissions object that contains the permissions that are in either `self` or `other` (bitwise OR).
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Permissions]]
 

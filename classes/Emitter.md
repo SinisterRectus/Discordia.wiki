@@ -15,6 +15,10 @@ Implements an asynchronous event emitter where callbacks can be subscribed to sp
 
 Emits the named event and a variable number of arguments to pass to the event callbacks.
 
+*This method only operates on data in memory.*
+
+*This method may create and run a new coroutine.*
+
 **Returns:** nil
 
 ----
@@ -27,6 +31,8 @@ Emits the named event and a variable number of arguments to pass to the event ca
 
 Returns the number of callbacks registered to the named event.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -38,6 +44,8 @@ Returns the number of callbacks registered to the named event.
 | name | string |
 
 Returns an iterator for all callbacks registered to the named event.
+
+*This method only operates on data in memory.*
 
 **Returns:** function
 
@@ -52,6 +60,8 @@ Returns an iterator for all callbacks registered to the named event.
 
 Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
 
+*This method only operates on data in memory.*
+
 **Returns:** function
 
 ----
@@ -64,6 +74,8 @@ Subscribes a callback to be called every time the named event is emitted. Callba
 | fn | function |
 
 Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+
+*This method only operates on data in memory.*
 
 **Returns:** function
 
@@ -78,6 +90,8 @@ Subscribes a callback to be called every time the named event is emitted. Callba
 
 Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
 
+*This method only operates on data in memory.*
+
 **Returns:** function
 
 ----
@@ -91,6 +105,8 @@ Subscribes a callback to be called only the first time this event is emitted. Ca
 
 Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
 
+*This method only operates on data in memory.*
+
 **Returns:** function
 
 ----
@@ -102,6 +118,8 @@ Subscribes a callback to be called only the first time this event is emitted. Ca
 | name | string/nil |
 
 Unregisters all callbacks for the emitter. If a name is passed, then only callbacks for that specific event are unregistered.
+
+*This method only operates on data in memory.*
 
 **Returns:** nil
 
@@ -116,6 +134,8 @@ Unregisters all callbacks for the emitter. If a name is passed, then only callba
 
 Unregisters all instances of the callback from the named event.
 
+*This method only operates on data in memory.*
+
 **Returns:** nil
 
 ----
@@ -129,6 +149,8 @@ Unregisters all instances of the callback from the named event.
 | predicate | function | ✔ |
 
 When called inside of a coroutine, this will yield the coroutine until the named event is emitted. If a timeout (in milliseconds) is provided, the function will return after the time expires, regardless of whether the event is emitted, and `false` will be returned; otherwise, `true` is returned. If a predicate is provided, events that do not pass the predicate will be ignored.
+
+*This method only operates on data in memory.*
 
 **Returns:** boolean, ...
 

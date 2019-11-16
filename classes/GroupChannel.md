@@ -4,7 +4,7 @@ Represents a Discord group channel. Essentially a private channel that may have 
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[TextChannel]]
+## Properties Inherited From [[TextChannel]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -58,6 +58,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Indicates in the channel that the client's user "is typing".
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -65,6 +67,8 @@ Indicates in the channel that the client's user "is typing".
 ### getDate()
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Date]]
 
@@ -74,6 +78,8 @@ Returns a unique Date object that represents when the object was created by Disc
 
 Returns the first message found in the channel, if any exist. This is not a cache shortcut; an HTTP request is made each time this method is called.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[Message]]
 
 ----
@@ -81,6 +87,8 @@ Returns the first message found in the channel, if any exist. This is not a cach
 ### getLastMessage()
 
 Returns the last message found in the channel, if any exist. This is not a cache shortcut; an HTTP request is made each time this method is called.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Message]]
 
@@ -94,6 +102,8 @@ Returns the last message found in the channel, if any exist. This is not a cache
 
 Gets a message object by ID. If the object is already cached, then the cached object will be returned; otherwise, an HTTP request is made.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[Message]]
 
 ----
@@ -105,6 +115,8 @@ Gets a message object by ID. If the object is already cached, then the cached ob
 | limit | number | ✔ |
 
 Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[SecondaryCache]]
 
@@ -119,6 +131,8 @@ Returns a newly constructed cache of between 1 and 100 (default = 50) message ob
 
 Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel after a specific id. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[SecondaryCache]]
 
 ----
@@ -131,6 +145,8 @@ Returns a newly constructed cache of between 1 and 100 (default = 50) message ob
 | limit | number | ✔ |
 
 Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel around a specific point. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[SecondaryCache]]
 
@@ -145,6 +161,8 @@ Returns a newly constructed cache of between 1 and 100 (default = 50) message ob
 
 Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel before a specific id. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[SecondaryCache]]
 
 ----
@@ -152,6 +170,8 @@ Returns a newly constructed cache of between 1 and 100 (default = 50) message ob
 ### getPinnedMessages()
 
 Returns a newly constructed cache of up to 50 messages that are pinned in the channel. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[SecondaryCache]]
 
@@ -165,6 +185,8 @@ Returns a newly constructed cache of up to 50 messages that are pinned in the ch
 
 Sends a message to the channel. If `content` is a string, then this is simply sent as the message content. If it is a table, more advanced formatting is allowed. See [[managing messages]] for more information.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[Message]]
 
 ----
@@ -177,6 +199,8 @@ Sends a message to the channel. If `content` is a string, then this is simply se
 | ... | * |
 
 Sends a message to the channel with content formatted with `...` via `string.format`
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Message]]
 
@@ -192,6 +216,8 @@ Sends a message to the channel with content formatted with `...` via `string.for
 
 Adds a user to the channel.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -199,6 +225,8 @@ Adds a user to the channel.
 ### leave()
 
 Removes the client's user from the channel. If no users remain, the channel is destroyed.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -212,6 +240,8 @@ Removes the client's user from the channel. If no users remain, the channel is d
 
 Removes a user from the channel.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -224,6 +254,8 @@ Removes a user from the channel.
 
 Sets the channel's icon. To remove the icon, pass `nil`.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -235,6 +267,8 @@ Sets the channel's icon. To remove the icon, pass `nil`.
 | name | string |
 
 Sets the channel's name. This must be between 1 and 100 characters in length.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

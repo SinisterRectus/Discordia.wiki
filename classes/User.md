@@ -4,7 +4,7 @@ Represents a single user of Discord, either a human or a bot, outside of any spe
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -60,6 +60,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -75,6 +77,8 @@ Returns a unique Date object that represents when the object was created by Disc
 
 Returns a URL that can be used to view the user's full avatar. If provided, the size must be a power of 2 while the extension must be a valid image format. If the user does not have a custom avatar, the default URL is returned.
 
+*This method only operates on data in memory.*
+
 **Returns:** string
 
 ----
@@ -87,6 +91,8 @@ Returns a URL that can be used to view the user's full avatar. If provided, the 
 
 Returns a URL that can be used to view the user's default avatar.
 
+*This method only operates on data in memory.*
+
 **Returns:** string
 
 ----
@@ -94,6 +100,8 @@ Returns a URL that can be used to view the user's default avatar.
 ### getPrivateChannel()
 
 Returns a private channel that can be used to communicate with the user. If the channel is not cached an HTTP request is made to open one.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[PrivateChannel]]
 
@@ -107,6 +115,8 @@ Returns a private channel that can be used to communicate with the user. If the 
 
 Equivalent to `User:getPrivateChannel():send(content)`
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[Message]]
 
 ----
@@ -118,6 +128,8 @@ Equivalent to `User:getPrivateChannel():send(content)`
 | content | string |
 
 Equivalent to `User:getPrivateChannel():sendf(content)`
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Message]]
 

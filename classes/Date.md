@@ -19,6 +19,8 @@ Represents a single moment in time and provides utilities for converting to and 
 
 Constructs a new Date object from an RFC 2822 string. Equivalent to `Date(Date.parseHeader(str))`.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -30,6 +32,8 @@ Constructs a new Date object from an RFC 2822 string. Equivalent to `Date(Date.p
 | str | string |
 
 Constructs a new Date object from an ISO 8601 string. Equivalent to `Date(Date.parseISO(str))`.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Date]]
 
@@ -43,6 +47,8 @@ Constructs a new Date object from an ISO 8601 string. Equivalent to `Date(Date.p
 
 Constructs a new Date object from a Unix time in microseconds.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -54,6 +60,8 @@ Constructs a new Date object from a Unix time in microseconds.
 | ms | number |
 
 Constructs a new Date object from a Unix time in milliseconds.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Date]]
 
@@ -67,6 +75,8 @@ Constructs a new Date object from a Unix time in milliseconds.
 
 Constructs a new Date object from a Unix time in seconds.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -78,6 +88,8 @@ Constructs a new Date object from a Unix time in seconds.
 | id | string |
 
 Constructs a new Date object from a Discord/Twitter Snowflake ID. Equivalent to `Date(Date.parseSnowflake(id))`.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Date]]
 
@@ -91,6 +103,8 @@ Constructs a new Date object from a Discord/Twitter Snowflake ID. Equivalent to 
 
 Constructs a new Date object from a Lua date table interpreted as a local time. Equivalent to `Date(Date.parseTable(tbl))`.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -102,6 +116,8 @@ Constructs a new Date object from a Lua date table interpreted as a local time. 
 | tbl | table |
 
 Constructs a new Date object from a Lua date table interpreted as a UTC time. Equivalent to `Date(Date.parseTableUTC(tbl))`.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Date]]
 
@@ -115,6 +131,8 @@ Constructs a new Date object from a Lua date table interpreted as a UTC time. Eq
 
 Converts an RFC 2822 string (an HTTP Date header) into a Unix time in seconds.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -126,6 +144,8 @@ Converts an RFC 2822 string (an HTTP Date header) into a Unix time in seconds.
 | str | string |
 
 Converts an ISO 8601 string into a Unix time in seconds. For compatibility with Discord's timestamp format, microseconds are also provided as a second return value.
+
+*This method only operates on data in memory.*
 
 **Returns:** number, number
 
@@ -139,6 +159,8 @@ Converts an ISO 8601 string into a Unix time in seconds. For compatibility with 
 
 Converts a Discord Snowflake ID into a Unix time in seconds. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -150,6 +172,8 @@ Converts a Discord Snowflake ID into a Unix time in seconds. Additional decimal 
 | tbl | table |
 
 Interprets a Lua date table as a local time and converts it to a Unix time in seconds. Equivalent to `os.time(tbl)`.
+
+*This method only operates on data in memory.*
 
 **Returns:** number
 
@@ -163,6 +187,8 @@ Interprets a Lua date table as a local time and converts it to a Unix time in se
 
 Interprets a Lua date table as a UTC time and converts it to a Unix time in seconds. Equivalent to `os.time(tbl)` with a correction for UTC.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -172,6 +198,8 @@ Interprets a Lua date table as a UTC time and converts it to a Unix time in seco
 ### toHeader()
 
 Returns an RFC 2822 string that represents the stored date and time.
+
+*This method only operates on data in memory.*
 
 **Returns:** string
 
@@ -186,6 +214,8 @@ Returns an RFC 2822 string that represents the stored date and time.
 
 Returns an ISO 8601 string that represents the stored date and time. If `sep` and `tz` are both provided, then they are used as a custom separator and timezone; otherwise, `T` is used for the separator and `+00:00` is used for the timezone, plus microseconds if available.
 
+*This method only operates on data in memory.*
+
 **Returns:** string
 
 ----
@@ -193,6 +223,8 @@ Returns an ISO 8601 string that represents the stored date and time. If `sep` an
 ### toMicroseconds()
 
 Returns a Unix time in microseconds that represents the stored date and time.
+
+*This method only operates on data in memory.*
 
 **Returns:** number
 
@@ -202,6 +234,8 @@ Returns a Unix time in microseconds that represents the stored date and time.
 
 Returns a Unix time in milliseconds that represents the stored date and time.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -209,6 +243,8 @@ Returns a Unix time in milliseconds that represents the stored date and time.
 ### toParts()
 
 Returns the seconds and microseconds that are stored in the date object.
+
+*This method only operates on data in memory.*
 
 **Returns:** number, number
 
@@ -218,6 +254,8 @@ Returns the seconds and microseconds that are stored in the date object.
 
 Returns a Unix time in seconds that represents the stored date and time.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -225,6 +263,8 @@ Returns a Unix time in seconds that represents the stored date and time.
 ### toSnowflake()
 
 Returns a synthetic Discord Snowflake ID based on the stored date and time. Note that `Date.fromSnowflake(id):toSnowflake()` may not return the original Snowflake.
+
+*This method only operates on data in memory.*
 
 **Returns:** string
 
@@ -238,6 +278,8 @@ Returns a synthetic Discord Snowflake ID based on the stored date and time. Note
 
 Returns a string from this Date object via Lua's `os.date`. If no format string is provided, the default is '%a %b %d %Y %T GMT%z (%Z)'.
 
+*This method only operates on data in memory.*
+
 **Returns:** string
 
 ----
@@ -246,6 +288,8 @@ Returns a string from this Date object via Lua's `os.date`. If no format string 
 
 Returns a Lua date table that represents the stored date and time as a local time. Equivalent to `os.date('*t', s)` where `s` is the Unix time in seconds.
 
+*This method only operates on data in memory.*
+
 **Returns:** table
 
 ----
@@ -253,6 +297,8 @@ Returns a Lua date table that represents the stored date and time as a local tim
 ### toTableUTC()
 
 Returns a Lua date table that represents the stored date and time as a UTC time. Equivalent to `os.date('!*t', s)` where `s` is the Unix time in seconds.
+
+*This method only operates on data in memory.*
 
 **Returns:** table
 

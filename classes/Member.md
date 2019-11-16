@@ -4,7 +4,7 @@ Represents a Discord guild member. Though one user may be a member in more than 
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[UserPresence]]
+## Properties Inherited From [[UserPresence]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -68,6 +68,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Adds a role to the member. If the member already has the role, then no action is taken. Note that the everyone role cannot be explicitly added.
 
+*This method may make an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -81,6 +83,8 @@ Adds a role to the member. If the member already has the role, then no action is
 
 Equivalent to `Member.guild:banUser(Member.user, reason, days)`
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -89,6 +93,8 @@ Equivalent to `Member.guild:banUser(Member.user, reason, days)`
 
 Deafens the member in its guild.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -96,6 +102,8 @@ Deafens the member in its guild.
 ### getColor()
 
 Returns a color object that represents the member's color as determined by its highest colored role. If the member has no colored roles, then the default color with a value of 0 is returned.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Color]]
 
@@ -108,6 +116,8 @@ Returns a color object that represents the member's color as determined by its h
 | channel | [[GuildChannel]] | ✔ |
 
 Returns a permissions object that represents the member's total permissions for the guild, or for a specific channel if one is provided. If you just need to check one permission, use the `hasPermission` method.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Permissions]]
 
@@ -122,6 +132,8 @@ Returns a permissions object that represents the member's total permissions for 
 
 Checks whether the member has a specific permission. If `channel` is omitted, then only guild-level permissions are checked. This is a relatively expensive operation. If you need to check multiple permissions at once, use the `getPermissions` method and check the resulting object.
 
+*This method only operates on data in memory.*
+
 **Returns:** boolean
 
 ----
@@ -133,6 +145,8 @@ Checks whether the member has a specific permission. If `channel` is omitted, th
 | id | Role-ID-Resolvable |
 
 Checks whether the member has a specific role. This will return true for the guild's default role in addition to any explicitly assigned roles.
+
+*This method only operates on data in memory.*
 
 **Returns:** boolean
 
@@ -146,6 +160,8 @@ Checks whether the member has a specific role. This will return true for the gui
 
 Equivalent to `Member.guild:kickUser(Member.user, reason)`
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -153,6 +169,8 @@ Equivalent to `Member.guild:kickUser(Member.user, reason)`
 ### mute()
 
 Mutes the member in its guild.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -166,6 +184,8 @@ Mutes the member in its guild.
 
 Removes a role from the member. If the member does not have the role, then no action is taken. Note that the everyone role cannot be removed.
 
+*This method may make an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -177,6 +197,8 @@ Removes a role from the member. If the member does not have the role, then no ac
 | nick | string |
 
 Sets the member's nickname. This must be between 1 and 32 characters in length. Pass `nil` to remove the nickname.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -190,6 +212,8 @@ Sets the member's nickname. This must be between 1 and 32 characters in length. 
 
 Moves the member to a new voice channel, but only if the member has an active voice connection in the current guild. Due to complexities in voice state handling, the member's `voiceChannel` property will update asynchronously via WebSocket; not as a result of the HTTP request.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -202,6 +226,8 @@ Moves the member to a new voice channel, but only if the member has an active vo
 
 Equivalent to `Member.guild:unbanUser(Member.user, reason)`
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -210,6 +236,8 @@ Equivalent to `Member.guild:unbanUser(Member.user, reason)`
 
 Undeafens the member in its guild.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -217,6 +245,8 @@ Undeafens the member in its guild.
 ### unmute()
 
 Unmutes the member in its guild.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

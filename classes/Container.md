@@ -1,6 +1,6 @@
 Defines the base methods and properties for all Discord objects and structures. Container classes are constructed internally with information received from Discord and should never be manually constructed.
 
-*Instances of this class should not be constructed by users.*
+*This is an abstract base class. Direct instances should never exist.*
 
 ## Properties
 

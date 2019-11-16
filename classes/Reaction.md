@@ -4,7 +4,7 @@ Represents an emoji that has been used to react to a Discord text message. Both 
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Container]]
+## Properties Inherited From [[Container]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -59,6 +59,8 @@ Returns `Reaction.emojiId or Reaction.emojiName`
 
 Equivalent to `Reaction.message:removeReaction(Reaction)`
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -70,6 +72,8 @@ Equivalent to `Reaction.message:removeReaction(Reaction)`
 | limit | number | ✔ |
 
 Returns a newly constructed cache of all users that have used this reaction in its parent message. The cache is not automatically updated via gateway events, but the internally referenced user objects may be updated. You must call this method again to guarantee that the objects are update to date.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[SecondaryCache]]
 
@@ -84,6 +88,8 @@ Returns a newly constructed cache of all users that have used this reaction in i
 
 Returns a newly constructed cache of all users that have used this reaction after the specified id in its parent message. The cache is not automatically updated via gateway events, but the internally referenced user objects may be updated. You must call this method again to guarantee that the objects are update to date.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[SecondaryCache]]
 
 ----
@@ -96,6 +102,8 @@ Returns a newly constructed cache of all users that have used this reaction afte
 | limit | number | ✔ |
 
 Returns a newly constructed cache of all users that have used this reaction before the specified id in its parent message. The cache is not automatically updated via gateway events, but the internally referenced user objects may be updated. You must call this method again to guarantee that the objects are update to date.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[SecondaryCache]]
 

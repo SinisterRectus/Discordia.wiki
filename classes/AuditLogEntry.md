@@ -4,7 +4,7 @@ Represents an entry made into a guild's audit log.
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -56,6 +56,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -66,6 +68,8 @@ Returns a unique Date object that represents when the object was created by Disc
 
 Returns two tables of the target's properties before the change, and after the change.
 
+*This method only operates on data in memory.*
+
 **Returns:** table, table
 
 ----
@@ -73,6 +77,8 @@ Returns two tables of the target's properties before the change, and after the c
 ### getMember()
 
 Gets the member object of the user who performed the changes.
+
+*This method may make an HTTP request.*
 
 **Returns:** [[Member]]/nil
 
@@ -82,6 +88,8 @@ Gets the member object of the user who performed the changes.
 
 Gets the target object of the affected entity. The returned object can be: [[Guild]], [[GuildChannel]], [[User]], [[Member]], [[Role]], [[Webhook]], [[Emoji]], nil
 
+*This method may make an HTTP request.*
+
 **Returns:** *
 
 ----
@@ -89,6 +97,8 @@ Gets the target object of the affected entity. The returned object can be: [[Gui
 ### getUser()
 
 Gets the user who performed the changes.
+
+*This method may make an HTTP request.*
 
 **Returns:** [[User]]
 

@@ -4,7 +4,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -90,6 +90,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -106,6 +108,8 @@ Returns a unique Date object that represents when the object was created by Disc
 
 Bans a user/member from the guild with an optional reason. The `days` parameter is the number of days to consider when purging messages, up to 7.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -117,6 +121,8 @@ Bans a user/member from the guild with an optional reason. The `days` parameter 
 | name | string |
 
 Creates a channel category in this guild. The name must be between 2 and 100 characters in length.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[GuildCategoryChannel]]
 
@@ -131,6 +137,8 @@ Creates a channel category in this guild. The name must be between 2 and 100 cha
 
 Creates a new emoji in this guild. The name must be between 2 and 32 characters in length. The image must not be over 256kb, any higher will return a 400 Bad Request
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[Emoji]]
 
 ----
@@ -142,6 +150,8 @@ Creates a new emoji in this guild. The name must be between 2 and 32 characters 
 | name | string |
 
 Creates a new role in this guild. The name must be between 1 and 100 characters in length.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Role]]
 
@@ -155,6 +165,8 @@ Creates a new role in this guild. The name must be between 1 and 100 characters 
 
 Creates a new text channel in this guild. The name must be between 2 and 100 characters in length.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[GuildTextChannel]]
 
 ----
@@ -167,6 +179,8 @@ Creates a new text channel in this guild. The name must be between 2 and 100 cha
 
 Creates a new voice channel in this guild. The name must be between 2 and 100 characters in length.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[GuildVoiceChannel]]
 
 ----
@@ -174,6 +188,8 @@ Creates a new voice channel in this guild. The name must be between 2 and 100 ch
 ### delete()
 
 Permanently deletes the guild. The current user must owner the server. This cannot be undone!
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -187,6 +203,8 @@ Permanently deletes the guild. The current user must owner the server. This cann
 
 Returns a newly constructed cache of audit log entry objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects. If included, the query parameters include: query.limit: number, query.user: UserId Resolvable query.before: EntryId Resolvable, query.type: ActionType Resolvable
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[Cache]]
 
 ----
@@ -199,6 +217,8 @@ Returns a newly constructed cache of audit log entry objects for the guild. The 
 
 This will return a Ban object for a giver user if that user is banned from the guild; otherwise, `nil` is returned.
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[Ban]]
 
 ----
@@ -206,6 +226,8 @@ This will return a Ban object for a giver user if that user is banned from the g
 ### getBans()
 
 Returns a newly constructed cache of all ban objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Cache]]
 
@@ -219,6 +241,8 @@ Returns a newly constructed cache of all ban objects for the guild. The cache an
 
 Gets a text, voice, or category channel object by ID.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[GuildChannel]]
 
 ----
@@ -231,6 +255,8 @@ Gets a text, voice, or category channel object by ID.
 
 Gets a emoji object by ID.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Emoji]]
 
 ----
@@ -238,6 +264,8 @@ Gets a emoji object by ID.
 ### getInvites()
 
 Returns a newly constructed cache of all invite objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Cache]]
 
@@ -251,6 +279,8 @@ Returns a newly constructed cache of all invite objects for the guild. The cache
 
 Gets a member object by ID. If the object is already cached, then the cached object will be returned; otherwise, an HTTP request is made.
 
+*This method may make an HTTP request.*
+
 **Returns:** [[Member]]
 
 ----
@@ -262,6 +292,8 @@ Gets a member object by ID. If the object is already cached, then the cached obj
 | days | number | ✔ |
 
 Returns the number of members that would be pruned from the guild if a prune were to be executed.
+
+*This method always makes an HTTP request.*
 
 **Returns:** number
 
@@ -275,6 +307,8 @@ Returns the number of members that would be pruned from the guild if a prune wer
 
 Gets a role object by ID.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Role]]
 
 ----
@@ -282,6 +316,8 @@ Gets a role object by ID.
 ### getWebhooks()
 
 Returns a newly constructed cache of all webhook objects for the guild. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Cache]]
 
@@ -296,6 +332,8 @@ Returns a newly constructed cache of all webhook objects for the guild. The cach
 
 Kicks a user/member from the guild with an optional reason.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -304,6 +342,8 @@ Kicks a user/member from the guild with an optional reason.
 
 Removes the current user from the guild.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -311,6 +351,8 @@ Removes the current user from the guild.
 ### listVoiceRegions()
 
 Returns a raw data table that contains a list of available voice regions for this guild, as provided by Discord, with no additional parsing.
+
+*This method always makes an HTTP request.*
 
 **Returns:** table
 
@@ -325,6 +367,8 @@ Returns a raw data table that contains a list of available voice regions for thi
 
 Prunes (removes) inactive, roleless members from the guild who have not been online in the last provided days. If the `count` boolean is provided, the number of pruned members is returned; otherwise, `0` is returned.
 
+*This method always makes an HTTP request.*
+
 **Returns:** number
 
 ----
@@ -332,6 +376,8 @@ Prunes (removes) inactive, roleless members from the guild who have not been onl
 ### requestMembers()
 
 Asynchronously loads all members for this guild. You do not need to call this if the `cacheAllMembers` client option (and the `syncGuilds` option for user-accounts) is enabled on start-up.
+
+*This method always makes a WebSocket request.*
 
 **Returns:** boolean
 
@@ -345,6 +391,8 @@ Asynchronously loads all members for this guild. You do not need to call this if
 
 Sets the guild's AFK channel.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -356,6 +404,8 @@ Sets the guild's AFK channel.
 | afk_timeout | number |
 
 Sets the guild's AFK timeout in seconds.
+
+*This method always makes an HTTP request.*
 
 **Returns:** number
 
@@ -369,6 +419,8 @@ Sets the guild's AFK timeout in seconds.
 
 Sets the guild's banner. To remove the banner, pass `nil`.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -380,6 +432,8 @@ Sets the guild's banner. To remove the banner, pass `nil`.
 | explicit_content_filter | number |
 
 Sets the guild's explicit content level setting. See the `explicitContentLevel` enumeration for acceptable values.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -393,6 +447,8 @@ Sets the guild's explicit content level setting. See the `explicitContentLevel` 
 
 Sets the guild's icon. To remove the icon, pass `nil`.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -404,6 +460,8 @@ Sets the guild's icon. To remove the icon, pass `nil`.
 | name | string |
 
 Sets the guilds name. This must be between 2 and 100 characters in length.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -417,6 +475,8 @@ Sets the guilds name. This must be between 2 and 100 characters in length.
 
 Sets the guild's default notification setting. See the `notficationSetting` enumeration for acceptable values.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -428,6 +488,8 @@ Sets the guild's default notification setting. See the `notficationSetting` enum
 | id | User-ID-Resolvable |
 
 Transfers ownership of the guild to another user. Only the current guild owner can do this.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -441,6 +503,8 @@ Transfers ownership of the guild to another user. Only the current guild owner c
 
 Sets the guild's voice region (eg: `us-east`). See `listVoiceRegions` for a list of acceptable regions.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -452,6 +516,8 @@ Sets the guild's voice region (eg: `us-east`). See `listVoiceRegions` for a list
 | splash | Base64-Resolvable |
 
 Sets the guild's splash. To remove the splash, pass `nil`.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -465,6 +531,8 @@ Sets the guild's splash. To remove the splash, pass `nil`.
 
 Sets the guild's join message channel.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -477,6 +545,8 @@ Sets the guild's join message channel.
 
 Sets the guild's verification level setting. See the `verificationLevel` enumeration for acceptable values.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -484,6 +554,8 @@ Sets the guild's verification level setting. See the `verificationLevel` enumera
 ### sync()
 
 Asynchronously loads certain data and enables the receiving of certain events for this guild. You do not need to call this if the `syncGuilds` client option is enabled on start-up. Note: This is only for user accounts. Bot accounts never need to sync guilds!
+
+*This method always makes a WebSocket request.*
 
 **Returns:** boolean
 
@@ -497,6 +569,8 @@ Asynchronously loads certain data and enables the receiving of certain events fo
 | reason | string | ✔ |
 
 Unbans a user/member from the guild with an optional reason.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

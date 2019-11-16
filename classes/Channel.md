@@ -2,9 +2,9 @@
 
 Defines the base methods and properties for all Discord channel types.
 
-*Instances of this class should not be constructed by users.*
+*This is an abstract base class. Direct instances should never exist.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -50,6 +50,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 ### getDate()
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Date]]
 

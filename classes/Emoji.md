@@ -4,7 +4,7 @@ Represents a custom emoji object usable in message content and reactions. Standa
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -58,6 +58,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -67,6 +69,8 @@ Returns a unique Date object that represents when the object was created by Disc
 ### delete()
 
 Permanently deletes the emoji. This cannot be undone!
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -80,6 +84,8 @@ Permanently deletes the emoji. This cannot be undone!
 
 Returns whether or not the provided role is allowed to use the emoji.
 
+*This method only operates on data in memory.*
+
 **Returns:** boolean
 
 ----
@@ -92,6 +98,8 @@ Returns whether or not the provided role is allowed to use the emoji.
 
 Sets the emoji's name. The name must be between 2 and 32 characters in length.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -103,6 +111,8 @@ Sets the emoji's name. The name must be between 2 and 32 characters in length.
 | roles | Role-ID-Resolvables |
 
 Sets the roles that can use the emoji.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

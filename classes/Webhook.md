@@ -4,7 +4,7 @@ Represents a handle used to send webhook messages to a guild text channel in a o
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -58,6 +58,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -67,6 +69,8 @@ Returns a unique Date object that represents when the object was created by Disc
 ### delete()
 
 Permanently deletes the webhook. This cannot be undone!
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -81,6 +85,8 @@ Permanently deletes the webhook. This cannot be undone!
 
 Returns a URL that can be used to view the webhooks's full avatar. If provided, the size must be a power of 2 while the extension must be a valid image format. If the webhook does not have a custom avatar, the default URL is returned.
 
+*This method only operates on data in memory.*
+
 **Returns:** string
 
 ----
@@ -92,6 +98,8 @@ Returns a URL that can be used to view the webhooks's full avatar. If provided, 
 | size | number | ✔ |
 
 Returns a URL that can be used to view the webhooks's default avatar.
+
+*This method only operates on data in memory.*
 
 **Returns:** string
 
@@ -105,6 +113,8 @@ Returns a URL that can be used to view the webhooks's default avatar.
 
 Sets the webhook's avatar. If `nil` is passed, the avatar is removed.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -116,6 +126,8 @@ Sets the webhook's avatar. If `nil` is passed, the avatar is removed.
 | name | string |
 
 Sets the webhook's name. This must be between 2 and 32 characters in length.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

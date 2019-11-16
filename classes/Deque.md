@@ -10,6 +10,8 @@ An implementation of a double-ended queue.
 
 Returns the total number of values stored.
 
+*This method only operates on data in memory.*
+
 **Returns:** number
 
 ----
@@ -17,6 +19,8 @@ Returns the total number of values stored.
 ### iter()
 
 Iterates over the deque from left to right.
+
+*This method only operates on data in memory.*
 
 **Returns:** function
 
@@ -26,6 +30,8 @@ Iterates over the deque from left to right.
 
 Returns the value at the left side of the deque without removing it.
 
+*This method only operates on data in memory.*
+
 **Returns:** *
 
 ----
@@ -33,6 +39,8 @@ Returns the value at the left side of the deque without removing it.
 ### peekRight()
 
 Returns the value at the right side of the deque without removing it.
+
+*This method only operates on data in memory.*
 
 **Returns:** *
 
@@ -42,6 +50,8 @@ Returns the value at the right side of the deque without removing it.
 
 Removes and returns a value from the left side of the deque.
 
+*This method only operates on data in memory.*
+
 **Returns:** *
 
 ----
@@ -49,6 +59,8 @@ Removes and returns a value from the left side of the deque.
 ### popRight()
 
 Removes and returns a value from the right side of the deque.
+
+*This method only operates on data in memory.*
 
 **Returns:** *
 
@@ -62,6 +74,8 @@ Removes and returns a value from the right side of the deque.
 
 Adds a value of any type to the left side of the deque.
 
+*This method only operates on data in memory.*
+
 **Returns:** nil
 
 ----
@@ -73,6 +87,8 @@ Adds a value of any type to the left side of the deque.
 | obj | * |
 
 Adds a value of any type to the right side of the deque.
+
+*This method only operates on data in memory.*
 
 **Returns:** nil
 

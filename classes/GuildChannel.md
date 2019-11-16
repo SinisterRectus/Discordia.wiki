@@ -2,9 +2,9 @@
 
 Defines the base methods and properties for all Discord guild channels.
 
-*Instances of this class should not be constructed by users.*
+*This is an abstract base class. Direct instances should never exist.*
 
-## Properties Inherited [[Channel]]
+## Properties Inherited From [[Channel]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -57,6 +57,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -71,6 +73,8 @@ Returns a unique Date object that represents when the object was created by Disc
 
 Creates an invite to the channel. Optional payload fields are: max_age: number time in seconds until expiration, default = 86400 (24 hours), max_uses: number total number of uses allowed, default = 0 (unlimited), temporary: boolean whether the invite grants temporary membership, default = false, unique: boolean whether a unique code should be guaranteed, default = false
 
+*This method always makes an HTTP request.*
+
 **Returns:** [[Invite]]
 
 ----
@@ -79,6 +83,8 @@ Creates an invite to the channel. Optional payload fields are: max_age: number t
 
 Permanently deletes the channel. This cannot be undone!
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -86,6 +92,8 @@ Permanently deletes the channel. This cannot be undone!
 ### getInvites()
 
 Returns a newly constructed cache of all invite objects for the channel. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Cache]]
 
@@ -99,6 +107,8 @@ Returns a newly constructed cache of all invite objects for the channel. The cac
 
 Returns a permission overwrite object corresponding to the provided member or role object. If a cached overwrite is not found, an empty overwrite with zero-permissions is returned instead. Therefore, this can be used to create a new overwrite when one does not exist. Note that the member or role must exist in the same guild as the channel does.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[PermissionOverwrite]]
 
 ----
@@ -110,6 +120,8 @@ Returns a permission overwrite object corresponding to the provided member or ro
 | n | number |
 
 Moves a channel down its list. The parameter `n` indicates how many spaces the channel should be moved, clamped to the lowest position, with a default of 1 if it is omitted. This will also normalize the positions of all channels.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -123,6 +135,8 @@ Moves a channel down its list. The parameter `n` indicates how many spaces the c
 
 Moves a channel up its list. The parameter `n` indicates how many spaces the channel should be moved, clamped to the highest position, with a default of 1 if it is omitted. This will also normalize the positions of all channels.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -135,6 +149,8 @@ Moves a channel up its list. The parameter `n` indicates how many spaces the cha
 
 Sets the channel's parent category.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -146,6 +162,8 @@ Sets the channel's parent category.
 | name | string |
 
 Sets the channel's name. This must be between 2 and 100 characters in length.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

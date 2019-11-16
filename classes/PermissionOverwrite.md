@@ -4,7 +4,7 @@ Represents an object that is used to allow or deny specific permissions for a ro
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -54,6 +54,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -63,6 +65,8 @@ Returns a unique Date object that represents when the object was created by Disc
 ### allowAllPermissions()
 
 Allows all permissions in this overwrite.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -76,6 +80,8 @@ Allows all permissions in this overwrite.
 
 Allows individual permissions in this overwrite.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -83,6 +89,8 @@ Allows individual permissions in this overwrite.
 ### clearAllPermissions()
 
 Clears all permissions in this overwrite.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -96,6 +104,8 @@ Clears all permissions in this overwrite.
 
 Clears individual permissions in this overwrite.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -104,6 +114,8 @@ Clears individual permissions in this overwrite.
 
 Deletes the permission overwrite. This can be undone by creating a new version of the same overwrite.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -111,6 +123,8 @@ Deletes the permission overwrite. This can be undone by creating a new version o
 ### denyAllPermissions()
 
 Denies all permissions in this overwrite.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -124,6 +138,8 @@ Denies all permissions in this overwrite.
 
 Denies individual permissions in this overwrite.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -131,6 +147,8 @@ Denies individual permissions in this overwrite.
 ### getAllowedPermissions()
 
 Returns a permissions object that represents the permissions that this overwrite explicitly allows.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Permissions]]
 
@@ -140,6 +158,8 @@ Returns a permissions object that represents the permissions that this overwrite
 
 Returns a permissions object that represents the permissions that this overwrite explicitly denies.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Permissions]]
 
 ----
@@ -147,6 +167,8 @@ Returns a permissions object that represents the permissions that this overwrite
 ### getObject()
 
 Returns the object associated with this overwrite, either a role or member. This may make an HTTP request if the object is not cached.
+
+*This method may make an HTTP request.*
 
 **Returns:** [[Role]]/[[Member]]
 
@@ -160,6 +182,8 @@ Returns the object associated with this overwrite, either a role or member. This
 
 Sets the permissions that this overwrite explicitly allows.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -171,6 +195,8 @@ Sets the permissions that this overwrite explicitly allows.
 | denied | Permissions-Resolvables |
 
 Sets the permissions that this overwrite explicitly denies.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -184,6 +210,8 @@ Sets the permissions that this overwrite explicitly denies.
 | denied | Permissions-Resolvables |
 
 Sets the permissions that this overwrite explicitly allows and denies. This method does NOT resolve conflicts. Please be sure to use the correct parameters.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

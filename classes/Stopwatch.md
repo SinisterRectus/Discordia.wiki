@@ -16,6 +16,8 @@ Used to measure an elapsed period of time. If a truthy value is passed as an arg
 
 Defines the behavior of the `tostring` function. Returns a string that represents the elapsed milliseconds for convenience of introspection.
 
+*This method only operates on data in memory.*
+
 **Returns:** string
 
 ----
@@ -23,6 +25,8 @@ Defines the behavior of the `tostring` function. Returns a string that represent
 ### getTime()
 
 Returns a new Time object that represents the currently elapsed time. This is useful for "catching" the current time and comparing its many forms as required.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Time]]
 
@@ -32,6 +36,8 @@ Returns a new Time object that represents the currently elapsed time. This is us
 
 Effectively resets the stopwatch.
 
+*This method only operates on data in memory.*
+
 **Returns:** nil
 
 ----
@@ -40,6 +46,8 @@ Effectively resets the stopwatch.
 
 Effectively starts the stopwatch.
 
+*This method only operates on data in memory.*
+
 **Returns:** nil
 
 ----
@@ -47,6 +55,8 @@ Effectively starts the stopwatch.
 ### stop()
 
 Effectively stops the stopwatch.
+
+*This method only operates on data in memory.*
 
 **Returns:** nil
 

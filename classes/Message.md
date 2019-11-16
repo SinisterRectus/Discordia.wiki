@@ -4,7 +4,7 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -73,6 +73,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -87,6 +89,8 @@ Returns a unique Date object that represents when the object was created by Disc
 
 Adds a reaction to the message. Note that this does not return the new reaction object; wait for the `reactionAdd` event instead.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -94,6 +98,8 @@ Adds a reaction to the message. Note that this does not return the new reaction 
 ### clearReactions()
 
 Removes all reactions from the message.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -103,6 +109,8 @@ Removes all reactions from the message.
 
 Permanently deletes the message. This cannot be undone!
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -110,6 +118,8 @@ Permanently deletes the message. This cannot be undone!
 ### pin()
 
 Pins the message in the channel.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -124,6 +134,8 @@ Pins the message in the channel.
 
 Removes a reaction from the message. Note that this does not return the old reaction object; wait for the `reactionRemove` event instead. If no user is indicated, then this will remove the current user's reaction.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -135,6 +147,8 @@ Removes a reaction from the message. Note that this does not return the old reac
 | content | string/table |
 
 Equivalent to `Message.channel:send(content)`.
+
+*This method always makes an HTTP request.*
 
 **Returns:** [[Message]]
 
@@ -148,6 +162,8 @@ Equivalent to `Message.channel:send(content)`.
 
 Sets the message's content. The message must be authored by the current user (ie: you cannot change the content of messages sent by other users). The content must be from 1 to 2000 characters in length.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -160,6 +176,8 @@ Sets the message's content. The message must be authored by the current user (ie
 
 Sets the message's embed. The message must be authored by the current user. (ie: you cannot change the embed of messages sent by other users).
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -167,6 +185,8 @@ Sets the message's embed. The message must be authored by the current user. (ie:
 ### unpin()
 
 Unpins the message in the channel.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

@@ -4,7 +4,7 @@ Represents a Discord guild role, which is used to assign priority, permissions, 
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Snowflake]]
+## Properties Inherited From [[Snowflake]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -60,6 +60,8 @@ Defines the behavior of the `tostring` function. All containers follow the forma
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Date]]
 
 ----
@@ -70,6 +72,8 @@ Returns a unique Date object that represents when the object was created by Disc
 
 Permanently deletes the role. This cannot be undone!
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -78,6 +82,8 @@ Permanently deletes the role. This cannot be undone!
 
 Disables all permissions for this role. This does not necessarily fully disallow the permissions.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -85,6 +91,8 @@ Disables all permissions for this role. This does not necessarily fully disallow
 ### disableMentioning()
 
 Disallows anyone to mention this role in text messages.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -98,6 +106,8 @@ Disallows anyone to mention this role in text messages.
 
 Disables individual permissions for this role. This does not necessarily fully disallow the permissions.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -106,6 +116,8 @@ Disables individual permissions for this role. This does not necessarily fully d
 
 Enables all permissions for this role. This does not necessarily fully allow the permissions.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -113,6 +125,8 @@ Enables all permissions for this role. This does not necessarily fully allow the
 ### enableMentioning()
 
 Allows anyone to mention this role in text messages.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -126,6 +140,8 @@ Allows anyone to mention this role in text messages.
 
 Enables individual permissions for this role. This does not necessarily fully allow the permissions.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -133,6 +149,8 @@ Enables individual permissions for this role. This does not necessarily fully al
 ### getColor()
 
 Returns a color object that represents the role's display color.
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Color]]
 
@@ -142,6 +160,8 @@ Returns a color object that represents the role's display color.
 
 Returns a permissions object that represents the permissions that this role has enabled.
 
+*This method only operates on data in memory.*
+
 **Returns:** [[Permissions]]
 
 ----
@@ -149,6 +169,8 @@ Returns a permissions object that represents the permissions that this role has 
 ### hoist()
 
 Causes members with this role to display above unhoisted roles in the member list.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -162,6 +184,8 @@ Causes members with this role to display above unhoisted roles in the member lis
 
 Moves a role down its list. The parameter `n` indicates how many spaces the role should be moved, clamped to the lowest position, with a default of 1 if it is omitted. This will also normalize the positions of all roles. Note that the default everyone role cannot be moved.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -173,6 +197,8 @@ Moves a role down its list. The parameter `n` indicates how many spaces the role
 | n | number |
 
 Moves a role up its list. The parameter `n` indicates how many spaces the role should be moved, clamped to the highest position, with a default of 1 if it is omitted. This will also normalize the positions of all roles. Note that the default everyone role cannot be moved.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -186,6 +212,8 @@ Moves a role up its list. The parameter `n` indicates how many spaces the role s
 
 Sets the role's display color.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -197,6 +225,8 @@ Sets the role's display color.
 | name | string |
 
 Sets the role's name. The name must be between 1 and 100 characters in length.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 
@@ -210,6 +240,8 @@ Sets the role's name. The name must be between 1 and 100 characters in length.
 
 Sets the permissions that this role explicitly allows.
 
+*This method always makes an HTTP request.*
+
 **Returns:** boolean
 
 ----
@@ -217,6 +249,8 @@ Sets the permissions that this role explicitly allows.
 ### unhoist()
 
 Causes member with this role to display amongst other unhoisted members.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

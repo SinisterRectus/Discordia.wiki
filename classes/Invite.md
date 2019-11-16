@@ -4,7 +4,7 @@ Represents an invitation to a Discord guild channel. Invites can be used to join
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Container]]
+## Properties Inherited From [[Container]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -70,6 +70,8 @@ Returns `Invite.code`
 ### delete()
 
 Permanently deletes the invite. This cannot be undone!
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

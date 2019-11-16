@@ -4,7 +4,7 @@ Represents a relationship between the current user and another Discord user. Thi
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[UserPresence]]
+## Properties Inherited From [[UserPresence]]
 
 | Name | Type | Description |
 |-|-|-|

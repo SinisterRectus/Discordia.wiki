@@ -4,7 +4,7 @@ Represents a Discord guild ban. Essentially a combination of the banned user and
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited [[Container]]
+## Properties Inherited From [[Container]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -50,6 +50,8 @@ Returns `Ban.user.id`
 ### delete()
 
 Deletes the ban object, unbanning the corresponding user. Equivalent to `Ban.guild:unbanUser(Ban.user)`.
+
+*This method always makes an HTTP request.*
 
 **Returns:** boolean
 

@@ -2,9 +2,9 @@
 
 Defines the base methods and/or properties for classes that represent a user's current presence information. Note that any method or property that exists for the User class is also available in the UserPresence class and its subclasses.
 
-*Instances of this class should not be constructed by users.*
+*This is an abstract base class. Direct instances should never exist.*
 
-## Properties Inherited [[Container]]
+## Properties Inherited From [[Container]]
 
 | Name | Type | Description |
 |-|-|-|

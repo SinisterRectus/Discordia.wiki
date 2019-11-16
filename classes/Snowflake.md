@@ -2,9 +2,9 @@
 
 Defines the base methods and/or properties for all Discord objects that have a Snowflake ID.
 
-*Instances of this class should not be constructed by users.*
+*This is an abstract base class. Direct instances should never exist.*
 
-## Properties Inherited [[Container]]
+## Properties Inherited From [[Container]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -50,6 +50,8 @@ Returns `Snowflake.id`
 ### getDate()
 
 Returns a unique Date object that represents when the object was created by Discord. Equivalent to `Date.fromSnowflake(Snowflake.id)`
+
+*This method only operates on data in memory.*
 
 **Returns:** [[Date]]
 
