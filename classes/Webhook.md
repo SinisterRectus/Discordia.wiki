@@ -26,6 +26,7 @@ Represents a handle used to send webhook messages to a guild text channel in a o
 | guildId | string | The ID of the guild in which this webhook exists. |
 | name | string | The name of the webhook. This should be between 2 and 32 characters in length. |
 | token | string | The token that can be used to access this webhook. |
+| type | number | The type of the webhook. See the `webhookType` enum for a human-readable representation. |
 | user | [[User]]/nil | The user that created this webhook. |
 
 ## Methods Inherited From [[Snowflake]]

@@ -19,8 +19,6 @@ Emits the named event and a variable number of arguments to pass to the event ca
 
 *This method only operates on data in memory.*
 
-*This method may create and run a new coroutine.*
-
 **Returns:** nil
 
 ----

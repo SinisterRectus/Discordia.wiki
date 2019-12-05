@@ -115,6 +115,30 @@ Permanently deletes the message. This cannot be undone!
 
 ----
 
+### hasFlag(flag)
+
+| Parameter | Type |
+|-|-|
+| flag | Message-Flag-Resolvable |
+
+Indicates whether the message has a particular flag set.
+
+*This method only operates on data in memory.*
+
+**Returns:** boolean
+
+----
+
+### hideEmbeds()
+
+Hides all embeds for this message.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
 ### pin()
 
 Pins the message in the channel.
@@ -182,9 +206,33 @@ Sets the message's embed. The message must be authored by the current user. (ie:
 
 ----
 
+### showEmbeds()
+
+Shows all embeds for this message.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
 ### unpin()
 
 Unpins the message in the channel.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
+### update(data)
+
+| Parameter | Type |
+|-|-|
+| data | table |
+
+Sets multiple properties of the message at the same time using a table similar to the one supported by `TextChannel.send`, except only `content` and `embed` are valid fields; `mention(s)`, `file(s)`, etc are not supported. The message must be authored by the current user. (ie: you cannot change the embed of messages sent by other users).
 
 *This method always makes an HTTP request.*
 

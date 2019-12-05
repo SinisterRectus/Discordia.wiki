@@ -1,4 +1,4 @@
-Represents a length of time and provides utilities for converting to and from different formats with millisecond precision.
+Represents a length of time and provides utilities for converting to and from different formats. Supported units are: weeks, days, hours, minutes, seconds, and milliseconds.
 
 ## Constructor
 
@@ -158,7 +158,7 @@ Returns the total number of seconds that the time object represents.
 
 ### toString()
 
-Returns a string from the normalized time values that can be used to represent the time object in a string form.
+Returns a human-readable string built from the set of normalized time values that the object represents.
 
 *This method only operates on data in memory.*
 
@@ -168,7 +168,7 @@ Returns a string from the normalized time values that can be used to represent t
 
 ### toTable()
 
-Returns a table of normalized time values that can be used to represent the time object in a more human-readable form.
+Returns a table of normalized time values that represent the time object in a more accessible form.
 
 *This method only operates on data in memory.*
 

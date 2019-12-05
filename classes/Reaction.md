@@ -16,9 +16,9 @@ Represents an emoji that has been used to react to a Discord text message. Both 
 | Name | Type | Description |
 |-|-|-|
 | count | number | The total number of users that have used this reaction. |
-| emojiHash | The | discord hash for the emoji, or Unicode string if it is not custom. |
+| emojiHash | string | The discord hash for the emoji used in this reaction. This will be the raw string for a standard emoji. |
 | emojiId | string/nil | The ID of the emoji used in this reaction if it is a custom emoji. |
-| emojiName | string | The name of the emoji used in this reaction if it is a custom emoji. Otherwise, this will be the raw string for a standard emoji. |
+| emojiName | string | The name of the emoji used in this reaction. This will be the raw string for a standard emoji. |
 | emojiURL | string/nil | string The URL that can be used to view a full version of the emoji used in this reaction if it is a custom emoji. |
 | me | boolean | Whether the current user has used this reaction. |
 | message | [[Message]] | The message on which this reaction exists. |

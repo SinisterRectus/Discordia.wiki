@@ -40,8 +40,6 @@ Emits the named event and a variable number of arguments to pass to the event ca
 
 *This method only operates on data in memory.*
 
-*This method may create and run a new coroutine.*
-
 **Returns:** nil
 
 ----
@@ -342,8 +340,6 @@ Returns a raw data table that contains a list of voice regions as provided by Di
 | presence | table | ✔ |
 
 Authenticates the current user via HTTPS and launches as many WSS gateway shards as are required or requested. By using coroutines that are automatically managed by Luvit libraries and a libuv event loop, multiple clients per process and multiple shards per client can operate concurrently. This should be the last method called after all other code and event handlers have been initialized. If a presence table is provided, it will act as if the user called `setStatus` and `setGame` after `run`.
-
-*This method creates and runs a new coroutine.*
 
 **Returns:** nil
 
