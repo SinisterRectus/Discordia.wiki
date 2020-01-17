@@ -1,6 +1,6 @@
 #### *extends [[Snowflake]]*
 
-Represents a Discord guild (or server). Guilds are a collection of members, channels, and roles that represents one community.
+Represents a Discord guild (or server). Guilds are a collection of members, channels, and roles that represents one community
 
 *Instances of this class should not be constructed by users.*
 
