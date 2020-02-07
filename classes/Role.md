@@ -236,7 +236,7 @@ Sets the role's name. The name must be between 1 and 100 characters in length.
 
 | Parameter | Type |
 |-|-|
-| permissions | Permissions-Resolvable |
+| permissions | [Permissions-Resolvable](https://github.com/SinisterRectus/Discordia/wiki/Enumerations#permission) |
 
 Sets the permissions that this role explicitly allows.
 
