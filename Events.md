@@ -147,14 +147,14 @@ Emitted when an emoji reaction is added to message, but the message is not cache
 ### reactionRemove
 Emitted when an emoji reaction is removed from a message.
 - `reaction` - the reaction object that was removed
-- `userId` - the Snowflake ID of the user that removed the reaction
+- `userId` - the Snowflake ID of the user whose reaction was removed
 
 ### reactionRemoveUncached
 Emitted when an emoji reaction is removed from a message, but the message is not cached by the client.
 - `channel` - the channel in which the reaction was removed
 - `messageId` - the Snowflake ID of the reacted message
 - `hash` - the hash of the reaction; either an emoji ID or emoji name
-- `userId` - the Snowflake ID of the user that removed the reaction
+- `userId` - the Snowflake ID of the user whose reaction was removed
 
 ### pinsUpdate
 Emitted when a message is pinned or unpinned in a channel.
