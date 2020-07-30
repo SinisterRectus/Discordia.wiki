@@ -1,23 +1,31 @@
-**Discordia** is an asynchronous Discord API library written in Lua for the Luvit runtime. Here, you can find tutorials and API references for the library. You can find more general information about Discordia in the repository's [readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit at https://luvit.io/.
+**Discordia** is an asynchronous Discord API library written in Lua for the Luvit runtime. Here, you can find tutorials
+and API references for the library. You can find more general information about Discordia in the repository's
+[readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit at
+https://luvit.io/.
 
-Reading the documentation here should answer most of your questions. If you are still having trouble, visit our [Discord channel](https://discord.gg/NKM3XmF).
+Reading the documentation here should answer most of your questions. If you are still having trouble, visit our
+[Discord channel](https://discord.gg/NKM3XmF).
 
 ## Discord Documentation
 
-Discord has its own official API [documentation](https://discordapp.com/developers/docs/intro). Reading this is recommended, as it may supplement the Discordia documentation found here.
+Discord has its own official API [documentation](https://discord.com/developers/docs/intro). Reading this is
+recommended, as it may supplement the Discordia documentation found here.
 
 ## Tutorials
 
 ### Beginner
+
 - [[Setting up a Discord application]]
 - [[Installing Discordia]]
 - [[Writing Your First Bot]]
 
 ### Experienced
+
 - [[Asynchronous programming]] - TODO
 - [[Executing Lua with your bot]]
 
 ## Topics
+
 - [[Classes]]
 - [[Client options]]
 - [[Containers and iterables]]
@@ -37,9 +45,11 @@ Discord has its own official API [documentation](https://discordapp.com/develope
 The following is a list of all classes with which users can expect to interact. These pages are automatically generated from docstrings that are found in the Discordia source code. If you wish to edit anything here, please make sure that the changes are made in the source.
 
 Client
+
 - [[Client]]
 
 Utilities
+
 - [[Clock]]
 - [[Color]]
 - [[Date]]
@@ -52,6 +62,7 @@ Utilities
 - [[Time]]
 
 Abstract Containers
+
 - [[Channel]]
 - [[Container]]
 - [[GuildChannel]]
@@ -60,6 +71,7 @@ Abstract Containers
 - [[UserPresence]]
 
 Containers
+
 - [[Activity]]
 - [[AuditLogEntry]]
 - [[Ban]]
@@ -81,12 +93,15 @@ Containers
 - [[Webhook]]
 
 Voice
+
 - [[VoiceConnection]]
 
 Abstract Iterables
+
 - [[Iterable]]
 
 Iterables
+
 - [[ArrayIterable]]
 - [[Cache]]
 - [[FilteredIterable]]
