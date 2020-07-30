@@ -77,6 +77,7 @@ The enumerations are designed to be compatible with the Discord API. They are no
 | premiumGuildSubscriptionTier1 | 9 |
 | premiumGuildSubscriptionTier2 | 10 |
 | premiumGuildSubscriptionTier3 | 11 |
+
 ### relationshipType
 
 | name            | value |
