@@ -1,58 +1,35 @@
-## Discordia Function Returning
-Discordia uses a `success, value` system. Most api methods like say `message:delete()` would return `boolean[, errmsg]`  
-This first return value is **success** and should alway be a boolean value, if success == false then an error message will be provided as the second return value
+Discordia utilizes multiple returns in order to convey error messages. Most API methods like `message:delete()` will
+return `data` or `nil, err`. The first return value may be nil and thus should be properly handled. If the first return
+value is nil then the second return value will be a string containing error information which will is very useful for
+debugging.
 
 ## Selective Erroring
-### Using `assert()` and `pcall()`
-With the first return value being success on discordia methods `assert(message:delete(), 'Failed to delete message')` would work without error. While pcall attempts to call and catch an error the first return value for `pcall(function() return message:delete() end)` would be the pcall's success with all discordia returns following that
 
-### assert(message:delete())
-Will error if the method fails  
+### pcall and Discordia
 
-### pcall(function() return message:delete() end)
-Should always return success  
-**Returns**
-- pcall success
-- method success
-- method return or error message
+Discordia functions will generally not throw an error unless erroneous data is provided to it. As such, using `pcall`
+around Discordia methods is unneccesary, but in such a case you should be verifying the itegrity of the data you
+provide to these methods.
+
+### Using assert
+
+Because of the how values and errors are returned in Discordia, you can safely assert discordia methods if you would
+prefer that you get a proper error that can be caught. An example of how to do this is
+`local success = assert(message:delete())`, which will return the value of `message:delete()`'s return if it succeeds,
+but will throw an error that can be caught if it does not (in this case, usually due to not having permission).
 
 ## Discordia Logging
-### logLevel.debug **[4]**
-Will log events such as identify http requests, all shard receive events, and your Gateway Sequence
 
-### logLevel.info **[3]**
-Will log events such as authenticating your bot, connecting to the gateway, launching shards, and receiving READY from the Discord Gateway
+Discordia's [[Logger]] provides all of the Logging functions of the library.
 
-### logLevel.warning **[2]**
-Will log events such as Uncached and Unhandled Gateway Events, Unacknowledged Gateway heartbeats, Requesting reconnections
+### In-Depth Log Levels
 
-### logLevel.error **[1]**
-Will log events such as API request failures, Sharding errors, failure to retrieve: the Discord Gateway, Application Information, Proper authentication
+[[Enumerations#logLevel]]
 
-### logLevel.none **[0]**
-Will log absolutely **NOTHING**
-
-## Custom Logging
-### Defining Logger
-```lua
-local discordia = require('discordia')
-local logger = discordia.Logger(3, '%F %T')
-```
-### Initilizing Logger
-```lua
-local logger = discordia.Logger(logLevel, dateTime[, fileName])
-```
-### Initilization Options
-- logLevel: number
-- dateTime: string
-- fileName: string
-
-See above for human readable logLevels
-
-### Methods
-#### `string` log(logLevel, msg[, ...])
-- logLevel: number
-- msg: string
-- ...: *
-Events logged to logLevels above the initilized number will be ignored.  
-msg will be formatted via `string.format(msg, ...)`
+| level | description |
+| ----- | ----------- |
+| none  | absolutely nothing |
+| error | API request failures (HTTP 4xx/5xx), sharding issues, authentication issues |
+| warning | uncached objects and unhandled gateway events, unacknowledged heartbeats, gateway reconnections |
+| info  | connecting to the gateway, launching shards, receiving select gateway events |
+| debug | all HTTP requests, all gateway events, gateway debugging information |
