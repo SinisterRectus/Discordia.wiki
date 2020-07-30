@@ -83,7 +83,7 @@ channel:send {
 #### embed
 
 a Lua table that produces a rich-formatted message. It must match the object outlined by the
-[official Discord docs](https://discordapp.com/developers/docs/resources/channel#embed-object), including snake_case
+[official Discord docs](https://discord.com/developers/docs/resources/channel#embed-object), including snake_case
 formatting. A `content` field is not required if `embed` is sent.
 
 ```lua
