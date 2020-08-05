@@ -254,7 +254,7 @@ Returns whether a string starts with a specified sub-string or pattern. The
 
 ### string.endswith(str, pattern, plain)
 
-| Parameter | Type |
+| Parameter | Type | Optional |
 |-|-|:-:|
 | str | string |  |
 | pattern | string |  |
@@ -283,7 +283,7 @@ a greater distance.
 
 ### string.random(len, min, max)
 
-| Parameter | Type |
+| Parameter | Type | Optional |
 |-|-|:-:|
 | len | number |  |
 | min | number | ✔ |
