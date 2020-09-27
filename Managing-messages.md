@@ -173,7 +173,7 @@ Discordia applications can edit the content and embeds of their own messages wit
 message:setContent("Goodbye!")
 message:setEmbed {
   description = "edited",
-  color = discordia.Color("#FFFFFF").value
+  color = discordia.Color.fromHex("#FFFFFF").value
 }
 ```
 
