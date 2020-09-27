@@ -158,7 +158,7 @@ Returns a new Permissions object that contains the permissions that are in both 
 
 ----
 
-### name(other)
+### difference(other)
 
 | Parameter | Type |
 |-|-|
