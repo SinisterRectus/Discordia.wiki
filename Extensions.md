@@ -174,7 +174,7 @@ according to the `==` operator. The key is returned if a match is found.
 
 ----
 
-### table.slice(str, start, stop, step)
+### table.slice(tbl, start, stop, step)
 
 | Parameter | Type | Optional |
 |-|-|:-:|
