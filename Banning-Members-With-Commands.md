@@ -49,8 +49,8 @@ local client = Discordia.client()
 client:on('messageCreate', function(message)
 	if string.lower(string.sub(message.content, 1, 4)) == "!ban" and message.member:hasPermission(0x00000004) and message.author.bot == false and message.mentionedUsers ~= nil then 
 		for i, User in pairs(message.mentionedUsers) do
-            if message.member.highestRole.position > guild.members:get(User.id).highestRole.position then 
-                User.message.guild:banUser(User.id)
+                   if message.member.highestRole.position > guild.members:get(User.id).highestRole.position then 
+                      User.message.guild:banUser(User.id)
 		end
 	end
 end)
