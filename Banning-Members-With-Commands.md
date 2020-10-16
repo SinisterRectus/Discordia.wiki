@@ -68,7 +68,7 @@ Now that it's up and running, here's an explanation of what you just wrote, usin
 If someone were to send a message, such as, `!ban @Example @User`, then the following would happen.
 
 
-- The 'messageCreate' listener is activated.
+- The `messageCreate` listener is activated.
 - The code checks if:
     - The creator of the message has the Ban Members' permission.
     - The creator is not a bot.
