@@ -10,8 +10,8 @@ For this tutorial, we'll be using the messageCreate event and its message argume
 
 ```lua
 
-local Discordia = require('discordia')
-local client = Discordia.client()
+local discordia = require('discordia')
+local client = discordia.Client()
 
 client:on('messageCreate', function(message)
 	-- Once a message is sent, this function will activate.
@@ -19,38 +19,42 @@ end)
 
 client:run('Bot YourBotToken')
 ```
+The first two lines are our dependencies, while the last line runs the bot itself. We synced our listener to the messageCreate event, so whenever someone sends a message, the listener will activate, and its corresponding function will as well.
 
 ## Step 3: Validating the Command
 
-Now that we have our listener and our function, we need to validate our command. For this tutorial, we'll be using ```!ban``` and making sure the user has the Ban Members' permission. To do this, we'll perform some checks.
+Now that we have our listener and our function, we need to validate our command. For this tutorial, we'll be using `!ban` and making sure the user has the Ban Members' permission. To do this, we'll perform some checks.
 
 ```lua
-local Discordia = require('discordia')
-local client = Discordia.client()
+local discordia = require('discordia')
+local client = discordia.Client()
 
 client:on('messageCreate', function(message)
-	if string.lower(string.sub(message.content, 1, 4)) == "!ban" and message.member:hasPermission(0x00000004) and message.author.bot == false and message.mentionedUsers ~= nil then
-        --We validate the command by taking the content of the message and turning it into lowercase and checking if the first four characters of this are "!ban", the message's sender has the Ban Members permission, the message's sender is not a bot, and it mentions a user to ban.
-    end
+	if string.lower(string.sub(message.content, 1, 4)) == "!ban" and message.guild:getMember(message.author):hasPermission(0x00000004)
+	and message.author.bot == false and message.mentionedUsers ~= nil then
+		-- Do this if all of those are true.
+	end
 end)
 
 client:run('Bot YourBotToken')
 ```
 
+We validate the command by taking the content of the message and turning it into lowercase and checking if the first four characters of this are `!ban`, the message's sender has the Ban Members permission, the message's sender is not a bot, and it mentions a user to ban. If all of these are true, then the code goes onward. Otherwise, it ends.
 
 ## Step 4: Banning
 
 Now that we have our checks in place, it's time to execute the action. To do this, we'll take our message and find all mentions of users, then once we have them, ban them.
 
 ```lua
-local Discordia = require('discordia')
-local client = Discordia.client()
+local discordia = require('discordia')
+local client = discordia.Client()
 
 client:on('messageCreate', function(message)
-	if string.lower(string.sub(message.content, 1, 4)) == "!ban" and message.member:hasPermission(0x00000004) and message.author.bot == false and message.mentionedUsers ~= nil then 
+	if string.lower(string.sub(message.content, 1, 4)) == "!ban" and message.guild:getMember(message.author):hasPermission(0x00000004)
+	and message.author.bot == false and message.mentionedUsers ~= nil then 
 		for i, User in pairs(message.mentionedUsers) do
-                   if message.member.highestRole.position > guild.members:get(User.id).highestRole.position then 
-                      User.message.guild:banUser(User.id)
+			if message.guild:getMember(message.author).highestRole.position > guild:getMember(user).highestRole.position then 
+				User.message.guild:banUser(User.id)
 		end
 	end
 end)
@@ -60,24 +64,7 @@ client:run('Bot YourBotToken')
 
 ```
 
-
-## Explanation
-
-Now that it's up and running, here's an explanation of what you just wrote, using an example.
-
-If someone were to send a message, such as, `!ban @Example @User`, then the following would happen.
-
-
-- The `messageCreate` listener is activated.
-- The code checks if:
-    - The creator of the message has the Ban Members' permission.
-    - The creator is not a bot.
-    - The message's first four characters, in lowercase, is the `!ban` command.
-    - The message mentions any users to ban.
-
-- If all of these are true, then we loop through every instance of a mentioned user in the message, and the following happens:
-    - We check if the user to be banned has a higher role than the banner.
-    - If so, we ban the user. Otherwise, nothing happens.
+This code loops through the array of all mentioned users from `message`'s properties, checking if the person who initiated the command has a higher role than the people to be banned. If they do, it executes. Otherwise, it ends.
 
 ----
 
