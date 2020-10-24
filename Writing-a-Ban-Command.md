@@ -1,14 +1,14 @@
-This tutorial is will give you a basic understanding of some frequently used Discordia features, such as [Events](https://github.com/SinisterRectus/Discordia/wiki/Events). Before starting this tutorial, if you haven't already, please do the [previous tutorials](https://github.com/SinisterRectus/Discordia/wiki#tutorials) before starting this one, as they provide essentials that this tutorial does not cover. 
+This tutorial is will give you a basic understanding of some frequently used Discordia features, such as [[Events]]. Before starting this tutorial, if you haven't already, please do the [previous tutorials](https://github.com/SinisterRectus/Discordia/wiki#tutorials) before starting this one, as they provide essentials that this tutorial does not cover. 
 
-## Step 1: Learn Events
+## Step 1: Learning About Events
 
-Events are a class of emitter. Without going into the nitty-gritty, events are emitted when something happens, such as a new member joins, someone sends a message, or a reaction is added. To start listening to those events and their respective arguments, you assign a listener to the said event, a listener is basically a callback (a function). Then using those listeners, you execute some logic, such as sending a message, or in this case, banning a member.
+Events are a class of emitter. Without going into the nitty-gritty, events are emitted when something happens, such as when a new member joins, someone, sends a message, or when someone adds a reaction. To start listening to those events and their respective arguments, you assign a listener to the said event. A listener is a callback (a function). Then using those listeners, you execute some logic, such as sending a message, or in this case, banning a member.
 
 ## Step 2: Setting up The Listener
 
 For this tutorial, we'll be using the `messageCreate` event to detect when someone wants to use the command.
 
-Require the Discordia module and init a client class, that `client` represents the bot client side, therefor any events from Discord can be listened to from `client`.
+To detect this, we'll require the Discordia module and its client class. We assign this class to the variable 'client'. This variable represents the bot on the client-side and allows us to listen to any events from the client-side.
 
 ```lua
 
@@ -17,12 +17,12 @@ local client = discordia.Client()
 
 ```
 
-Then we'll use the `on` method to assign a listener to the `messageCreate` event, this will allow us to know when someone sends a message, such as `hello` or `!ban @member`. We'll also add a check first, whether the member who sent the message is a bot or not, because we do not want bots to interact with our bot!
+Then we'll use the `on` method to assign a listener to the `messageCreate` event. Doing this will allow us to know when someone sends a message, such as `hello` or `!ban @member`. We'll also add a check to determine whether the member who sent the message is a bot or not because we do not want bots to interact with our bot!
 
 ```lua
 
 client:on('messageCreate', function(message) - Once a message is sent, this function will be executed.
-  if message.author.bot then return end -- Make sure a bot cannot execute this command
+  if message.author.bot then return end -- Make sure a bot cannot execute this command.
 
   -- We still need to implement more logic here!
 end)
@@ -31,9 +31,14 @@ end)
 
 ## Step 3: Detecting The Command
 
-Now that we have our listener set up, we need to detect when the message is a command, so it ignores any other message such as `hello` and allow any other message that starts with a command such as `!ban`. To do this we'll check when is the message content starts with the bot prefix (we will assume it is `!` in this tutorial), plus the command name which will be `ban`. The `string.sub` method will subtract the characters starting at 1 and to character 4, and will return that substring, we'll check against that return whether it matches `!ban` or not.
+Now that we have our listener set up, we need to detect if the message is a command, so it ignores any other messages such as `hello`. We also need to check if the text starts with `!ban`. To do this, we perform a variety of checks.
 
-This is the same last piece of code, just added the detecting logic to its callback.
+Does the message begin with our prefix? (We'll assume it's `!` for this tutorial.)
+Is the command `ban`?
+
+We do this by using Lua's `string` library. In this case, we'll be using `string.sub`. `string.sub` extracts a piece of the string. In this case, the first four characters to see if it matches our requirements above.
+
+This code is the same as the last, just with our checks added.
 
 ```lua
 
@@ -41,7 +46,7 @@ client:on('messageCreate', function(message)
   if message.author.bot then return end
 
   if message.content:sub(1, 4) == '!ban' then
-    -- This is indeed a message with command, we shall do some logic here
+    -- If our message contains our command, we'll execute some logic here.
   end
 end)
 
@@ -49,7 +54,7 @@ end)
 
 ## Step 4: Validating The Command
 
-Now that we indeed do know that the user wants to execute the ban command, we need to check somethings, such as, do they have the enough permissions? Are there any mentioned members?
+Now that we indeed do know that the user wants to execute the ban command, we need to check several things, such as does the executor have enough permissions? Are there any mentioned members?
 
 ```lua
 
@@ -112,9 +117,9 @@ end)
 
 ## Step 6: Running Your Bot
 
-Now everything should be set up correctly, we just have to add the `run` method to tell the client to start the auth and start the bot.
+Now that setting up is finished, we have to add the `run` method to tell the client to start authentication and the bot.
 
-Add this line to the very end of the your code.
+To do this, add this line to the very end of your code.
 
 ```lua
 
@@ -138,11 +143,11 @@ client:on('messageCreate', function(message)
 
     if not member then
       -- The user have not mentioned any member to be banned
-      message:reply("Please mention a member to ban!")
+      message:reply("Please mention someone to ban!")
       return
     elseif not author:hasPermission("banMembers") then
       -- The user does not have enough permissions
-      message:reply("You do not have `banMembers` permissions!")
+      message:reply("You do not have the `banMembers` permissions!")
       return
     end
 
