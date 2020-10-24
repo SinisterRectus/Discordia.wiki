@@ -62,4 +62,4 @@ If all goes to plan, your bot should start and connect to the Discord gateway.
 
 ----
 
-Prev: [[Installing Discordia]] | Next: [Banning Members With Commands](https://github.com/SinisterRectus/Discordia/wiki/Banning-Members-With-Commands)
+Prev: [[Installing Discordia]] | Next: [[Writing a ban command]]
