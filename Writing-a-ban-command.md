@@ -159,4 +159,4 @@ client:run("Bot BOT_TOKEN")
 
 ```
 
-Prev: [Writing Your First Bot](https://github.com/SinisterRectus/Discordia/wiki/Writing-Your-First-Bot)
+Prev: [[Writing Your First Bot]]
