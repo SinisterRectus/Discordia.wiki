@@ -62,4 +62,4 @@ If all goes to plan, your bot should start and connect to the Discord gateway.
 
 ----
 
-Prev: [[Installing Discordia]] | Next: [[Writing a ban command]]
+Prev: [[Installing Discordia]] | Next: [[Writing a Ban Command]]
