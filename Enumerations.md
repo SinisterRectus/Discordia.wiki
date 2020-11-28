@@ -95,6 +95,7 @@ The enumerations are designed to be compatible with the Discord API. They are no
 | default   | 0     |
 | streaming | 1     |
 | listening | 2     |
+| watching  | 3     |
 
 ### status
 
