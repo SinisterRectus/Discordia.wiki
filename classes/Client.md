@@ -363,7 +363,7 @@ Set the current user's AFK status on all shards that are managed by this client.
 
 | Parameter | Type |
 |-|-|
-| avatar | Base64-Resolveble |
+| avatar | Base64-Resolvable |
 
 Sets the client's avatar. To remove the avatar, pass an empty string or nil. This does not change the application image.
 
