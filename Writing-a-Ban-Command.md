@@ -21,7 +21,7 @@ Then we'll use the `on` method to assign a listener to the `messageCreate` event
 
 ```lua
 
-client:on('messageCreate', function(message) - Once a message is sent, this function will be executed.
+client:on('messageCreate', function(message) -- Once a message is sent, this function will be executed.
   if message.author.bot then return end -- Make sure a bot cannot execute this command.
 
   -- We still need to implement more logic here!
