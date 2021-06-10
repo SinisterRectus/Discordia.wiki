@@ -165,6 +165,20 @@ channel:send {
 }
 ```
 
+#### reference
+
+a Lua table that indicates a reply, where `message` field is any Message-object Resolvable implying which message is being replied to, and a boolean `mention` field indicating whether to mention whose being replied to or not.
+
+```lua
+channel:send {
+  content = "Hello!",
+  reference = {
+    message = message,
+    mention = false,
+  }
+}
+```
+
 ## Editing Messages
 
 Discordia applications can edit the content and embeds of their own messages with a mutator method:
