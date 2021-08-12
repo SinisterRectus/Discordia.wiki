@@ -152,9 +152,13 @@ client:on('messageCreate', function(message)
     end
 
     for user in message.mentionedUsers:iter() do
-      member = message.guild:getMember(user.id)
-      if author.highestRole.position > member.highestRole.position then
-        member:ban()
+      -- Check if mention isn't a reply
+      -- It's not the best option, but mentionString doesn't work correctly in this case
+      if string.find(message.content, user.id) then
+        member = message.guild:getMember(user.id)
+        if author.highestRole.position > member.highestRole.position then
+          member:ban()
+        end
       end
     end
   end
