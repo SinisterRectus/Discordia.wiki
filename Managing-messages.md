@@ -167,7 +167,7 @@ channel:send {
 
 #### reference
 
-a Lua table that indicates a reply, where `message` field is any Message-object Resolvable implying which message is being replied to, and a boolean `mention` field indicating whether to mention whose being replied to or not.
+a Lua table that indicates a reply, where the `message` field is a Message-ID-Resolvable representing the message being replied to, and the `mention` field is a boolean indicating whether to mention the user being replied to.
 
 ```lua
 channel:send {
