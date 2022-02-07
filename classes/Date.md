@@ -262,7 +262,7 @@ Returns a Unix time in seconds that represents the stored date and time.
 
 ### toSnowflake()
 
-Returns a synthetic Discord Snowflake ID based on the stored date and time. Note that `Date.fromSnowflake(id):toSnowflake()` may not return the original Snowflake.
+Returns a synthetic Discord Snowflake ID based on the stored date and time. Due to the lack of native 64-bit support, the result may lack precision. In other words, `Date.fromSnowflake(id):toSnowflake() == id` may be `false`.
 
 *This method only operates on data in memory.*
 

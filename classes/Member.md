@@ -128,7 +128,7 @@ Returns a permissions object that represents the member's total permissions for 
 | Parameter | Type | Optional |
 |-|-|:-:|
 | channel | [[GuildChannel]] | ✔ |
-| perm | [Permissions-Resolvable](https://github.com/SinisterRectus/Discordia/wiki/Enumerations#permission) |  |
+| perm | Permissions-Resolvable |  |
 
 Checks whether the member has a specific permission. If `channel` is omitted, then only guild-level permissions are checked. This is a relatively expensive operation. If you need to check multiple permissions at once, use the `getPermissions` method and check the resulting object.
 

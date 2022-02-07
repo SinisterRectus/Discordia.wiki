@@ -1,6 +1,6 @@
 #### *extends [[Snowflake]]*
 
-Represents a Discord guild role, which is used to assign priority, permissions, and color to guild members.
+Represents a Discord guild role, which is used to assign priority, permissions, and a color to guild members.
 
 *Instances of this class should not be constructed by users.*
 
@@ -102,7 +102,7 @@ Disallows anyone to mention this role in text messages.
 
 | Parameter | Type |
 |-|-|
-| ... | [Permission-Resolvables](https://github.com/SinisterRectus/Discordia/wiki/Enumerations#permission) |
+| ... | Permission-Resolvables |
 
 Disables individual permissions for this role. This does not necessarily fully disallow the permissions.
 
@@ -136,7 +136,7 @@ Allows anyone to mention this role in text messages.
 
 | Parameter | Type |
 |-|-|
-| ... | [Permission-Resolvables](https://github.com/SinisterRectus/Discordia/wiki/Enumerations#permission) |
+| ... | Permission-Resolvables |
 
 Enables individual permissions for this role. This does not necessarily fully allow the permissions.
 
@@ -168,7 +168,7 @@ Returns a permissions object that represents the permissions that this role has 
 
 ### hoist()
 
-It causes members with this role to display above unhoisted roles in the member list.
+Causes members with this role to display above unhoisted roles in the member list.
 
 *This method always makes an HTTP request.*
 
@@ -236,7 +236,7 @@ Sets the role's name. The name must be between 1 and 100 characters in length.
 
 | Parameter | Type |
 |-|-|
-| permissions | [Permissions-Resolvable](https://github.com/SinisterRectus/Discordia/wiki/Enumerations#permission) |
+| permissions | Permissions-Resolvable |
 
 Sets the permissions that this role explicitly allows.
 
@@ -255,3 +255,4 @@ Causes member with this role to display amongst other unhoisted members.
 **Returns:** boolean
 
 ----
+

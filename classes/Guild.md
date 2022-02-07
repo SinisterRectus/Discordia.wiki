@@ -1,6 +1,6 @@
 #### *extends [[Snowflake]]*
 
-Represents a Discord guild (or server). Guilds are a collection of members, channels, and roles that represents one community
+Represents a Discord guild (or server). Guilds are a collection of members, channels, and roles that represents one community.
 
 *Instances of this class should not be constructed by users.*
 
@@ -34,7 +34,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | iconURL | string/nil | The URL that can be used to view the guild's icon, if one is set. |
 | joinedAt | string | The date and time at which the current user joined the guild, represented as an ISO 8601 string plus microseconds when available. |
 | large | boolean | Whether the guild has an arbitrarily large amount of members. Guilds that are "large" will not initialize with all members cached. |
-| lazy | boolean | Whether the guild follows rules for the lazy-loading of client data |
+| lazy | boolean | Whether the guild follows rules for the lazy-loading of client data. |
 | maxMembers | number/nil | The guild's maximum member count, if available. |
 | maxPresences | number/nil | The guild's maximum presence count, if available. |
 | me | [[Member]]/nil | Equivalent to `Guild.members:get(Guild.client.user.id)`. |

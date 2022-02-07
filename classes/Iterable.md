@@ -30,7 +30,7 @@ Defines the behavior of the `pairs` function. Returns an iterator that returns a
 |-|-|:-:|
 | fn | function | ✔ |
 
-If a predicate is provided, this returns the number of objects in the iterable that satistfy the predicate; otherwise, the total number of objects.
+If a predicate is provided, this returns the number of objects in the iterable that satisfy the predicate; otherwise, the total number of objects.
 
 *This method only operates on data in memory.*
 

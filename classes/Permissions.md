@@ -82,6 +82,20 @@ Returns a new copy of the original permissions object.
 
 ----
 
+### difference(other)
+
+| Parameter | Type |
+|-|-|
+| other | [[Permissions]] |
+
+Returns a new Permissions object that contains the permissions that are not in `self` or `other` (bitwise XOR).
+
+*This method only operates on data in memory.*
+
+**Returns:** [[Permissions]]
+
+----
+
 ### disable(...)
 
 | Parameter | Type |
@@ -158,23 +172,9 @@ Returns a new Permissions object that contains the permissions that are in both 
 
 ----
 
-### difference(other)
-
-| Parameter | Type |
-|-|-|
-| other | [[Permissions]] |
-
-Returns a new Permissions object that contains the permissions that are not in `self` or `other` (bitwise XOR).
-
-*This method only operates on data in memory.*
-
-**Returns:** [[Permissions]]
-
-----
-
 ### toArray()
 
-Returns an array of the names of the permissions that this objects represents.
+Returns an array of the names of the permissions that this object represents.
 
 *This method only operates on data in memory.*
 

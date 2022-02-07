@@ -1,6 +1,6 @@
 #### *extends [[Emitter]]*
 
-Used to periodically execute code according to the ticking of the system clock instead of arbitrary interval.
+Used to periodically execute code according to the ticking of the system clock instead of an arbitrary interval.
 
 ## Constructor
 
