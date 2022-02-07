@@ -39,6 +39,7 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 | oldContent | string/table | Yields a table containing keys as timestamps and value as content of the message at that time. |
 | pinned | boolean | Whether this message belongs to its channel's pinned messages. |
 | reactions | [[Cache]] | An iterable cache of all reactions that exist for this message. |
+| referencedMessage | [[Message]]/nil | Message object referenced if message was a reply. |
 | tts | boolean | Whether this message is a text-to-speech message. |
 | type | number | The message type. Use the `messageType` enumeration for a human-readable representation. |
 | webhookId | string/nil | The ID of the webhook that generated this message, if applicable. |
