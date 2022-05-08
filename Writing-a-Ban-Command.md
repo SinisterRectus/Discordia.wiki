@@ -83,39 +83,84 @@ end)
 
 ## Step 5: Banning
 
-Now that we have our checks in place, it's time to do the actual banning. To do this, we'll take our message and iterate all of the mentioned users, and ban them one after one. Before every ban we will make sure the user who executed the command have a higher role than the banned user.
+Now that we have our checks in place, it's time to do the actual banning. To do this, we'll take our message and check it's content for user mentions. Before every ban we will make sure the user who executed the command have a higher role than the banned member.
 
 ```lua
+--[[
+    DISCLAIMER: Due to current incorrect handling of message.mentionedUsers
+    we will be using string patterns to detect mentioned users.
+]]
+
+-- Loads some helpful string functions such as string.startswith
+discordia.extensions.string()
 
 client:on('messageCreate', function(message)
-  if message.author.bot then return end
-
-  if message.content:sub(1, 4) == '!ban' then
-    local author = message.guild:getMember(message.author.id)
-    local member = message.mentionedUsers.first
-
-    if not member then
-      -- The user have not mentioned any member to be banned
-      message:reply("Please mention a member to ban!")
-      return
-    elseif not author:hasPermission("banMembers") then
-      -- The user does not have enough permissions
-      message:reply("You do not have `banMembers` permissions!")
-      return
+    if message.author.bot then
+        return -- Ignore messages sent by bots
     end
-
-    for user in message.mentionedUsers:iter() do
-      -- Check if mention isn't a reply
-      if string.find(message.content, "<@[!]?" .. user.id .. ">") then
-        member = message.guild:getMember(user.id)
-        if author.highestRole.position > member.highestRole.position then
-          member:ban()
+    if not message.guild then
+        return -- Ignore messages not sent in a guild
+    end
+    --[[
+        string.startswith returns true if the first argument startts with the second argument
+        string.startswith('Hello World!', 'Hello') -> true
+    ]]
+    if message.content:startswith('!ban ') then
+        -- Get the member object of the user calling the command
+        local caller = message.guild:getMember(message.author)
+        -- Confirm the caller has permissions to ban users before we do anything else
+        if not caller:hasPermission('banMembers') then
+            message:reply('You are missing the `banMembers` permission')
+            return
         end
-      end
+        -- Confirm the bot is actually able to ban users
+        if not message.guild.me:hasPermission('banMembers') then
+            message:reply('I am missing the `banMembers` permission')
+            return
+        end
+        --[[
+            Strip the command from the message
+            string.sub('!ban @user#0000', 6) -> @user#0000
+        ]]
+        local argument = message.content:sub(6)
+        --[[
+            Check if the message contains a mention
+            Read https://www.lua.org/manual/5.2/manual.html#6.4.1 if you'd like to learn what this pattern does
+        ]]
+        local id = argument:match('^<@!?(%d+)>$')
+        if not id then
+            -- The caller did not menton anyone.
+            message:reply('Please mention a user to ban')
+            return
+        end
+        -- Confirm the caller mentioned a valid user.
+        local user = client:getUser(id)
+        if not user then
+            message:reply('Please mention a valid user')
+            return
+        end
+        -- Try to get the member object of the mentioned user (if it exists)
+        local member = message.guild:getMember(user)
+        if member then
+            -- Prevent the caller from banning members with a higher role
+            if caller.highestRole.position < member.highestRole.position then
+                message:reply('You are unable to ban '..member.mentionString..' as they have a higher role than you')
+                return
+            end
+            -- Confirm the bot is able to ban the mentioned member
+            if message.guild.me.highestRole.position < member.highestRole.position then
+                message:reply('I am unable to ban '..member.mentionString..' as they have a higher role than me')
+                return
+            end
+            -- Finally ban the member
+            member:ban()
+        else
+            -- The mentioned user is not a member of the server so no need to check role positions
+            message.guild:banUser(user)
+        end
+        message:reply('Banned '..member.mentionString)
     end
-  end
 end)
-
 ```
 
 ## Step 6: Running Your Bot
