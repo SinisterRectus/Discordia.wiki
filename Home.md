@@ -15,7 +15,7 @@ recommended, as it may supplement the Discordia documentation found here.
 
 ### Beginner
 
-- [[Setting up a Discord application]]
+- [[[BasicA Syntax]]
 - [[Installing Discordia]]
 - [[Writing Your First Bot]]
 - [[Writing a Ban Command]]
