@@ -1,6 +1,6 @@
 **Discordia** is an asynchronous Discord API library written in Lua for the Luvit runtime. Here, you can find tutorials
 and API references for the library. You can find more general information about Discordia in the repository's
-[readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit at
+[readme](https://github.com/SinisterRectus/Discordia/blob/master/README.md) and more general information about Luvit a
 https://luvit.io/.
 
 Reading the documentation here should answer most of your questions. If you are still having trouble, visit our
