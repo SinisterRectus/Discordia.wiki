@@ -1,6 +1,6 @@
 Discordia utilizes multiple returns in order to convey error messages. Most API methods like `message:delete()` will
 return `data` or `nil, err`. The first return value may be nil and thus should be properly handled. If the first return
-value is nil then the second return value will be a string containing error information which will is very useful for
+value is nil then the second return value will be a string containing error information which will be very useful for
 debugging.
 
 ## Selective Erroring
@@ -8,7 +8,7 @@ debugging.
 ### pcall and Discordia
 
 Discordia functions will generally not throw an error unless erroneous data is provided to it. As such, using `pcall`
-around Discordia methods is unneccesary, but in such a case you should be verifying the itegrity of the data you
+around Discordia methods is unneccesary, but in such a case you should be verifying the integrity of the data you
 provide to these methods.
 
 ### Using assert
