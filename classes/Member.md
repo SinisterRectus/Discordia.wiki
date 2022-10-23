@@ -30,6 +30,8 @@ Represents a Discord guild member. Though one user may be a member in more than 
 | nickname | string/nil | The member's nickname, if one is set. |
 | premiumSince | string/nil | The date and time at which the current member boosted the guild, represented as an ISO 8601 string plus microseconds when available. |
 | roles | [[ArrayIterable]] | An iterable array of guild roles that the member has. This does not explicitly include the default everyone role. Object order is not guaranteed. |
+| timedOut | boolean | Whether the member is timed out in its guild. |
+| timedOutUntil | string/nil | The raw communication_disabled_until member property. Note this may be provided even when the member's time out have expired. |
 | voiceChannel | [[GuildVoiceChannel]]/nil | The voice channel to which this member is connected in the current guild. |
 
 ## Methods Inherited From [[UserPresence]]
@@ -76,10 +78,10 @@ Adds a role to the member. If the member already has the role, then no action is
 
 ### ban(reason, days)
 
-| Parameter | Type |
-|-|-|
-| reason | string |
-| days | number |
+| Parameter | Type | Optional |
+|-|-|:-:|
+| reason | string | ✔ |
+| days | number | ✔ |
 
 Equivalent to `Member.guild:banUser(Member.user, reason, days)`
 
@@ -154,9 +156,9 @@ Checks whether the member has a specific role. This will return true for the gui
 
 ### kick(reason)
 
-| Parameter | Type |
-|-|-|
-| reason | string |
+| Parameter | Type | Optional |
+|-|-|:-:|
+| reason | string | ✔ |
 
 Equivalent to `Member.guild:kickUser(Member.user, reason)`
 
@@ -190,6 +192,16 @@ Removes a role from the member. If the member does not have the role, then no ac
 
 ----
 
+### removeTimeout()
+
+Removes the timeout of the member.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
 ### setNickname(nick)
 
 | Parameter | Type |
@@ -218,11 +230,39 @@ Moves the member to a new voice channel, but only if the member has an active vo
 
 ----
 
-### unban(reason)
+### timeoutFor(duration)
 
 | Parameter | Type |
 |-|-|
-| reason | string |
+| duration | [[Time]]/number |
+
+Sets a timeout for a guild member. `duration` is either `Time` object or a `number` of seconds representing how long the timeout lasts. To set an expiration date, use `timeoutUntil` instead.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
+### timeoutUntil(date)
+
+| Parameter | Type |
+|-|-|
+| date | [[Date]]/number |
+
+Sets a timeout for a guild member. `date` is either `Date` object or a UNIX epoch in seconds at which the member's timeout ends. To set a duration, use `timeoutFor` instead.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
+### unban(reason)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| reason | string | ✔ |
 
 Equivalent to `Member.guild:unbanUser(Member.user, reason)`
 

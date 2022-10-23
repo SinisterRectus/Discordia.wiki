@@ -36,7 +36,7 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 | mentionedUsers | [[ArrayIterable]] | An iterable array of all users that are mentioned in this message. |
 | mentionsEveryone | boolean | Whether this message mentions @everyone or @here. |
 | nonce | string/number/boolean/nil | Used by the official Discord client to detect the success of a sent message. |
-| oldContent | string/table | Yields a table containing keys as timestamps and value as content of the message at that time. |
+| oldContent | table/nil | Yields a table containing keys as timestamps and value as content of the message at that time. |
 | pinned | boolean | Whether this message belongs to its channel's pinned messages. |
 | reactions | [[Cache]] | An iterable cache of all reactions that exist for this message. |
 | referencedMessage | [[Message]]/nil | If available, the previous message that this current message references as seen in replies. |

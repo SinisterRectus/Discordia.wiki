@@ -88,7 +88,7 @@ Iterates through all objects and calls a function `fn` that takes the objects as
 |-|-|
 | k | * |
 
-Returns an individual object by key, where the key should match the result of calling `__hash` on the contained objects. Unlike Iterable:get, this method operates with O(1) complexity.
+Returns an individual object by key, where the key should match the result of calling `__hash` on the contained objects. Operates with up to O(n) complexity.
 
 *This method only operates on data in memory.*
 
@@ -102,7 +102,7 @@ Returns an individual object by key, where the key should match the result of ca
 |-|-|
 | k | * |
 
-Returns an individual object by key, where the key should match the result of calling `__hash` on the contained objects. Operates with up to O(n) complexity.
+Returns an individual object by key, where the key should match the result of calling `__hash` on the contained objects. Unlike Iterable:get, this method operates with O(1) complexity.
 
 *This method only operates on data in memory.*
 

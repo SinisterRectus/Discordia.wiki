@@ -2,7 +2,11 @@ Represents a length of time and provides utilities for converting to and from di
 
 ## Constructor
 
-### Time()
+### Time(value)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| value | number | ✔ |
 
 ## Static Methods
 

@@ -167,9 +167,9 @@ Converts a Discord Snowflake ID into a Unix time in seconds. Additional decimal 
 
 ### parseTable(tbl)
 
-| Parameter | Type |
-|-|-|
-| tbl | table |
+| Parameter | Type | Optional |
+|-|-|:-:|
+| tbl | table | ✔ |
 
 Interprets a Lua date table as a local time and converts it to a Unix time in seconds. Equivalent to `os.time(tbl)`.
 
@@ -181,9 +181,9 @@ Interprets a Lua date table as a local time and converts it to a Unix time in se
 
 ### parseTableUTC(tbl)
 
-| Parameter | Type |
-|-|-|
-| tbl | table |
+| Parameter | Type | Optional |
+|-|-|:-:|
+| tbl | table | ✔ |
 
 Interprets a Lua date table as a UTC time and converts it to a Unix time in seconds. Equivalent to `os.time(tbl)` with a correction for UTC.
 

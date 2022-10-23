@@ -44,8 +44,8 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | notificationSetting | number | The guild's default notification setting. See the `notficationSetting` enumeration for a human-readable representation. |
 | owner | [[Member]]/nil | Equivalent to `Guild.members:get(Guild.ownerId)`. |
 | ownerId | string | The Snowflake ID of the guild member that owns the guild. |
-| premiumSubscriptionCount | number | The number of users that have upgraded the guild with nitro server boosting. |
-| premiumTier | number | The guild's premier tier affected by nitro server boosts. See the `premiumTier` enumeration for a human-readable representation |
+| premiumSubscriptionCount | number | The number of boosts the guild currently has. This may be greater than the number of users who are boosting the guild. |
+| premiumTier | number | The guild's premium tier (server boost level). See the `premiumTier` enumeration for a human-readable representation. |
 | region | string | The voice region that is used for all voice connections in the guild. |
 | roles | [[Cache]] | An iterable cache of all roles that exist in this guild. This includes the default everyone role. |
 | shardId | number | The ID of the shard on which this guild is served. If only one shard is in operation, then this will always be 0. |

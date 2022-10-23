@@ -2,7 +2,11 @@ Used to measure an elapsed period of time. If a truthy value is passed as an arg
 
 ## Constructor
 
-### Stopwatch()
+### Stopwatch(stopped)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| stopped | boolean | ✔ |
 
 ## Properties
 

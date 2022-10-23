@@ -141,7 +141,7 @@ Returns the last message found in the channel, if any exist. This is not a cache
 
 Gets a message object by ID. If the object is already cached, then the cached object will be returned; otherwise, an HTTP request is made.
 
-*This method always makes an HTTP request.*
+*This method may make an HTTP request.*
 
 **Returns:** [[Message]]
 

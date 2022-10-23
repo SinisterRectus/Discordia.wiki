@@ -2,7 +2,11 @@ Wrapper for a bitfield that is more specifically used to represent Discord permi
 
 ## Constructor
 
-### Permissions()
+### Permissions(value)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| value | number | ✔ |
 
 ## Properties
 
