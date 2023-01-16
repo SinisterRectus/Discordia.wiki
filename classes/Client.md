@@ -203,6 +203,54 @@ Creates a new guild. The name must be between 2 and 100 characters in length. Th
 
 ----
 
+### disableAllIntents()
+
+Disables all gateway intents for this client. The new value will not be used internally until the client (re-)identifies.
+
+*This method only operates on data in memory.*
+
+**Returns:** nothing
+
+----
+
+### disableIntents(...)
+
+| Parameter | Type |
+|-|-|
+| ... | Intents-Resolvables |
+
+Disables individual gateway intents for this client. The new value will not be used internally until the client (re-)identifies.
+
+*This method only operates on data in memory.*
+
+**Returns:** nothing
+
+----
+
+### enableAllIntents()
+
+Enables all known gateway intents for this client. The new value will not be used internally until the client (re-)identifies.
+
+*This method only operates on data in memory.*
+
+**Returns:** nothing
+
+----
+
+### enableIntents(...)
+
+| Parameter | Type |
+|-|-|
+| ... | Intents-Resolvables |
+
+Enables individual gateway intents for this client. The new value will not be used internally until the client (re-)identifies.
+
+*This method only operates on data in memory.*
+
+**Returns:** nothing
+
+----
+
 ### getApplicationInformation()
 
 Returns a raw data table that contains information about the current OAuth2 application, with no formatting beyond what is provided by the Discord API.
@@ -262,6 +310,16 @@ Gets a guild object by ID. The current user must be in the guild and the client 
 *This method only operates on data in memory.*
 
 **Returns:** [[Guild]]
+
+----
+
+### getIntents()
+
+Returns a number that represents the gateway intents enabled for this client.
+
+*This method only operates on data in memory.*
+
+**Returns:** number
 
 ----
 
@@ -339,7 +397,7 @@ Returns a raw data table that contains a list of voice regions as provided by Di
 | token | string |  |
 | presence | table | ✔ |
 
-Authenticates the current user via HTTPS and launches as many WSS gateway shards as are required or requested. By using coroutines that are automatically managed by Luvit libraries and a libuv event loop, multiple clients per process and multiple shards per client can operate concurrently. This should be the last method called after all other code and event handlers have been initialized. If a presence table is provided, it will act as if the user called `setStatus` and `setGame` after `run`.
+Authenticates the current user via HTTPS and launches as many WSS gateway shards as are required or requested. By using coroutines that are automatically managed by Luvit libraries and a libuv event loop, multiple clients per process and multiple shards per client can operate concurrently. This should be the last method called after all other code and event handlers have been initialized. If a presence table is provided, it will act as if the user called `setStatus` and `setActivity` after `run`.
 
 **Returns:** nil
 
@@ -352,6 +410,20 @@ Authenticates the current user via HTTPS and launches as many WSS gateway shards
 | afk | boolean |
 
 Set the current user's AFK status on all shards that are managed by this client. This generally applies to user accounts and their push notifications.
+
+*This method always makes a WebSocket request.*
+
+**Returns:** nil
+
+----
+
+### setActivity(activity)
+
+| Parameter | Type |
+|-|-|
+| activity | string/table |
+
+Sets the current user's activity on all shards that are managed by this client. If a string is passed, it is treated as the activity name. If a table is passed, it must have a `name` field and may optionally have a `url` or `type` field. Pass `nil` to remove the activity status.
 
 *This method always makes a WebSocket request.*
 
@@ -373,17 +445,17 @@ Sets the client's avatar. To remove the avatar, pass an empty string or nil. Thi
 
 ----
 
-### setGame(game)
+### setIntents(intents)
 
 | Parameter | Type |
 |-|-|
-| game | string/table |
+| intents | Intents-Resolvable |
 
-Sets the current user's game on all shards that are managed by this client. If a string is passed, it is treated as the game name. If a table is passed, it must have a `name` field and may optionally have a `url` or `type` field. Pass `nil` to remove the game status.
+Sets the gateway intents that this client will use. The new value will not be used internally until the client (re-)identifies.
 
-*This method always makes a WebSocket request.*
+*This method only operates on data in memory.*
 
-**Returns:** nil
+**Returns:** nothing
 
 ----
 
@@ -424,4 +496,3 @@ Disconnects all shards and effectively stops their loops. This does not empty an
 **Returns:** nil
 
 ----
-
