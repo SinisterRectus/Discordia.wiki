@@ -29,3 +29,4 @@ The options table and the fields in it are all optional. Accepted fields are:
 | logLevel        | logLevel.info   | The level to use for logging (see [[Enumerations]])                                    |
 | dateTime        | '%F %T'         | The date and time format to use logging                                                |
 | syncGuilds      | false           | Whether to automatically sync all guilds on start up (user-accounts only)              |
+| gatewayIntents  | 3243773         | Represents which intents to use. The default includes all non-privileged intents       |
