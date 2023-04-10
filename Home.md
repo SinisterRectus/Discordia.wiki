@@ -43,7 +43,7 @@ recommended, as it may supplement the Discordia documentation found here.
 
 ## Class API
 
-The following is a list of all classes with which users can expect to interact. These pages are automatically generated from docstrings that are found in the Discordia source code. If you wish to edit anything here, please make sure that the changes are made in the source.
+The following is a list of all classes with which users can expect to interact with. These pages are automatically generated from docstrings that are found in the Discordia source code. If you wish to edit anything here, please make sure that the changes are made in the source.
 
 Client
 
