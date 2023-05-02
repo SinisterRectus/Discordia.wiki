@@ -129,7 +129,7 @@ client:on('messageCreate', function(message)
         ]]
         local id = argument:match('^<@!?(%d+)>$')
         if not id then
-            -- The caller did not menton anyone.
+            -- The caller did not mention anyone.
             message:reply('Please mention a user to ban')
             return
         end
