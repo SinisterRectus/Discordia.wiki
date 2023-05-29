@@ -16,7 +16,7 @@ This tutorial assumes that you already know how to use the Lua programming langu
 
 ## Step 2: Find a good text editor
 
-Any text editor will work, but simple ones like Notepad on Windows may not be sufficient. A popular alternative to Notepad is [Notepad++](https://notepad-plus-plus.org/). You might also want to consider [Atom](https://atom.io/), [VSCode](https://code.visualstudio.com/), or [Sublime](https://www.sublimetext.com/). There is also [Emacs](https://www.gnu.org/software/emacs/), [Vim](http://www.vim.org/), and a ton of others. Pick your favorite and install it.
+Any text editor will work, but simple ones like Notepad on Windows may not be sufficient. A popular alternative to Notepad is [Notepad++](https://notepad-plus-plus.org/). You might also want to consider [VSCode](https://code.visualstudio.com/), or [Sublime](https://www.sublimetext.com/). There is also [Emacs](https://www.gnu.org/software/emacs/), [Vim](http://www.vim.org/), and a ton of others. Pick your favorite and install it.
 
 ## Step 3: Create a Lua File
 
