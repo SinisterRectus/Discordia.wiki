@@ -223,6 +223,7 @@ Sets the member's nickname. This must be between 1 and 32 characters in length. 
 | id | Channel-ID-Resolvable |
 
 Moves the member to a new voice channel, but only if the member has an active voice connection in the current guild. Due to complexities in voice state handling, the member's `voiceChannel` property will update asynchronously via WebSocket; not as a result of the HTTP request.
+Not supplying an ID will result in the member being disconnected from the channel.
 
 *This method always makes an HTTP request.*
 
