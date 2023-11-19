@@ -51,6 +51,7 @@ Represents a Discord guild (or server). Guilds are a collection of members, chan
 | shardId | number | The ID of the shard on which this guild is served. If only one shard is in operation, then this will always be 0. |
 | splash | string/nil | The hash for the guild's custom splash image, if one is set. Only partnered guilds may have this. |
 | splashURL | string/nil | The URL that can be used to view the guild's custom splash image, if one is set. Only partnered guilds may have this. |
+| stickers | [[Cache]] | An iterable cache of all stickers that exist in this guild. |
 | systemChannel | [[GuildTextChannel]]/nil | The channel where Discord's join messages will be displayed. |
 | systemChannelId | string/nil | The channel id where Discord's join messages will be displayed. |
 | textChannels | [[Cache]] | An iterable cache of all text channels that exist in this guild. |
@@ -154,6 +155,23 @@ Creates a new role in this guild. The name must be between 1 and 100 characters 
 *This method always makes an HTTP request.*
 
 **Returns:** [[Role]]
+
+----
+
+### createSticker(name, description, tags, file)
+
+| Parameter | Type |
+|-|-|
+| name | string |
+| description | string |
+| tags | string |
+| file | Base64-Resolvable |
+
+Creates a new sticker in this guild. The name must be between 2 and 30 characters. The description must be between 2 and 100 characters, and the tags must be between 2 and 200 characters. The file must be a PNG, APNG, or LOTTIE file, and must be under 500kb and 320x320 pixels.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[Sticker]]
 
 ----
 
@@ -310,6 +328,20 @@ Gets a role object by ID.
 *This method only operates on data in memory.*
 
 **Returns:** [[Role]]
+
+----
+
+### getSticker(id)
+
+| Parameter | Type |
+|-|-|
+| id | Sticker-ID-Resolvable |
+
+Gets a sticker object by ID.
+
+*This method only operates on data in memory.*
+
+**Returns:** [[Sticker]]
 
 ----
 

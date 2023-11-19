@@ -18,6 +18,8 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 
 | Name | Type | Description |
 |-|-|-|
+| Sticker | The | first sticker that is sent in this message. |
+| Sticker | [[ArrayIterable]] | An iterable array of all stickers that are sent in this message. |
 | attachment | table/nil | A raw data table that represents the first file attachment that exists in this message. See the Discord documentation for more information. |
 | attachments | table | A raw data table that contains all attachments that exist for this message. If there are none, this table will not be present. |
 | author | [[User]] | The object of the user that created the message. |
@@ -233,7 +235,7 @@ Unpins the message in the channel.
 |-|-|
 | data | table |
 
-Sets multiple properties of the message at the same time using a table similar to the one supported by `TextChannel.send`, except only `content` and `embed` are valid fields; `mention(s)`, `file(s)`, etc are not supported. The message must be authored by the current user. (ie: you cannot change the embed of messages sent by other users).
+Sets multiple properties of the message at the same time using a table similar to the one supported by `TextChannel.send`, except only `content` and `embed(s)` are valid fields; `mention(s)`, `file(s)`, etc are not supported. The message must be authored by the current user. (ie: you cannot change the embed of messages sent by other users).
 
 *This method always makes an HTTP request.*
 

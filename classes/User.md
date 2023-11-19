@@ -23,11 +23,12 @@ Represents a single user of Discord, either a human or a bot, outside of any spe
 | bot | boolean | Whether this user is a bot. |
 | defaultAvatar | number | The user's default avatar. See the `defaultAvatar` enumeration for a human-readable representation. |
 | defaultAvatarURL | string | Equivalent to the result of calling `User:getDefaultAvatarURL()`. |
-| discriminator | number | The discriminator of the user. This is a 4-digit string that is used to discriminate the user from other users with the same username. |
+| discriminator | number | The discriminator of the user. This is a string that is used to discriminate the user from other users with the same username. Note that this will be "0" for users with unique usernames. |
+| globalName | string/nil | The global display name of the user. If set, this has priority over the a username in displays, but not over a guild nickname. |
 | mentionString | string | A string that, when included in a message content, may resolve as user notification in the official Discord client. |
 | mutualGuilds | [[FilteredIterable]] | A iterable cache of all guilds where this user shares a membership with the current user. The guild must be cached on the current client and the user's member object must be cached in that guild in order for it to appear here. |
-| name | string | Equivalent to `User.username`. |
-| tag | string | The user's username and discriminator concatenated by an `#`. |
+| name | string | Equivalent to `User.globalName or User.username`. |
+| tag | string | The user's username if unique or username and discriminator concatenated by an `#`. |
 | username | string | The name of the user. This should be between 2 and 32 characters in length. |
 
 ## Methods Inherited From [[Snowflake]]

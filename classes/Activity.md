@@ -1,4 +1,4 @@
-Represents a Discord user's presence data, either plain game or streaming presence or a rich presence. Most if not all properties may be nil.
+Represents a Discord user's presence data, either an application or streaming presence or a rich presence. Most if not all properties may be nil.
 
 *Instances of this class should not be constructed by users.*
 
@@ -14,7 +14,7 @@ Represents a Discord user's presence data, either plain game or streaming presen
 | emojiURL | string/nil | string The URL that can be used to view a full version of the emoji used in this activity if one is set and if it is a custom emoji. |
 | imageLarge | string/nil | URL for the Rich Presence large image. |
 | imageSmall | string/nil | URL for the Rich Presence small image. |
-| name | string/nil | The game that the user is currently playing. |
+| name | string/nil | The name of the activity in which the user is currently engaged. |
 | partyId | string/nil | Party id for this Rich Presence. |
 | partyMax | number/nil | Max size for the Rich Presence party. |
 | partySize | number/nil | Size of the Rich Presence party. |
@@ -23,8 +23,8 @@ Represents a Discord user's presence data, either plain game or streaming presen
 | stop | number/nil | The Unix timestamp for when this Rich Presence activity was stopped. |
 | textLarge | string/nil | string for the Rich Presence large image text. |
 | textSmall | string/nil | string for the Rich Presence small image text. |
-| type | number/nil | The type of user's game status. See the `activityType` enumeration for a human-readable representation. |
-| url | string/nil | The URL that is set for a user's streaming game status. |
+| type | number/nil | The user's activity type. See the `activityType` enumeration for a human-readable representation. |
+| url | string/nil | The URL for a user's streaming activity. |
 
 ## Methods
 

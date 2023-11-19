@@ -26,7 +26,7 @@ Represents a Discord guild member. Though one user may be a member in more than 
 | highestRole | [[Role]] | The highest positioned role that the member has. If the member has no explicit roles, then this is equivalent to `Member.guild.defaultRole`. |
 | joinedAt | string/nil | The date and time at which the current member joined the guild, represented as an ISO 8601 string plus microseconds when available. Member objects generated via presence updates lack this property. |
 | muted | boolean | Whether the member is voice muted in its guild. |
-| name | string | If the member has a nickname, then this will be equivalent to that nickname. Otherwise, this is equivalent to `Member.user.username`. |
+| name | string | If the member has a nickname, then this will be equivalent to that nickname. Otherwise, this is equivalent to `Member.user.name`. |
 | nickname | string/nil | The member's nickname, if one is set. |
 | premiumSince | string/nil | The date and time at which the current member boosted the guild, represented as an ISO 8601 string plus microseconds when available. |
 | roles | [[ArrayIterable]] | An iterable array of guild roles that the member has. This does not explicitly include the default everyone role. Object order is not guaranteed. |
@@ -222,8 +222,7 @@ Sets the member's nickname. This must be between 1 and 32 characters in length. 
 |-|-|
 | id | Channel-ID-Resolvable |
 
-Moves the member to a new voice channel, but only if the member has an active voice connection in the current guild. Due to complexities in voice state handling, the member's `voiceChannel` property will update asynchronously via WebSocket; not as a result of the HTTP request.
-Not supplying an ID will result in the member being disconnected from the channel.
+Moves the member to a new voice channel, but only if the member has an active voice connection in the current guild. Due to complexities in voice state handling, the member's `voiceChannel` property will update asynchronously via WebSocket; not as a result of the HTTP request. Not supplying an ID will result in the member being disconnected from the channel.
 
 *This method always makes an HTTP request.*
 

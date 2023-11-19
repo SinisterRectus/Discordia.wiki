@@ -352,6 +352,20 @@ Gets a role object by ID. The current user must be in the role's guild and the c
 
 ----
 
+### getSticker(id)
+
+| Parameter | Type |
+|-|-|
+| id | Sticker-ID-Resolvable |
+
+Gets a sticker object by ID. The current user must be in the sticker's guild and the client must be running the appropriate shard that serves the sticker's guild.
+
+*This method only operates on data in memory.*
+
+**Returns:** [[Sticker]]
+
+----
+
 ### getUser(id)
 
 | Parameter | Type |
@@ -496,3 +510,4 @@ Disconnects all shards and effectively stops their loops. This does not empty an
 **Returns:** nil
 
 ----
+
