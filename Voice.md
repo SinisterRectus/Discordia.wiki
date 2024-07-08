@@ -108,7 +108,7 @@ If the source is a Lua function, it is interpreted as a generator function that,
 
 ```lua
 local rate = 48000
-local maxint = 32767
+local maxint16 = 32767
 local function sine(freq, amp)
   local h = freq * 2 * math.pi / rate
   local a = amp * maxint16
