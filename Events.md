@@ -137,6 +137,14 @@ Emitted when an emoji reaction is added to message.
 - `reaction` - the reaction object that was added
 - `userId` - the Snowflake ID of the user that added the reaction
 
+### reactionAddAny
+Emitted when an emoji reaction is added to message, whether the message is cached or not.
+This event will be emitted before `reactionAdd`/`reactionAddUncached` are emitted.
+- `channel` - the channel in which the reaction was added
+- `messageId` - The Snowflake ID of the reacted message
+- `hash` - the hash of the reaction; either an emoji ID or emoji name
+- `userId` - the Snowflake ID of the user that added the reaction
+
 ### reactionAddUncached
 Emitted when an emoji reaction is added to message, but the message is not cached by the client.
 - `channel` - the channel in which the reaction was added
@@ -149,12 +157,35 @@ Emitted when an emoji reaction is removed from a message.
 - `reaction` - the reaction object that was removed
 - `userId` - the Snowflake ID of the user whose reaction was removed
 
+### reactionRemoveAny
+Emitted when an emoji reaction is removed from a message, whether the message is cached or not.
+This event will be emitted before `reactionRemove`/`reactionRemoveUncached` are emitted.
+- `channel` - the channel in which the reaction was removed
+- `messageId` - the Snowflake ID of the reacted message
+- `hash` - the hash of the reaction; either an emoji ID or emoji name
+- `userId` - the Snowflake ID of the user whose reaction was removed
+
 ### reactionRemoveUncached
 Emitted when an emoji reaction is removed from a message, but the message is not cached by the client.
 - `channel` - the channel in which the reaction was removed
 - `messageId` - the Snowflake ID of the reacted message
 - `hash` - the hash of the reaction; either an emoji ID or emoji name
 - `userId` - the Snowflake ID of the user whose reaction was removed
+
+### reactionRemoveAll
+Emitted when all emoji reactions are removed from a message.
+- `message` - the message from which the reactions were removed
+
+### reactionRemoveAllAny
+Emitted when all emoji reactions are removed from a message, whether the message is cached or not.
+This event will be emitted before `reactionRemoveAll`/`reactionRemoveAllUncached` are emitted.
+- `channel` - the channel in which the reactions were removed
+- `messageId` - the Snowflake ID of the reacted message
+
+### reactionRemoveAllUncached
+Emitted when all emoji reactions are removed from a message, but the message is not cached by the client.
+- `channel` - the channel in which the reactions were removed
+- `messageId` - the Snowflake ID of the reacted message
 
 ### pinsUpdate
 Emitted when a message is pinned or unpinned in a channel.
