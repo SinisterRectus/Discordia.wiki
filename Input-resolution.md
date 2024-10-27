@@ -34,6 +34,10 @@ Due to Luvit/LuaJIT's lack of native 64-bit integers, integers are resolved as s
 - [[Emoji]] object via `Emoji.id`
 - Integer
 
+### Sticker ID
+- [[Sticker]] object via `Sticker.id`
+- Integer
+
 ### Guild ID
 - [[Guild]] object via `Guild.id`
 - Integer
@@ -55,6 +59,10 @@ Due to Luvit/LuaJIT's lack of native 64-bit integers, integers are resolved as s
 - [[Reaction]] object via `Reaction.emojiHash`
 - Lua string, where the string is a unicode emoji or of the form `"{Emoji.name}:{Emoji.id}"`
 
+### Sticker
+- [[Sticker]] object via `Sticker.hash`
+- Lua string, TODO: what string exactly?
+
 ### Color
 - [[Color]] object via `Color.value`
 - Lua number via `tonumber(obj)`
@@ -66,6 +74,10 @@ Due to Luvit/LuaJIT's lack of native 64-bit integers, integers are resolved as s
 ### Permission
 - Lua string equivalent to the name of a Discordia permissions enumeration
 - Lua number equivalent to the value of a Discordia permissions enumeration
+
+### Gateway Intent
+- Lua string equivalent to the name of a Discordia gateway intent enumeration
+- Lua number equivalent to the value of a Discordia gateway intent enumeration
 
 ### Action Type
 - Lua string equivalent to the name of a Discordia action type enumeration
