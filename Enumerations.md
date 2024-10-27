@@ -1,5 +1,7 @@
 The Discord API uses numbers to represent certain data types. For convenience, these are enumerated in Discord as special read-only tables, found in the main Discordia module. All available enumerations are listed at the end of this page.
 
+Users are highly encouraged to use values in this page for a better code quality.
+
 ```lua
 local discordia = require("discordia")
 local enums = discordia.enums
@@ -200,9 +202,6 @@ The latest enumerations are available in [{discordia}/libs/enums.lua](https://gi
 | tier3 | 3     |
 
 ### permission
-Big numbers. 😱
-Please dont ever use these values in your code.
-Save yourself the hassle by using enumerations.
 
 | Name                  | Value            |
 | --------------------- | ---------------- |
@@ -254,8 +253,6 @@ Save yourself the hassle by using enumerations.
 | sendVoiceMessages     | 0x70368744177664 |
 
 ### messageFlag
-Again, please dont use the values in your code.
-Save yourself the hassle and use enumerations instead.
 
 | Name                       | Value  |
 | -------------------------- | ------ |
@@ -273,8 +270,6 @@ Save yourself the hassle and use enumerations instead.
 | isVoiceMessage             | 0x8192 |
 
 ### gatewayIntent
-Again and again, please dont use the values in your code.
-Save yourself the hassle and use enumerations instead.
 
 | Name                  | Value     | Comments           |
 | --------------------- | --------- | ------------------ |
