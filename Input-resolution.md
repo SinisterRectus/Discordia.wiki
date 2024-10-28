@@ -86,3 +86,4 @@ Due to Luvit/LuaJIT's lack of native 64-bit integers, integers are resolved as s
 ### Base64
 - Lua string representing the base64 string, prefixed by an appropriate `"data:.*;base64"` URI scheme
 - Lua string representing a relative or absolute path to a local file, read via `fs.readFileSync`
+
