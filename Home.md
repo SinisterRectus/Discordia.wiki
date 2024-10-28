@@ -90,6 +90,7 @@ Containers
 - [[Reaction]]
 - [[Relationship]]
 - [[Role]]
+- [[Sticker]]
 - [[User]]
 - [[Webhook]]
 
