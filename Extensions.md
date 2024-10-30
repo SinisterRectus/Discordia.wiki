@@ -19,8 +19,6 @@ discordia.extensions()
 
 ## Table
 
-----
-
 ### table.count(tbl)
 
 | Parameter | Type |
@@ -195,8 +193,6 @@ stop bounds and the step size. Default start, stop, and step values are
 
 ## String
 
-----
-
 ### string.split(str, delim)
 
 | Parameter | Type | Optional |
@@ -302,8 +298,6 @@ ASCII characters.
 ----
 
 ## Math
-
-----
 
 ### math.clamp(n, min, max)
 
