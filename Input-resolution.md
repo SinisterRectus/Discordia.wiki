@@ -75,7 +75,7 @@ Due to Luvit/LuaJIT's lack of native 64-bit integers, integers are resolved as s
 - Lua string equivalent to the name of a Discordia permissions enumeration
 - Lua number equivalent to the value of a Discordia permissions enumeration
 
-### Gateway Intent
+### Intents
 - Lua string equivalent to the name of a Discordia gateway intent enumeration
 - Lua number equivalent to the value of a Discordia gateway intent enumeration
 
