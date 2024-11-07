@@ -129,7 +129,7 @@ Emitted when a text channel message is deleted. Bulk deletions will fire this fo
 
 ### messageDeleteUncached
 Emitted when a text channel message is deleted, but the message is not cached by the client. Bulk deletions will fire this for every message that is deleted, but not cached.
-- `channel` - the channel in which the message was created
+- `channel` - the channel in which the message was deleted
 - `messageId` - the Snowflake ID of the message
 
 ### reactionAdd
