@@ -365,6 +365,20 @@ Enables the NSFW setting for the channel. NSFW channels are hidden from users un
 
 ----
 
+### follow(targetId)
+
+| Parameter | Type |
+|-|-|
+| targetId | Channel-ID-Resolvable |
+
+Follow this News channel and publish announcements to `targetId`. Returns a 403 HTTP error if `GuildTextChannel.isNews` is false.
+
+*This method always makes an HTTP request.*
+
+**Returns:** string
+
+----
+
 ### getWebhooks()
 
 Returns a newly constructed cache of all webhook objects for the channel. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
