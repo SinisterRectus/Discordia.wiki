@@ -22,6 +22,7 @@ Represents a sticker object.
 | guild | [[Guild]] | The guild in which the sticker exists. |
 | name | string | The name of the sticker. |
 | tags | string | The tags of the sticker. |
+| type | number | The sticker format type. |
 | url | string | The URL that can be used to view a full version of the sticker. |
 
 ## Methods Inherited From [[Snowflake]]
