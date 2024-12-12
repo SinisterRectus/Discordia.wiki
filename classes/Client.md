@@ -413,6 +413,8 @@ Returns a raw data table that contains a list of voice regions as provided by Di
 
 Authenticates the current user via HTTPS and launches as many WSS gateway shards as are required or requested. By using coroutines that are automatically managed by Luvit libraries and a libuv event loop, multiple clients per process and multiple shards per client can operate concurrently. This should be the last method called after all other code and event handlers have been initialized. If a presence table is provided, it will act as if the user called `setStatus` and `setActivity` after `run`.
 
+*This method always makes a WebSocket request.*
+
 **Returns:** nil
 
 ----
@@ -421,9 +423,9 @@ Authenticates the current user via HTTPS and launches as many WSS gateway shards
 
 | Parameter | Type |
 |-|-|
-| afk | boolean |
+| afk | boolean/nil |
 
-Set the current user's AFK status on all shards that are managed by this client. This generally applies to user accounts and their push notifications.
+Set the current user's AFK status on all shards that are managed by this client. This generally applies to user accounts and their push notifications. Passing `nil` removes AFK status.
 
 *This method always makes a WebSocket request.*
 
@@ -435,9 +437,9 @@ Set the current user's AFK status on all shards that are managed by this client.
 
 | Parameter | Type |
 |-|-|
-| activity | string/table |
+| activity | string/table/nil |
 
-Sets the current user's activity on all shards that are managed by this client. If a string is passed, it is treated as the activity name. If a table is passed, it must have a `name` field and may optionally have a `url` or `type` field. Pass `nil` to remove the activity status.
+Sets the current user's activity on all shards that are managed by this client. If a string is passed, it is treated as the activity name. If a table is passed, it must have a `name` field and may optionally have a `url` or `type` field. Pass `nil` to remove the activity status. Passing `nil` removes previously set activities.
 
 *This method always makes a WebSocket request.*
 
@@ -477,9 +479,9 @@ Sets the gateway intents that this client will use. The new value will not be us
 
 | Parameter | Type |
 |-|-|
-| status | string |
+| status | string/nil |
 
-Sets the current user's status on all shards that are managed by this client. See the `status` enumeration for acceptable status values.
+Sets the current user's status on all shards that are managed by this client. See the `status` enumeration for acceptable status values. Passing `nil` removes previously set status.
 
 *This method always makes a WebSocket request.*
 
