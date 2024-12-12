@@ -18,8 +18,6 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 
 | Name | Type | Description |
 |-|-|-|
-| Sticker | The | first sticker that is sent in this message. |
-| Sticker | [[ArrayIterable]] | An iterable array of all stickers that are sent in this message. |
 | attachment | table/nil | A raw data table that represents the first file attachment that exists in this message. See the Discord documentation for more information. |
 | attachments | table | A raw data table that contains all attachments that exist for this message. If there are none, this table will not be present. |
 | author | [[User]] | The object of the user that created the message. |
@@ -42,6 +40,8 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 | pinned | boolean | Whether this message belongs to its channel's pinned messages. |
 | reactions | [[Cache]] | An iterable cache of all reactions that exist for this message. |
 | referencedMessage | [[Message]]/nil | If available, the previous message that this current message references as seen in replies. |
+| sticker | [[Sticker]] | The first sticker that is sent in this message. |
+| stickers | [[ArrayIterable]] | An iterable array of all stickers that are sent in this message. |
 | tts | boolean | Whether this message is a text-to-speech message. |
 | type | number | The message type. Use the `messageType` enumeration for a human-readable representation. |
 | webhookId | string/nil | The ID of the webhook that generated this message, if applicable. |
@@ -105,6 +105,16 @@ Removes all reactions from the message.
 *This method always makes an HTTP request.*
 
 **Returns:** boolean
+
+----
+
+### crosspost()
+
+Publish this announcement message to all following channels. Returns the current Message object, for compatibility reasons.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[Message]]
 
 ----
 
