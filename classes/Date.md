@@ -11,6 +11,20 @@ Represents a single moment in time and provides utilities for converting to and 
 
 ## Static Methods
 
+### fromDiscordTimestamp(str)
+
+| Parameter | Type |
+|-|-|
+| str | string |
+
+Constructs a new Date object from the Discord timestamp format `<t:seconds:style>`.
+
+*This method only operates on data in memory.*
+
+**Returns:** [[Date]]
+
+----
+
 ### fromHeader(str)
 
 | Parameter | Type |
@@ -194,6 +208,34 @@ Interprets a Lua date table as a UTC time and converts it to a Unix time in seco
 ----
 
 ## Methods
+
+### parseDiscordTimestamp(str)
+
+| Parameter | Type |
+|-|-|
+| str | string |
+
+Interprets a Discord timestamp format string `<t:seconds:style>`, returns Unix time in seconds and the style if one was present.
+
+*This method only operates on data in memory.*
+
+**Returns:** number, string
+
+----
+
+### toDiscordTimestamp(style)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| style | string | ✔ |
+
+Returns the date converted to the Discord timestamp format `<t:seconds:style>`.
+
+*This method only operates on data in memory.*
+
+**Returns:** string
+
+----
 
 ### toHeader()
 
