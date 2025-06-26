@@ -98,6 +98,25 @@ Emitted when a user leaves a guild.
 Emitted when a guild member property is updated, such as its roles or nickname. See [presenceUpdate](#presenceUpdate) for status changes.
 - `member` - the member that was updated
 
+### memberApplicationSubmitted
+Emitted when a user has submitted an guild application
+- `user` - the user that has submitted
+- `formResponses` - the form Responses from the application
+
+### memberApplicationDelete
+Emitted when the user who has submitted an guild application has Withdrawn the application 
+- `user` - the user that has Withdrawn 
+
+### memberApplicationApproved
+Emitted when an guild application was Approved
+- `user` - the user that was Approved
+- `formResponses` - the form Responses from the application
+
+### memberApplicationRejected
+Emitted when a guild application was Rejected
+- `user` - the user that has Rejected
+- `formResponses` - the form Responses from the application
+
 ### roleCreate
 Emitted when a guild role is created.
 - `role` - the role that was created
